@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
     )
 ->withMiddleware(function (Middleware $middleware) {
+    $middleware->validateCsrfTokens(except: [
+        'api/sync/yota-os',
+    ]);
 
     $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,

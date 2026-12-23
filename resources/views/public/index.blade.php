@@ -18,6 +18,11 @@
 @include('public.components.active-programs-tracker')
 
 {{-- ========================================================================= --}}
+{{-- 2B. SINKRONISASI LIVE PROYEK, PROGRES & DAMPAK DARI os.siyota.org         --}}
+{{-- ========================================================================= --}}
+@include('public.components.yota-os-transparency-sync')
+
+{{-- ========================================================================= --}}
 {{-- 3. 6 PILAR STRATEGIS + PETA SEBARAN GEOSPASIAL + KILASAN ISU & SDGS METRIK --}}
 {{-- ========================================================================= --}}
 @include('public.partials.impact-areas')

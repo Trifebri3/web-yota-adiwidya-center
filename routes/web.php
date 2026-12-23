@@ -77,6 +77,14 @@ Route::prefix('impact-areas')->name('public.impact-areas.')->group(function () {
     Route::get('/{slug}', [\App\Http\Controllers\Public\PublicImpactAreaController::class, 'show'])->name('show');
 });
 
+use App\Http\Controllers\Public\PublicOsTransparencyController;
+
+// Live Sync Transparansi Proyek, Progres & Dampak dari os.siyota.org
+Route::get('/transparansi-dampak', [PublicOsTransparencyController::class, 'index'])
+    ->name('public.transparansi.index');
+Route::post('/api/sync/yota-os', [PublicOsTransparencyController::class, 'webhookSync'])
+    ->name('api.sync.yota-os');
+
 use App\Http\Controllers\Public\PublicProgramController;
 // Grouping Route Publik (Tanpa Middleware Auth)
 Route::name('public.')->group(function () {
