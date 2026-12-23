@@ -67,8 +67,6 @@ Route::prefix('kajian-ilmiah')->name('public.kajianilmiah.')->group(function () 
     Route::get('/{slug}', [PubKajianIlmiahController::class, 'show'])->name('show');
 });
 
-Route::get('/publications', [PublicPublicationController::class, 'index'])->name('public.publications.index');
-Route::get('/publications/{publication:slug}', [PublicPublicationController::class, 'show'])->name('public.publications.show');
 Route::post('/publications/{publication:slug}/share', [PublicPublicationController::class, 'trackShare'])->name('public.publications.share');
 
 // 6 Pilar Program (Impact Areas)
@@ -250,12 +248,12 @@ Route::prefix('donasi')->group(function () {
     Route::get('/{slug}', [PubCampaignController::class, 'show'])->name('public.campaign.show');
 });
 
-Route::get('/profile/complete', [ProfileController::class, 'edit'])->name('profile.complete');
+Route::get('/profile/complete', [ProfileController::class, 'edit'])->middleware('auth')->name('profile.complete.legacy');
 
     // Jalur untuk proses update data (Patch)
 
     // Jalur untuk hapus akun (Delete)
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->middleware('auth')->name('profile.destroy.legacy');
 // routes/web.php
 Route::post('/donasi/checkout/{campaign:slug}', [App\Http\Controllers\Public\DonationController::class, 'checkout'])->name('public.donation.checkout');
 
