@@ -1,4 +1,6 @@
-# SIYOTA.org Robots.txt — Yayasan Yota Wujudkan Asa
+# SIYOTA.OR.ID Robots.txt — Yayasan Yota Wujudkan Asa (Yota Adiwidya Center)
+# Global Search Engines + AI / Generative Engine Optimization (SEO, GEO, AEO)
+
 User-agent: *
 Allow: /
 Disallow: /admin/
@@ -7,6 +9,39 @@ Disallow: /dashboard
 Disallow: /login
 Disallow: /register
 Disallow: /password/
+Disallow: /telemetry/
 
-# Sitemap location
-Sitemap: https://siyota.org/sitemap.xml
+# Explicitly welcome major Global Search & AI Citation Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Canonical Discovery Endpoints
+Sitemap: https://siyota.or.id/sitemap.xml
+# AI Knowledge Index (llmstxt.org): https://siyota.or.id/llms.txt
+# Full AI Knowledge Index: https://siyota.or.id/llms-full.txt
+# RSS Feed: https://siyota.or.id/feed.xml
+# Knowledge Graph JSON-LD: https://siyota.or.id/knowledge-graph.json

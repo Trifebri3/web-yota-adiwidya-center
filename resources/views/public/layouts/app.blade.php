@@ -7,14 +7,26 @@
 
     {{-- 1. TITLE & CANONICAL METADATA --}}
     <title>@yield('title', 'Yayasan Yota Wujudkan Asa | SIYOTA.or.id — Building Resilience from the Ground Up')</title>
-    <meta name="description" content="@yield('seo_description', 'Yayasan Yota Wujudkan Asa (SIYOTA) adalah yayasan sosial yang menggerakkan 6 Program Areas: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, serta Knowledge, Publication & Advocacy.')">
+    <meta name="description" content="@yield('seo_description', 'Yayasan Yota Wujudkan Asa (Yota Adiwidya Center / SIYOTA) adalah yayasan sosial Indonesia yang menggerakkan 6 Program Areas: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, serta Knowledge, Publication & Advocacy.')">
+    <meta name="keywords" content="@yield('seo_keywords', 'Yayasan Yota Wujudkan Asa, Yota Adiwidya Center, SIYOTA, YOTA Indonesia, NGO Indonesia, Youth Development, Community Empowerment, Environmental Conservation, Regenerative Agriculture, AIoT Smart Farming, BioTag, Disaster Resilience, HCCD, Human-Centered Community Development, Sociopreneur Indonesia, PFmuda Pertamina Foundation')">
     <link rel="canonical" href="@yield('canonical_url', url()->current())">
+    <link rel="alternate" hreflang="id" href="{{ url()->current() }}">
+    <link rel="alternate" hreflang="en" href="{{ url()->current() }}">
+    <link rel="alternate" hreflang="x-default" href="{{ url()->current() }}">
+    <link rel="alternate" type="application/rss+xml" title="SIYOTA.OR.ID RSS Feed — Yayasan Yota Wujudkan Asa" href="https://siyota.or.id/feed.xml">
+    <link rel="alternate" type="text/plain" title="LLMs.txt — AI Knowledge Index SIYOTA.OR.ID" href="https://siyota.or.id/llms.txt">
     <meta name="robots" content="@yield('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 
     {{-- Geo & Local Metadata --}}
     <meta name="geo.region" content="ID-JB">
     <meta name="geo.placename" content="Bandung, Jawa Barat, Indonesia">
-    <meta name="author" content="Yayasan Yota Wujudkan Asa">
+    <meta name="geo.position" content="-6.9175;107.6191">
+    <meta name="ICBM" content="-6.9175, 107.6191">
+    <meta name="author" content="Yayasan Yota Wujudkan Asa (Yota Adiwidya Center)">
+    <meta name="publisher" content="Yayasan Yota Wujudkan Asa">
+    <meta name="theme-color" content="#0D381E">
 
     @php
         $defaultOgImage = asset('image/og-share.jpg');
@@ -89,7 +101,7 @@
         }
     </style>
 
-    {{-- 4. GEO & TECHNICAL SEO: STRUCTURED DATA (JSON-LD) --}}
+    {{-- 4. GEO, AEO & TECHNICAL SEO: STRUCTURED DATA (JSON-LD) --}}
     <script type="application/ld+json">
     {
         "{{ '@' }}context": "https://schema.org",
@@ -98,15 +110,20 @@
                 "{{ '@' }}type": ["NGO", "Organization"],
                 "@id": "https://siyota.or.id/#organization",
                 "name": "Yayasan Yota Wujudkan Asa",
-                "alternateName": ["YOTA", "SIYOTA", "Yota Adiwidya Center", "YAC Foundation"],
+                "alternateName": ["YOTA", "SIYOTA", "Yota Adiwidya Center", "YOTA Indonesia", "YAC Foundation"],
+                "slogan": "Building Resilience from the Ground Up",
                 "url": "https://siyota.or.id",
                 "logo": {
                     "@type": "ImageObject",
                     "@id": "https://siyota.or.id/#logo",
                     "url": "{{ asset('image/logo.png') }}",
-                    "caption": "Yayasan Yota Wujudkan Asa Logo"
+                    "caption": "Yayasan Yota Wujudkan Asa — Yota Adiwidya Center Logo"
                 },
-                "description": "Yayasan Yota Wujudkan Asa adalah organisasi nirlaba yang berfokus pada 6 pilar dampak strategis: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, serta Knowledge & Publication di Indonesia.",
+                "description": "Yayasan Yota Wujudkan Asa (Yota Adiwidya Center / SIYOTA) is an Indonesian social foundation advancing Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, and Knowledge, Publication & Advocacy through Human-Centered Community Development (HCCD) and applied AIoT/IoT technology.",
+                "areaServed": [
+                    { "@type": "Country", "name": "Indonesia" },
+                    { "@type": "Place", "name": "Southeast Asia" }
+                ],
                 "address": {
                     "@type": "PostalAddress",
                     "addressLocality": "Bandung",
@@ -120,19 +137,32 @@
                     "email": "hello@siyota.or.id",
                     "availableLanguage": ["Indonesian", "English"]
                 },
+                "award": [
+                    "Winner, PFmuda Pertamina Foundation — Sociopreneur Category",
+                    "National Finalist, PFsains Pertamina Foundation 2026",
+                    "National Finalist, Genera-Z Berbakti BCA 2026 (UIN Sunan Gunung Djati Bandung)",
+                    "Top 8 National Finalist, Green Champions 2026 (IDISS 2026)",
+                    "2nd Place Winner, Ekspose Hasil KKN 2026 LP2M UIN Sunan Gunung Djati Bandung"
+                ],
                 "sameAs": [
                     "https://www.linkedin.com/company/yota-adiwidya-center",
                     "https://www.instagram.com/yota.center",
-                    "https://hub.siyota.or.id"
+                    "https://edu.siyota.or.id",
+                    "https://hub.siyota.or.id",
+                    "https://os.siyota.or.id",
+                    "https://yotainovasi.id"
                 ],
                 "knowsAbout": [
                     "Youth Development & Leadership",
-                    "Pemberdayaan Masyarakat dan Komunitas",
-                    "Konservasi Hutan dan Keanekaragaman Hayati",
-                    "Smart Agriculture IoT & Inovasi Teknologi Tepat Guna",
-                    "Edukasi dan Mitigasi Bencana",
-                    "Riset Ilmiah dan Publikasi Terbuka",
-                    "Sustainable Development Goals (SDGs)"
+                    "Human-Centered Community Development (HCCD)",
+                    "Community Empowerment & Circular Economy",
+                    "Environmental Conservation & Highland Reforestation",
+                    "BioTag Digital Tree Monitoring",
+                    "Regenerative Agriculture & AIoT Smart Farming",
+                    "Disaster Resilience & Early Warning Systems (EWS)",
+                    "STEM Education & Educational Robotics",
+                    "Social Entrepreneurship (Sociopreneur)",
+                    "Sustainable Development Goals (UN SDGs)"
                 ]
             },
             {
@@ -143,11 +173,17 @@
                 "publisher": {
                     "@id": "https://siyota.or.id/#organization"
                 },
-                "inLanguage": "id-ID"
+                "inLanguage": ["id-ID", "en-US"],
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "https://siyota.or.id/publications?q={search_term_string}",
+                    "query-input": "required name=search_term_string"
+                }
             }
         ]
     }
     </script>
+    @stack('jsonld')
 
     @stack('styles')
 </head>
