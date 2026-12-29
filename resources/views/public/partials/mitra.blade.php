@@ -1,86 +1,135 @@
 @php
-    /**
-     * AMBIL DATA PARTNER AKTIF
-     * Mengambil logo mitra yang is_active = true, diurutkan berdasarkan 'order'
-     */
-    $dbPartners = \App\Models\Partner::where('is_active', true)
-                  ->orderBy('order', 'asc')
-                  ->get();
+    use Illuminate\Support\Facades\File;
+    use Illuminate\Support\Facades\Storage;
+    use Illuminate\Support\Str;
 
     $lang = app()->getLocale();
+    $disk = Storage::disk('public');
+
+    // 1. Ambil partner aktif dari database yang file logonya benar-benar ada
+    $partnerItems = collect();
+    $seenLogos = [];
+
+    try {
+        $dbPartners = \App\Models\Partner::where('is_active', true)
+            ->orderBy('order', 'asc')
+            ->get();
+
+        foreach ($dbPartners as $p) {
+            $clean = ltrim((string) $p->logo, '/');
+            $clean = preg_replace('#^(storage/|public/)#', '', $clean);
+            if ($clean && !Str::contains($clean, '/') && $disk->exists('partners/' . $clean)) {
+                $clean = 'partners/' . $clean;
+            }
+            if ($clean && $disk->exists($clean)) {
+                $partnerItems->push([
+                    'name' => $p->name ?: 'Mitra YOTA',
+                    'logo_url' => asset('storage/' . $clean),
+                    'url' => $p->website_url,
+                ]);
+                $seenLogos[$clean] = true;
+            }
+        }
+    } catch (\Throwable $e) {
+        // Fallback ke file fisik di storage/app/public/partners
+    }
+
+    // 2. Auto-sinkron file logo fisik yang ada di storage/app/public/partners agar semua logo pasti tampil
+    $partnersDir = storage_path('app/public/partners');
+    if (File::isDirectory($partnersDir)) {
+        $validExts = ['jpg', 'jpeg', 'png', 'webp', 'svg'];
+        $files = collect(File::files($partnersDir))
+            ->filter(fn ($f) => in_array(strtolower($f->getExtension()), $validExts, true))
+            ->sortBy(fn ($f) => $f->getFilename());
+
+        $idx = $partnerItems->count() + 1;
+        foreach ($files as $file) {
+            $rel = 'partners/' . $file->getFilename();
+            if (!isset($seenLogos[$rel])) {
+                $partnerItems->push([
+                    'name' => 'Mitra Strategis YOTA ' . str_pad((string) $idx, 2, '0', STR_PAD_LEFT),
+                    'logo_url' => asset('storage/' . $rel),
+                    'url' => null,
+                ]);
+                $seenLogos[$rel] = true;
+                $idx++;
+            }
+        }
+    }
 @endphp
 
-<section class="bg-white/70 backdrop-blur-sm py-16 border-t border-slate-200/60 overflow-hidden font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12 text-center">
-        <h2 class="text-[10px] font-black tracking-[0.5em] text-slate-400 uppercase">
-            {{ $lang == 'id' ? 'Dipercaya oleh Institusi Global & Lokal' : 'Trusted by Global & Local Institutions' }}
+@if($partnerItems->isNotEmpty())
+<section class="bg-white/85 backdrop-blur-sm py-16 border-t border-slate-200/70 overflow-hidden font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-10 text-center">
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-[#144D29]/10 text-[#144D29] mb-3">
+            {{ $lang == 'id' ? 'Jejaring Kolaborasi' : 'Collaboration Network' }}
+        </span>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#0D381E] tracking-tight">
+            {{ $lang == 'id' ? 'Dipercaya oleh Mitra Strategis, Kampus & Komunitas' : 'Trusted by Strategic Partners, Universities & Communities' }}
         </h2>
     </div>
 
-    <div class="relative flex overflow-x-hidden group">
+    <div class="relative flex overflow-x-hidden group py-2">
         {{-- Marquee Track 1 --}}
-        <div class="flex animate-marquee whitespace-nowrap items-center gap-16 py-4">
-            {{-- Kita looping 2x agar sambungan marquee tidak putus --}}
-            @foreach($dbPartners->concat($dbPartners) as $partner)
-                <div class="flex items-center justify-center w-40 h-20 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500 group/logo">
-                    @if($partner->logo)
-                        <img src="{{ asset('storage/' . $partner->logo) }}"
-                             alt="{{ $partner->name }}"
-                             title="{{ $partner->name }}"
-                             class="max-h-12 max-w-[140px] object-contain filter">
+        <div class="flex animate-marquee whitespace-nowrap items-center gap-6 pr-6">
+            @foreach($partnerItems as $partner)
+                <div class="shrink-0 flex items-center justify-center w-44 h-24 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#144D29]/30 transition-all duration-300">
+                    @if(!empty($partner['url']))
+                        <a href="{{ $partner['url'] }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full h-full">
+                            <img src="{{ $partner['logo_url'] }}"
+                                 alt="{{ $partner['name'] }}"
+                                 title="{{ $partner['name'] }}"
+                                 data-no-mascot-fallback="1"
+                                 loading="lazy"
+                                 class="max-h-14 max-w-[136px] object-contain opacity-90 hover:opacity-100 transition-opacity">
+                        </a>
                     @else
-                        <span class="text-xl font-black text-[#064e3b] tracking-tighter uppercase">{{ $partner->name }}</span>
+                        <img src="{{ $partner['logo_url'] }}"
+                             alt="{{ $partner['name'] }}"
+                             title="{{ $partner['name'] }}"
+                             data-no-mascot-fallback="1"
+                             loading="lazy"
+                             class="max-h-14 max-w-[136px] object-contain opacity-90 hover:opacity-100 transition-opacity">
                     @endif
                 </div>
             @endforeach
         </div>
 
-        {{-- Marquee Track 2 (Overlay untuk seamless loop) --}}
-        <div class="absolute top-0 flex animate-marquee2 whitespace-nowrap items-center gap-16 py-4">
-            @foreach($dbPartners->concat($dbPartners) as $partner)
-                <div class="flex items-center justify-center w-40 h-20 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500 group/logo">
-                    @if($partner->logo)
-                        <img src="{{ asset('storage/' . $partner->logo) }}"
-                             alt="{{ $partner->name }}"
-                             title="{{ $partner->name }}"
-                             class="max-h-12 max-w-[140px] object-contain filter">
-                    @else
-                        <span class="text-xl font-black text-[#064e3b] tracking-tighter uppercase">{{ $partner->name }}</span>
-                    @endif
+        {{-- Marquee Track 2 (Duplicate untuk seamless infinite loop) --}}
+        <div class="flex animate-marquee whitespace-nowrap items-center gap-6 pr-6" aria-hidden="true">
+            @foreach($partnerItems as $partner)
+                <div class="shrink-0 flex items-center justify-center w-44 h-24 px-5 py-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#144D29]/30 transition-all duration-300">
+                    <img src="{{ $partner['logo_url'] }}"
+                         alt="{{ $partner['name'] }}"
+                         title="{{ $partner['name'] }}"
+                         data-no-mascot-fallback="1"
+                         loading="lazy"
+                         class="max-h-14 max-w-[136px] object-contain opacity-90 hover:opacity-100 transition-opacity">
                 </div>
             @endforeach
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 mt-12">
-        <div class="flex items-center justify-center gap-4 py-6 border-t border-slate-50">
-            {{-- Gunakan Haran Mini Logo --}}
-            <img src="{{ asset('image/yota3.png') }}" alt="Haran" class="w-6 h-6 opacity-30 grayscale">
-            <p class="text-slate-400 text-[9px] font-black uppercase tracking-[0.3em]">
-                {{ $lang == 'id' ? 'Bersama membangun ekosistem yang tangguh' : 'Building a resilient ecosystem together' }}
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mt-10">
+        <div class="flex items-center justify-center gap-3 pt-6 border-t border-slate-200/60">
+            <img src="{{ asset('image/yota3.png') }}" alt="YOTA" class="w-5 h-5 opacity-60">
+            <p class="text-slate-500 text-xs font-medium tracking-wide">
+                {{ $lang == 'id' ? 'Bersama membangun ketangguhan masyarakat dari akar rumput' : 'Building community resilience from the ground up together' }}
             </p>
         </div>
     </div>
 </section>
 
 <style>
-    @keyframes marquee {
-        0% { transform: translateX(0%); }
+    @keyframes yotaPartnerMarquee {
+        0% { transform: translateX(0); }
         100% { transform: translateX(-100%); }
     }
-    @keyframes marquee2 {
-        0% { transform: translateX(100%); }
-        100% { transform: translateX(0%); }
-    }
     .animate-marquee {
-        animation: marquee 40s linear infinite; /* Sedikit diperlambat agar lebih elegan */
+        animation: yotaPartnerMarquee 45s linear infinite;
     }
-    .animate-marquee2 {
-        animation: marquee2 40s linear infinite;
-    }
-    /* Berhenti saat kursor di atasnya */
-    .group:hover .animate-marquee,
-    .group:hover .animate-marquee2 {
+    .group:hover .animate-marquee {
         animation-play-state: paused;
     }
 </style>
+@endif
