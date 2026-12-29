@@ -1,29 +1,24 @@
 @extends('public.layouts.app')
 
-@section('title', 'Dokumen Kebijakan & Publikasi Buku Resmi | SIYOTA.org')
+@section('title', 'Buku, Monograf & Dokumen Kebijakan | SIYOTA.OR.ID')
 @section('seo_description', 'Akses dokumen resmi, policy brief, laporan tahunan, dan buku publikasi strategis Yayasan Yota Wujudkan Asa.')
-@section('og_title', 'Dokumen Kebijakan & Buku Resmi — SIYOTA.org')
-@section('og_image', asset('pilar/pilar2/Purple Knowledge Mosaic Poster.png'))
+@section('og_title', 'Buku, Monograf & Dokumen Kebijakan — SIYOTA.OR.ID')
 
 @section('content')
-@php 
+@php
     $locale = App::getLocale();
-    // Mengambil data langsung dari Model tanpa melalui Controller
     $docs = \App\Models\DocPublication::getGallery();
 @endphp
 
-<div class="bg-[#F8FAFC] min-h-screen pt-28 md:pt-36 pb-24 px-4 font-['Plus_Jakarta_Sans']" x-data="{ activeTab: 'all' }">
-    <div class="max-w-7xl mx-auto">
+@include('public.components.page-hero', [
+    'eyebrow' => 'Knowledge, Publication & Advocacy',
+    'title' => 'Buku, Monograf & Dokumen Kebijakan',
+    'subtitle' => 'Pustaka terbuka, policy brief, laporan tahunan, dan publikasi resmi Yayasan Yota Wujudkan Asa.',
+    'breadcrumb' => 'Buku & Monograf',
+])
 
-        {{-- Header Section --}}
-        <div class="text-center mb-12">
-            <h2 class="text-xs font-black uppercase tracking-[0.4em] text-[#052c24] mb-3">
-                {{ __('doc.hero_tag') }}
-            </h2>
-            <h1 class="text-4xl md:text-6xl font-black text-[#052c24] tracking-tight uppercase leading-none">
-                {{ __('doc.hero_title') }} <span class="text-slate-300 not-italic font-serif lowercase">{{ __('doc.hero_subtitle') }}</span>
-            </h1>
-        </div>
+<div class="bg-transparent min-h-screen py-14 lg:py-20 px-6 font-['Plus_Jakarta_Sans']" x-data="{ activeTab: 'all' }">
+    <div class="max-w-7xl mx-auto">
 
         {{-- Tab Navigation --}}
         <div class="flex flex-wrap justify-center gap-2.5 mb-14">

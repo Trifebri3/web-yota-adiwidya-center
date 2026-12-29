@@ -1,9 +1,16 @@
 @extends('public.layouts.app')
 
-@section('title', 'Hubungi Kami & Kemitraan Strategis | SIYOTA.org — Yayasan Yota Wujudkan Asa')
+@section('title', 'Hubungi Kami & Kemitraan Strategis | SIYOTA.OR.ID — Yayasan Yota Wujudkan Asa')
 
 @section('content')
-<main class="bg-[#FDFDFB] min-h-screen pt-28 md:pt-36 pb-20 font-['Plus_Jakarta_Sans']"
+@include('public.components.page-hero', [
+    'eyebrow' => 'Official Channels & Partnerships',
+    'title' => 'Hubungi Kami & Inisiasi Kemitraan',
+    'subtitle' => 'Pintu komunikasi resmi Yayasan Yota Wujudkan Asa untuk kolaborasi 6 Program Areas, pendampingan desa, riset terapan, dan kemitraan strategis nasional.',
+    'breadcrumb' => 'Kontak',
+])
+
+<div class="bg-transparent py-14 lg:py-20 font-['Plus_Jakarta_Sans']"
       x-data="{
           selectedKemitraan: '{{ request('kemitraan', 'csr') }}',
           senderName: '',
@@ -25,26 +32,12 @@
               };
               const catTitle = categoryMap[this.selectedKemitraan] || 'Kemitraan Umum';
               const subject = encodeURIComponent(`[Inquiry Kemitraan] ${catTitle} - ${this.senderOrg || this.senderName || 'Mitra'}`);
-              const body = encodeURIComponent(`Halo Tim Yayasan Yota Wujudkan Asa (SIYOTA.org),\n\nSaya ingin mengajukan inisiatif kolaborasi / pertanyaan kemitraan:\n\n- Kategori Kemitraan: ${catTitle}\n- Nama: ${this.senderName}\n- Lembaga / Komunitas: ${this.senderOrg}\n- Kontak Pengirim: ${this.senderEmail}\n\nPesan / Kebutuhan Kolaborasi:\n${this.senderMessage}\n\nTerima kasih.`);
+              const body = encodeURIComponent(`Halo Tim Yayasan Yota Wujudkan Asa (SIYOTA.OR.ID),\n\nSaya ingin mengajukan inisiatif kolaborasi / pertanyaan kemitraan:\n\n- Kategori Kemitraan: ${catTitle}\n- Nama: ${this.senderName}\n- Lembaga / Komunitas: ${this.senderOrg}\n- Kontak Pengirim: ${this.senderEmail}\n\nPesan / Kebutuhan Kolaborasi:\n${this.senderMessage}\n\nTerima kasih.`);
               window.location.href = `mailto:hello@siyota.or.id?subject=${subject}&body=${body}`;
           }
       }">
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {{-- 1. COMPACT HEADER SECTION --}}
-        <div class="max-w-3xl mb-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-[#064e3b] text-[10px] font-black uppercase tracking-[0.25em] mb-2.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>OFFICIAL CHANNELS & PARTNERSHIPS</span>
-            </div>
-            <h1 class="text-3xl md:text-5xl font-black text-[#052c24] tracking-tight uppercase leading-none">
-                Hubungi Kami & <span class="text-slate-400 font-serif italic lowercase">inisiasi kemitraan.</span>
-            </h1>
-            <p class="text-xs md:text-sm text-slate-500 font-normal mt-2">
-                Pintu komunikasi resmi Yayasan Yota Wujudkan Asa untuk kolaborasi program 6 pilar, pendampingan desa, riset terapan, dan kemitraan strategis nasional.
-            </p>
-        </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         {{-- 2. DUAL-COLUMN BENTO: DIRECT CONTACT & INQUIRY FORM --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
@@ -281,5 +274,5 @@
         </div>
 
     </div>
-</main>
+</div>
 @endsection

@@ -1,70 +1,85 @@
 @extends('public.layouts.app')
 
-@section('content')
-<div class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-6">
+@section('title', 'Struktur Tim & Pengurus — Yayasan Yota Wujudkan Asa | SIYOTA.OR.ID')
 
-        <div class="text-center mb-20">
-            <h2 class="text-4xl font-black text-[#064e3b] uppercase italic font-serif">Struktur <span class="not-italic font-sans text-lime-500">Organisasi</span></h2>
-            <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Mengenal lebih dekat para penggerak di balik setiap program dan inisiatif kami.</p>
-        </div>
+@section('content')
+@include('public.components.page-hero', [
+    'eyebrow' => 'Tentang Kami · Tim & Pengurus',
+    'title' => 'Struktur Organisasi YOTA',
+    'subtitle' => 'Mengenal lebih dekat jajaran pengurus, kepala bidang, dan penggerak di balik setiap program dan inisiatif Yayasan Yota Wujudkan Asa.',
+    'breadcrumb' => 'Struktur Tim',
+])
+
+<section class="py-16 lg:py-24 bg-transparent font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         @include('partials.birthday_alert')
 
-        {{-- SECTION LEADERS --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-32">
-            @foreach($leaders as $leader)
-            {{-- Link ke Portofolio menggunakan Slug Nama --}}
-            <a href="{{ url('/' . Str::slug($leader->name)) }}" class="text-center group block">
-                <div class="relative inline-block mb-6">
-                    <img src="{{ $leader->avatar ? asset('storage/'.$leader->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($leader->name).'&background=064e3b&color=fff' }}"
-                         class="w-48 h-48 rounded-[3rem] object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500 shadow-xl border-4 border-white">
-
-                    <div class="absolute -bottom-2 -right-2 bg-lime-400 text-[#064e3b] px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">
-                        {{ $leader->role->value }}
-                    </div>
-                </div>
-                <h3 class="text-xl font-black text-[#064e3b] uppercase leading-tight group-hover:text-lime-600 transition-colors">{{ $leader->name }}</h3>
-                <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">{{ $leader->nickname ?? 'Core Team' }}</p>
-
-                {{-- Indikator klik yang halus --}}
-                <span class="text-[9px] font-black text-lime-500 opacity-0 group-hover:opacity-100 transition-opacity uppercase tracking-tighter mt-2 block">View Portfolio →</span>
-            </a>
-            @endforeach
-        </div>
-
-        <hr class="border-slate-100 mb-32">
-
-        {{-- SECTION DIVISIONS --}}
-        @foreach($divisions as $div)
-        <div class="mb-32">
-            <div class="flex items-center gap-6 mb-12">
-                <h2 class="text-2xl font-black text-[#064e3b] uppercase tracking-tighter">{{ $div->name }}</h2>
-                <div class="h-[2px] flex-1 bg-slate-100"></div>
+        {{-- Jajaran Pimpinan --}}
+        @if($leaders->isNotEmpty())
+        <div class="mb-20">
+            <div class="flex items-center gap-4 mb-10">
+                <h2 class="text-xl sm:text-2xl font-bold text-[#0D381E]">Dewan &amp; Pimpinan</h2>
+                <div class="h-px flex-1 bg-slate-200/80"></div>
             </div>
 
-            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
-                {{-- KABID --}}
-                @if($div->kabid)
-                <a href="{{ url('/' . Str::slug($div->kabid->name)) }}" class="group block">
-                    <div class="relative overflow-hidden rounded-[2rem] mb-4">
-                        <img src="{{ $div->kabid->avatar ? asset('storage/'.$div->kabid->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($div->kabid->name).'&background=064e3b&color=fff' }}"
-                             class="w-full aspect-square object-cover border-2 border-lime-400 p-1 group-hover:scale-110 transition-transform duration-500">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                @foreach($leaders as $leader)
+                <a href="{{ url('/' . \Illuminate\Support\Str::slug($leader->name)) }}"
+                   class="group bg-white/95 backdrop-blur-sm rounded-2xl p-7 border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 text-center flex flex-col items-center">
+                    <div class="relative mb-5">
+                        <img src="{{ $leader->avatar ? asset('storage/'.$leader->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($leader->name).'&background=0D381E&color=BEF264' }}"
+                             alt="{{ $leader->name }}"
+                             class="w-32 h-32 rounded-2xl object-cover border-2 border-slate-100 shadow-sm group-hover:scale-105 transition-transform duration-300">
                     </div>
-                    <h4 class="font-black text-[#064e3b] text-sm uppercase group-hover:text-lime-600">{{ $div->kabid->name }}</h4>
-                    <p class="text-[9px] font-black text-lime-600 uppercase tracking-widest">Kepala Bidang</p>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#F2F5F0] text-[#144D29] text-[11px] font-semibold mb-2">
+                        {{ $leader->role->value }}
+                    </span>
+                    <h3 class="text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors">
+                        {{ $leader->name }}
+                    </h3>
+                    <p class="text-xs text-slate-500 mt-1">{{ $leader->nickname ?? 'Core Team' }}</p>
+                    <span class="mt-4 text-xs font-semibold text-[#144D29] opacity-0 group-hover:opacity-100 transition-opacity">
+                        Lihat Profil →
+                    </span>
+                </a>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
+        {{-- Divisi & Tim Operasional --}}
+        @foreach($divisions as $div)
+        <div class="mb-16 last:mb-0">
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-xl font-bold text-[#0D381E]">{{ $div->name }}</h2>
+                <div class="h-px flex-1 bg-slate-200/80"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                @if($div->kabid)
+                <a href="{{ url('/' . \Illuminate\Support\Str::slug($div->kabid->name)) }}"
+                   class="group bg-white/95 rounded-2xl p-4 border border-[#144D29]/25 hover:border-[#144D29] hover:shadow-md transition-all">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-[#F2F5F0] mb-3.5">
+                        <img src="{{ $div->kabid->avatar ? asset('storage/'.$div->kabid->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($div->kabid->name).'&background=144D29&color=ffffff' }}"
+                             alt="{{ $div->kabid->name }}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <h4 class="font-bold text-[#0D381E] text-sm leading-snug group-hover:text-[#144D29]">{{ $div->kabid->name }}</h4>
+                    <p class="text-[11px] font-semibold text-[#144D29] mt-0.5">Kepala Bidang</p>
                 </a>
                 @endif
 
-                {{-- MEMBERS --}}
                 @foreach($div->members as $member)
-                <a href="{{ url('/' . Str::slug($member->name)) }}" class="group block">
-                    <div class="relative overflow-hidden rounded-[2rem] mb-4">
-                        <img src="{{ $member->avatar ? asset('storage/'.$member->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($member->name).'&background=f1f5f9&color=64748b' }}"
-                             class="w-full aspect-square object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500">
+                <a href="{{ url('/' . \Illuminate\Support\Str::slug($member->name)) }}"
+                   class="group bg-white/90 rounded-2xl p-4 border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-md transition-all">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-[#F2F5F0] mb-3.5">
+                        <img src="{{ $member->avatar ? asset('storage/'.$member->avatar) : 'https://ui-avatars.com/api/?name='.urlencode($member->name).'&background=F2F5F0&color=144D29' }}"
+                             alt="{{ $member->name }}"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                     </div>
-                    <h4 class="font-bold text-slate-800 text-sm italic group-hover:text-[#064e3b]">{{ $member->name }}</h4>
-                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Anggota</p>
+                    <h4 class="font-semibold text-slate-900 text-sm leading-snug group-hover:text-[#144D29]">{{ $member->name }}</h4>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Anggota</p>
                 </a>
                 @endforeach
             </div>
@@ -72,5 +87,5 @@
         @endforeach
 
     </div>
-</div>
+</section>
 @endsection

@@ -1,23 +1,18 @@
 @extends('public.layouts.app')
-@section('title', 'Sejarah | Yota adiwidya center')
+@section('title', 'Sejarah & Jejak Langkah — Yayasan Yota Wujudkan Asa | SIYOTA.OR.ID')
 
 @section('content')
+@include('public.components.page-hero', [
+    'eyebrow' => 'Tentang Kami · Jejak Langkah',
+    'title' => __('history.title') ?: 'Sejarah & Perjalanan YOTA',
+    'subtitle' => __('history.subtitle') ?: 'Dari gerakan komunitas pemuda hingga menjadi yayasan sosial yang menggerakkan enam bidang program utama.',
+    'breadcrumb' => 'Sejarah',
+])
 
-
-<section class="bg-[#FDFDFB] py-32 relative overflow-hidden font-['Plus_Jakarta_Sans']">
+<section class="bg-transparent py-16 lg:py-24 relative overflow-hidden font-['Plus_Jakarta_Sans']">
     <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 hidden lg:block -translate-x-1/2 z-0"></div>
 
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-
-        <div class="text-center mb-32">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-lime-100 text-[#064e3b] text-[10px] font-black tracking-[0.4em] uppercase mb-6">
-                {{ __('history.yetc_legacy') }}
-            </span>
-            <h2 class="text-5xl md:text-7xl font-black text-[#064e3b] tracking-tighter mb-8 leading-none">
-                {{ __('history.title') }}
-            </h2>
-            <p class="text-slate-500 text-lg font-light italic">{{ __('history.subtitle') }}</p>
-        </div>
 
         <div class="space-y-32 relative">
 

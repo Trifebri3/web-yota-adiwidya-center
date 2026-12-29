@@ -1,23 +1,24 @@
 @extends('public.layouts.app')
-@section('title', 'legalitas kami | Yota adiwidya center')
+@section('title', 'Legalitas & Tata Kelola — Yayasan Yota Wujudkan Asa | SIYOTA.OR.ID')
 
 @section('content')
+@include('public.components.page-hero', [
+    'eyebrow' => 'Tentang Kami · Trust & Governance',
+    'title' => __('legality.title') ?: 'Legalitas & Tata Kelola',
+    'subtitle' => 'Komitmen transparansi, akuntabilitas kelembagaan, dan dokumen hukum resmi Yayasan Yota Wujudkan Asa.',
+    'breadcrumb' => 'Legalitas & Tata Kelola',
+])
 
-
-<section class="bg-white py-32 relative overflow-hidden font-['Plus_Jakarta_Sans']">
-    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#064e3b 1px, transparent 1px); background-size: 30px 30px;"></div>
-
+<section class="bg-transparent py-16 lg:py-24 relative overflow-hidden font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
-        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-            <div class="max-w-2xl text-left">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-[#064e3b] text-[10px] font-black tracking-[0.3em] uppercase mb-6">
-                    Trust & Governance
+        <div class="hidden">
+            <div>
+                <span>
                 </span>
-                <h2 class="text-5xl md:text-6xl font-black text-[#064e3b] leading-tight tracking-tighter">
-                    {{ __('legality.title') }}
+                <h2>
                 </h2>
-                <p class="mt-6 text-slate-500 text-lg font-light leading-relaxed">
+                <p>
                     {{ __('legality.subtitle') }}
                 </p>
             </div>

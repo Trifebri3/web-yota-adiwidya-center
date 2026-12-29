@@ -1,22 +1,16 @@
 @extends('public.layouts.app')
+@section('title', 'Galeri Dokumentasi Aksi — SIYOTA.OR.ID')
 
 @section('content')
-<div class="bg-[#FDFDFB] min-h-screen">
-    <div class="bg-[#064e3b] py-24 px-6 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto text-center relative z-10">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-lime-400 text-[#064e3b] text-[10px] font-black tracking-[0.3em] uppercase mb-6">
-                Visual Journey
-            </span>
-            <h1 class="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-6">
-                Lensa <span class="text-lime-400 italic font-serif">Aksi & Dampak.</span>
-            </h1>
-            <p class="text-lime-100/60 text-lg max-w-2xl mx-auto font-light">
-                Dokumentasi perjalanan kami dalam menciptakan perubahan nyata melalui inovasi sosial dan teknologi di lapangan.
-            </p>
-        </div>
-    </div>
+@include('public.components.page-hero', [
+    'eyebrow' => 'Visual Documentation',
+    'title' => 'Galeri Dokumentasi Aksi & Dampak',
+    'subtitle' => 'Arsip visual perjalanan kolaborasi, kegiatan lapangan, dan inovasi sosial Yayasan Yota Wujudkan Asa.',
+    'breadcrumb' => 'Galeri Dokumentasi',
+])
 
-    <div class="max-w-7xl mx-auto px-6 py-16">
+<div class="bg-transparent min-h-screen font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
 
         <div class="flex flex-wrap justify-center gap-3 mb-16">
             <a href="{{ route('public.gallery.index') }}"

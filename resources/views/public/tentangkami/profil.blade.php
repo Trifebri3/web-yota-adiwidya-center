@@ -1,61 +1,57 @@
 @extends('public.layouts.app')
-@section('title', 'Profil Kami | Yota adiwidya center')
+@section('title', 'Profil Organisasi — Yayasan Yota Wujudkan Asa | SIYOTA.OR.ID')
 
 @section('content')
-<div class="bg-[#FDFDFB] overflow-hidden font-['Plus_Jakarta_Sans']">
+@include('public.components.page-hero', [
+    'eyebrow' => 'Tentang Kami · Profil Lembaga',
+    'title' => 'Yayasan Yota Wujudkan Asa',
+    'subtitle' => 'Building Resilience from the Ground Up — mengembangkan manusia, memberdayakan masyarakat, menjaga ekosistem, dan memajukan inovasi nyata.',
+    'breadcrumb' => 'Profil Organisasi',
+])
 
-    {{-- 1. HERO & ESSENCE SECTION --}}
-    <section class="pt-24 sm:pt-32 pb-16 md:pb-24 relative overflow-hidden">
-        {{-- Subtle Background Accent (clipped to prevent horizontal scroll) --}}
-        <div class="absolute top-0 right-0 w-1/3 h-full bg-slate-100/40 -skew-x-12 translate-x-16 pointer-events-none hidden md:block"></div>
-        <div class="absolute top-20 left-4 text-6xl md:text-9xl font-black text-slate-100/40 select-none pointer-events-none tracking-tighter truncate max-w-full">
-            PHILOSOPHY
-        </div>
+<div class="bg-transparent overflow-hidden font-['Plus_Jakarta_Sans']">
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    {{-- 1. ESSENCE & INSTITUTIONAL OVERVIEW --}}
+    <section class="py-16 lg:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-                {{-- Left: Mountain / Hero Photo --}}
-                <div class="lg:col-span-6 relative">
-                    <div class="relative rounded-[2.5rem] sm:rounded-[3.5rem] overflow-hidden shadow-2xl group aspect-[4/3] sm:aspect-[16/11]">
-                        <img src="{{ asset('image/foto1.jpg') }}" alt="Gunung Burangrang YOTA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#064e3b]/85 via-black/20 to-transparent"></div>
-                        <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 p-4 sm:p-6 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl">
-                            <p class="text-white text-xs sm:text-sm md:text-base font-medium leading-relaxed italic">
+                {{-- Left: Photo --}}
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-2xl overflow-hidden shadow-lg group aspect-[16/11] bg-[#F2F5F0]">
+                        <img src="{{ asset('image/foto1.jpg') }}" alt="Aksi Lapangan YOTA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0D381E]/85 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 p-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-xl">
+                            <p class="text-white text-xs sm:text-sm font-medium leading-relaxed">
                                 "{{ __('about.hero_quote') }}"
                             </p>
                         </div>
                     </div>
-                    <div class="absolute -top-6 -right-6 w-24 h-24 sm:w-32 sm:h-32 animate-bounce-slow pointer-events-none">
-                        <img src="{{ asset('image/yt.png') }}" class="w-full h-full object-contain drop-shadow-xl" alt="Haran YOTA">
-                    </div>
                 </div>
 
                 {{-- Right: Narrative --}}
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-lime-100 text-[#064e3b] text-[10px] font-black tracking-[0.25em] uppercase">
-                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                        <span>Our Essence</span>
-                    </div>
+                <div class="lg:col-span-6 space-y-5">
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29]">
+                        Identitas Kelembagaan
+                    </p>
 
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#064e3b] leading-tight tracking-tight uppercase">
-                        {{ __('about.title_yota') }} <br>
-                        <span class="text-lime-600 italic font-serif lowercase">{{ __('about.title_sub') }}</span>
-                    </h1>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0D381E] leading-tight tracking-tight">
+                        {{ __('about.title_yota') }} — {{ __('about.title_sub') }}
+                    </h2>
 
-                    <div class="space-y-4 text-slate-600 text-xs sm:text-sm md:text-base font-light leading-relaxed">
+                    <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
                         <p>{!! __('about.desc_1') !!}</p>
                         <p>{{ __('about.desc_2') }}</p>
                     </div>
 
-                    <div class="pt-4 grid grid-cols-2 gap-4 border-t border-slate-200">
-                        <div class="p-3 bg-white rounded-2xl border border-slate-100 shadow-xs">
-                            <span class="text-[9px] font-black text-lime-700 uppercase tracking-wider block mb-1">Tagline Organisasi</span>
-                            <span class="text-[#064e3b] font-bold text-xs sm:text-sm">Forum for Your High Performance</span>
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-slate-200/80">
+                        <div class="p-4 bg-white/90 rounded-2xl border border-slate-200/80">
+                            <span class="text-[11px] font-semibold text-[#144D29] uppercase tracking-wider block mb-1">Semangat Utama</span>
+                            <span class="text-[#0D381E] font-bold text-sm">Building Resilience from the Ground Up</span>
                         </div>
-                        <div class="p-3 bg-white rounded-2xl border border-slate-100 shadow-xs">
-                            <span class="text-[9px] font-black text-lime-700 uppercase tracking-wider block mb-1">Fokus Gerakan</span>
-                            <span class="text-[#064e3b] font-bold text-xs sm:text-sm">Muda, Peduli, Berinovasi untuk Bumi</span>
+                        <div class="p-4 bg-white/90 rounded-2xl border border-slate-200/80">
+                            <span class="text-[11px] font-semibold text-[#144D29] uppercase tracking-wider block mb-1">Fokus Gerakan</span>
+                            <span class="text-[#0D381E] font-bold text-sm">6 Program Areas &amp; Solusi Berkelanjutan</span>
                         </div>
                     </div>
                 </div>
@@ -65,17 +61,16 @@
     </section>
 
     {{-- 2. TIGA FOKUS TANTANGAN & PENDEKATAN --}}
-    <section class="py-16 md:py-24 bg-white border-y border-slate-200/80 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section class="py-16 md:py-24 bg-white/75 backdrop-blur-sm border-y border-slate-200/60 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
             {{-- Section Heading --}}
-            <div class="max-w-3xl mb-12 sm:mb-16">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-[#064e3b] text-[#d9f99d] text-[10px] font-black tracking-[0.25em] uppercase mb-3">
+            <div class="max-w-3xl mb-12">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
                     {{ __('focus.tagline') }}
-                </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#064e3b] leading-tight tracking-tight uppercase">
-                    {{ __('focus.title') }} <br>
-                    <span class="text-lime-600 italic font-serif lowercase">{{ __('focus.title_accent') }}</span>
+                </p>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0D381E] leading-tight tracking-tight">
+                    {{ __('focus.title') }} {{ __('focus.title_accent') }}
                 </h2>
             </div>
 

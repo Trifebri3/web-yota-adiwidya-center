@@ -1,51 +1,75 @@
 @extends('public.layouts.app')
 
-@section('content')
-<div class="bg-white min-h-screen">
-    <div class="bg-[#052c24] py-20 px-6">
-        <div class="max-w-7xl mx-auto text-center">
-            <h1 class="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter mb-4">Innovation Hub</h1>
-            <p class="text-lime-400 font-medium text-lg max-w-2xl mx-auto">Kumpulan teknologi tepat guna dan inovasi sosial untuk masa depan berkelanjutan.</p>
-        </div>
-    </div>
+@section('title', 'Products & Solutions — Teknologi & Layanan YOTA | SIYOTA.OR.ID')
 
-    <div class="max-w-7xl mx-auto px-6 -mt-8">
-        <form action="{{ route('public.products.index') }}" method="GET" class="bg-white p-4 rounded-3xl shadow-xl flex flex-col md:flex-row gap-4 border border-slate-100">
-            <div class="flex-1">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari inovasi..." class="w-full border-none bg-slate-50 rounded-2xl p-4 focus:ring-2 focus:ring-lime-400 outline-none">
-            </div>
-            <select name="category" class="bg-slate-50 border-none rounded-2xl p-4 font-bold text-slate-700 outline-none">
+@section('content')
+@include('public.components.page-hero', [
+    'eyebrow' => 'Our Products & Solutions',
+    'title' => 'Produk, Teknologi & Layanan Sosial',
+    'subtitle' => 'Katalog platform digital, perangkat AIoT tepat guna, layanan digitalisasi komunitas, dan produk edukasi yang dikembangkan ekosistem YOTA.',
+    'breadcrumb' => 'Products & Solutions',
+])
+
+{{-- 4 Kategori Solusi Utama --}}
+@include('public.components.products-solutions')
+
+{{-- Katalog Produk dari Database --}}
+<section class="py-16 lg:py-20 bg-transparent font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+        {{-- Filter Bar --}}
+        <form action="{{ route('public.products.index') }}" method="GET" class="bg-white/95 backdrop-blur-sm p-3.5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3 mb-12">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari produk, perangkat, atau solusi..." class="flex-1 bg-slate-50 border border-slate-200/70 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-[#144D29] focus:outline-none">
+            <select name="category" class="bg-slate-50 border border-slate-200/70 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-[#144D29] focus:outline-none">
                 <option value="">Semua Kategori</option>
                 @foreach($categories as $cat)
                     <option value="{{ $cat }}" {{ request('category') == $cat ? 'selected' : '' }}>{{ $cat }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="bg-lime-400 text-[#052c24] px-8 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-[#052c24] hover:text-white transition-all">Filter</button>
+            <button type="submit" class="bg-[#144D29] hover:bg-[#0D381E] text-white px-6 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                Filter
+            </button>
         </form>
-    </div>
 
-    <div class="max-w-7xl mx-auto px-6 py-20">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-            @foreach($products as $product)
-            <div class="group">
-                <div class="relative overflow-hidden rounded-[2.5rem] mb-6 shadow-2xl aspect-[4/5]">
-                    <img src="{{ asset('storage/' . $product->banner_image) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#052c24] via-transparent to-transparent opacity-80"></div>
-                    <div class="absolute bottom-8 left-8 right-8">
-                        <span class="text-lime-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2 block">{{ $product->category }}</span>
-                        <h3 class="text-white text-2xl font-black leading-tight mb-4">{{ $product->translation('name') }}</h3>
-                        <a href="{{ route('public.products.show', $product->slug) }}" class="inline-flex items-center gap-2 bg-white text-[#052c24] px-6 py-3 rounded-full text-xs font-black uppercase tracking-widest hover:bg-lime-400 transition-all">
-                            Lihat Detail
+        {{-- Products Grid --}}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            @forelse($products as $product)
+            @php
+                $prodImg = $product->banner_image ? asset('storage/' . $product->banner_image) : asset('noimage.svg');
+            @endphp
+            <article class="group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 flex flex-col">
+                <a href="{{ route('public.products.show', $product->slug) }}" class="block aspect-[16/10] overflow-hidden bg-[#F2F5F0]">
+                    <img src="{{ $prodImg }}" alt="{{ $product->translation('name') }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </a>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-md bg-[#F2F5F0] text-[#144D29] text-[11px] font-semibold mb-3">
+                            {{ $product->category ?? 'Solusi YOTA' }}
+                        </span>
+                        <h3 class="text-lg font-bold text-[#0D381E] leading-snug group-hover:text-[#144D29] transition-colors mb-3">
+                            <a href="{{ route('public.products.show', $product->slug) }}">{{ $product->translation('name') }}</a>
+                        </h3>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500">Produk &amp; Inovasi YOTA</span>
+                        <a href="{{ route('public.products.show', $product->slug) }}" class="text-sm font-semibold text-[#144D29] hover:text-[#0D381E]">
+                            Lihat Detail →
                         </a>
                     </div>
                 </div>
+            </article>
+            @empty
+            <div class="col-span-full bg-white/90 rounded-2xl border border-slate-200 p-12 text-center">
+                <img src="{{ asset('noimage.svg') }}" alt="Belum ada produk" class="w-32 h-32 mx-auto object-contain mb-4">
+                <h3 class="text-lg font-bold text-[#0D381E]">Produk belum ditemukan</h3>
+                <p class="text-sm text-slate-500 mt-1">Coba kata kunci atau kategori lain.</p>
             </div>
-            @endforeach
+            @endforelse
         </div>
 
         <div class="mt-12">
             {{ $products->links() }}
         </div>
     </div>
-</div>
+</section>
 @endsection

@@ -1,17 +1,16 @@
 @extends('public.layouts.app')
-@section('title', 'Visi & Misi | Yota adiwidya center')
+@section('title', 'Visi & Misi — Yayasan Yota Wujudkan Asa | SIYOTA.OR.ID')
 
 @section('content')
+@include('public.components.page-hero', [
+    'eyebrow' => 'Tentang Kami · Arah Strategis',
+    'title' => __('vision.title') ?: 'Visi & Misi Yayasan',
+    'subtitle' => __('vision.subtitle') ?: 'Arah jangka panjang Yayasan Yota Wujudkan Asa dalam membangun ketangguhan masyarakat dari akar rumput.',
+    'breadcrumb' => 'Visi & Misi',
+])
 
-<section class="bg-[#FDFDFB] py-32 relative overflow-hidden font-['Plus_Jakarta_Sans']">
-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-lime-100/30 rounded-full blur-[120px] -z-10"></div>
-
+<section class="bg-transparent py-16 lg:py-24 relative overflow-hidden font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
-
-        <div class="text-center mb-24">
-            <h2 class="text-xs font-black tracking-[0.4em] text-[#064e3b] uppercase mb-4">{{ __('vision.title') }}</h2>
-            <p class="text-lg text-slate-500 font-light max-w-2xl mx-auto italic">{{ __('vision.subtitle') }}</p>
-        </div>
 
         <div class="relative mb-32 group">
             <div class="absolute -inset-4 bg-slate-50 rounded-[4rem] scale-95 group-hover:scale-100 transition-transform duration-700 -z-10"></div>

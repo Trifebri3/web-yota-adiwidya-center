@@ -1,23 +1,20 @@
 @extends('public.layouts.app')
+@section('title', 'Kajian Ilmiah & Riset Terapan — SIYOTA.OR.ID')
 
 @section('content')
-<div class="bg-[#F8FAFC] min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ openFilter: false }">
-    <section class="bg-[#052c24] pt-44 pb-32 px-4 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0\' 0 \'60\' 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23BEF264\' fill-opacity=\'0.4\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
-        </div>
+@include('public.components.page-hero', [
+    'eyebrow' => 'Knowledge, Publication & Advocacy',
+    'title' => 'Kajian Ilmiah & Riset Terapan',
+    'subtitle' => __('scientific.hero_subtitle') ?: 'Publikasi penelitian, telaah ilmiah, dan analisis berbasis bukti untuk mendukung inovasi sosial dan kebijakan berkelanjutan.',
+    'breadcrumb' => 'Kajian Ilmiah',
+])
 
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <h1 class="text-4xl md:text-6xl font-black text-white tracking-tighter mb-6 uppercase italic">
-                Scientific <span class="text-[#BEF264]">{{ __('scientific.hero_title') }}</span>
-            </h1>
-            <p class="text-white/70 text-lg mb-12 font-medium max-w-2xl mx-auto leading-relaxed">
-                {{ __('scientific.hero_subtitle') }}
-            </p>
-
-            <form action="{{ route('public.kajianilmiah.index') }}" method="GET" class="relative max-w-2xl mx-auto">
+<div class="bg-transparent min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ openFilter: false }">
+    <section class="pt-10 pb-6 px-6">
+        <div class="max-w-3xl mx-auto relative z-10">
+            <form action="{{ route('public.kajianilmiah.index') }}" method="GET" class="relative">
                 <input type="text" name="search" value="{{ request('search') }}"
-                    class="w-full bg-white/10 border border-white/20 rounded-3xl py-6 px-8 text-white placeholder:text-white/40 focus:ring-4 focus:ring-[#BEF264]/20 focus:bg-white/20 transition-all backdrop-blur-md outline-none"
+                    class="w-full bg-white/95 border border-slate-200 rounded-2xl py-4 px-6 text-slate-900 placeholder:text-slate-400 focus:ring-2 focus:ring-[#144D29] shadow-sm outline-none"
                     placeholder="{{ __('scientific.search_placeholder') }}">
                 <button type="submit" class="absolute right-3 top-3 bg-[#BEF264] text-[#052c24] px-6 py-3 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:scale-95 transition-all">
                     Search
