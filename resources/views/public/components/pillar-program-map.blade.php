@@ -167,6 +167,30 @@
     $totalRegencies = $regencyList->count();
     $totalActivities = $dbPrograms->count();
 
+    // Agregasi per Provinsi untuk Choropleth Polygon Indonesia
+    $provincesAgg = [];
+    foreach ($regencyList as $reg) {
+        $pKey = strtoupper($reg['province']);
+        if ($pKey === 'D.I. YOGYAKARTA') $pKey = 'DAERAH ISTIMEWA YOGYAKARTA';
+        if (!isset($provincesAgg[$pKey])) {
+            $provincesAgg[$pKey] = [
+                'province' => $reg['province'],
+                'activities_count' => 0,
+                'beneficiaries_total' => 0,
+                'regencies' => [],
+                'areas' => [],
+            ];
+        }
+        $provincesAgg[$pKey]['activities_count'] += $reg['activities_count'];
+        $provincesAgg[$pKey]['beneficiaries_total'] += $reg['beneficiaries_total'];
+        $provincesAgg[$pKey]['regencies'][] = $reg['regency'];
+        foreach ($reg['areas'] as $ar) {
+            if (!in_array($ar, $provincesAgg[$pKey]['areas'], true)) {
+                $provincesAgg[$pKey]['areas'][] = $ar;
+            }
+        }
+    }
+
     // Urutkan tahun milestone dari terbaru ke terlama
     krsort($milestonesByYear);
     $yearsList = array_keys($milestonesByYear);
@@ -482,16 +506,59 @@
 <script>
     (function () {
         const regenciesData = @json($regencyList->values());
+        const provincesAgg = @json($provincesAgg);
+        const geoJsonUrl = @json(asset('data/indonesia-provinces.geojson'));
         let regencyMap = null;
         let regencyMarkers = {};
+
+        function normalizeProvName(raw) {
+            if (!raw) return '';
+            const up = String(raw).trim().toUpperCase();
+            if (up === 'PROBANTEN') return 'BANTEN';
+            if (up === 'DI. ACEH') return 'ACEH';
+            if (up === 'NUSATENGGARA BARAT') return 'NUSA TENGGARA BARAT';
+            return up;
+        }
+
+        function getProvinceStyle(feature) {
+            const rawName = (feature.properties && (feature.properties.Propinsi || feature.properties.PROVINSI || feature.properties.name)) || '';
+            const key = normalizeProvName(rawName);
+            const agg = provincesAgg[key] || provincesAgg[rawName.toUpperCase()] || null;
+            const count = agg ? agg.activities_count : 0;
+
+            // Gradasi hijau YOTA seperti peta choropleth satelit Indonesia
+            let fillColor = '#6EE7B7';
+            let fillOpacity = 0.36;
+            if (count >= 10) {
+                fillColor = '#144D29';
+                fillOpacity = 0.78;
+            } else if (count >= 4) {
+                fillColor = '#15803D';
+                fillOpacity = 0.70;
+            } else if (count >= 1) {
+                fillColor = '#22C55E';
+                fillOpacity = 0.60;
+            }
+
+            return {
+                color: '#ffffff',
+                weight: 1.3,
+                opacity: 0.92,
+                fillColor: fillColor,
+                fillOpacity: fillOpacity
+            };
+        }
 
         function initYotaRegencyMap() {
             const el = document.getElementById('yotaRegencyMap');
             if (!el || regencyMap) return;
 
+            // Fokus awal Nusantara (seperti referensi peta satelit Indonesia)
             regencyMap = L.map('yotaRegencyMap', {
-                center: [-6.98, 107.65],
-                zoom: 9,
+                center: [-2.2, 117.5],
+                zoom: 5,
+                minZoom: 4,
+                maxZoom: 15,
                 scrollWheelZoom: false,
                 zoomControl: false
             });
@@ -505,7 +572,7 @@
             });
             const satLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
                 maxZoom: 15,
-                opacity: 0.9
+                opacity: 0.92
             });
             const satelliteGroup = L.layerGroup([satBase, satLabels]).addTo(regencyMap);
 
@@ -519,8 +586,46 @@
                 'Topografi Wilayah': topoLayer
             }, null, { position: 'topleft' }).addTo(regencyMap);
 
-            const bounds = [];
+            // 1. Layer Poligon Choropleth Seluruh Indonesia (Batas Putih + Gradasi Hijau YOTA)
+            fetch(geoJsonUrl)
+                .then(res => res.json())
+                .then(geoData => {
+                    L.geoJSON(geoData, {
+                        style: getProvinceStyle,
+                        onEachFeature: function (feature, layer) {
+                            const rawName = (feature.properties && (feature.properties.Propinsi || feature.properties.name)) || 'Indonesia';
+                            const key = normalizeProvName(rawName);
+                            const agg = provincesAgg[key] || provincesAgg[rawName.toUpperCase()] || null;
+                            const labelName = agg ? agg.province : rawName.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 
+                            layer.bindTooltip(
+                                agg
+                                    ? `<strong>${labelName}</strong> · ${agg.activities_count} kegiatan (${Number(agg.beneficiaries_total).toLocaleString('id-ID')}+ penerima manfaat)`
+                                    : `<strong>${labelName}</strong> · Wilayah Ekspansi YOTA`,
+                                { sticky: true, direction: 'top' }
+                            );
+
+                            layer.on({
+                                mouseover: function (e) {
+                                    e.target.setStyle({
+                                        weight: 2.2,
+                                        color: '#BEF264',
+                                        fillOpacity: agg ? 0.85 : 0.52
+                                    });
+                                },
+                                mouseout: function (e) {
+                                    e.target.setStyle(getProvinceStyle(feature));
+                                },
+                                click: function (e) {
+                                    regencyMap.fitBounds(e.target.getBounds(), { padding: [40, 40], maxZoom: 9 });
+                                }
+                            });
+                        }
+                    }).addTo(regencyMap);
+                })
+                .catch(() => {});
+
+            // 2. Pin Agregat per Kabupaten/Kota (Bukan titik alamat persis)
             regenciesData.forEach(reg => {
                 const icon = L.divIcon({
                     className: 'yota-regency-pin',
@@ -532,7 +637,7 @@
                     iconAnchor: [70, 17]
                 });
 
-                const actsHtml = (reg.activities || []).slice(0, 5).map(a =>
+                const actsHtml = (reg.activities || []).slice(0, 6).map(a =>
                     `<li class="flex items-start justify-between gap-2 py-1 border-b border-slate-100 last:border-0">
                         <a href="${a.url}" class="text-[11px] font-semibold text-[#0D381E] hover:text-[#144D29] leading-snug">${a.title}</a>
                         <span class="text-[10px] text-slate-400 shrink-0">${a.year}</span>
@@ -572,31 +677,19 @@
                 const marker = L.marker([reg.lat, reg.lng], { icon }).addTo(regencyMap);
                 marker.bindPopup(popupHtml, { maxWidth: 340 });
                 regencyMarkers[reg.regency] = { marker, reg };
-                bounds.push([reg.lat, reg.lng]);
             });
-
-            if (bounds.length > 1) {
-                regencyMap.fitBounds(bounds, { padding: [60, 60], maxZoom: 10 });
-            } else if (bounds.length === 1) {
-                regencyMap.setView(bounds[0], 10);
-            }
         }
 
         window.yotaFocusRegency = function (name) {
             const entry = regencyMarkers[name];
             if (!entry || !regencyMap) return;
-            regencyMap.flyTo([entry.reg.lat, entry.reg.lng], 11, { duration: 0.9 });
+            regencyMap.flyTo([entry.reg.lat, entry.reg.lng], 10, { duration: 0.9 });
             setTimeout(() => entry.marker.openPopup(), 450);
         };
 
         window.yotaFocusAllRegencies = function () {
             if (!regencyMap) return;
-            const pts = regenciesData.map(r => [r.lat, r.lng]);
-            if (pts.length > 1) {
-                regencyMap.fitBounds(pts, { padding: [60, 60], maxZoom: 10 });
-            } else if (pts.length === 1) {
-                regencyMap.setView(pts[0], 10);
-            }
+            regencyMap.flyTo([-2.2, 117.5], 5, { duration: 0.8 });
             regencyMap.closePopup();
         };
 
