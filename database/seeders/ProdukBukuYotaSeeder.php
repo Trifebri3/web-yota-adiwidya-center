@@ -327,6 +327,34 @@ class ProdukBukuYotaSeeder extends Seeder
             );
         }
 
+        if (Schema::hasTable('publications')) {
+            Publication::updateOrCreate(
+                ['slug' => 'tim-dukungan-yota-raih-finalis-top-8-green-champions-2026-pertanian-regeneratif'],
+                [
+                    'type' => 'berita_resmi',
+                    'title' => [
+                        'id' => 'Tim Dukungan YOTA Tembus Finalis Top 8 Green Champions 2026 Lewat Inovasi Pertanian Regeneratif',
+                        'en' => 'YOTA-Supported Team Named Top 8 Finalist at Green Champions 2026 with Regenerative Agriculture Innovation',
+                    ],
+                    'description' => [
+                        'id' => 'Kelompok inovator muda yang didukung Yayasan Yota Wujudkan Asa berhasil meraih predikat Finalis Top 8 pada Awarding Day Green Champions 2026 (IDISS 2026) lewat gagasan dan solusi pertanian regeneratif berbasis teknologi.',
+                        'en' => 'A young innovator team supported by Yayasan Yota Wujudkan Asa achieved Top 8 Finalist honors at the Green Champions 2026 Awarding Day (IDISS 2026) with a technology-enabled regenerative agriculture solution.',
+                    ],
+                    'content' => [
+                        'id' => '<p>Prestasi membanggakan kembali ditorehkan oleh kelompok inovator muda yang didukung <strong>Yayasan Yota Wujudkan Asa (SIYOTA)</strong>. Pada ajang <strong>Awarding Day Green Champions 2026 — Indonesia Digital Innovation Sustainability Summit (IDISS 2026)</strong> yang diselenggarakan bersama <em>Green Democracy Institute</em>, tim berhasil menembus jajaran <strong>Finalis Top 8 Nasional</strong>.</p><p>Mengusung solusi <strong>pertanian regeneratif</strong> yang memadukan pemulihan kesuburan tanah, efisiensi sumber daya, serta pemanfaatan teknologi digital tepat guna bagi petani lokal, tim menunjukkan bahwa inovasi pemuda dapat menjawab tantangan krisis iklim sekaligus memperkuat ketahanan pangan masyarakat.</p><figure class="my-6 overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/green-champions-2026-2.jpg" alt="Panggung Awarding Day Green Champions 2026 IDISS" class="w-full max-h-[520px] object-contain bg-slate-950" loading="lazy"></figure><p>Dukungan pendampingan dan ekosistem inovasi YOTA menjadi bukti nyata komitmen yayasan dalam mendorong lahirnya generasi muda yang tidak hanya peduli terhadap isu lingkungan, tetapi juga mampu menghadirkan solusi berkelanjutan yang diakui di tingkat nasional.</p>',
+                        'en' => '<p>A young innovator team supported by <strong>Yayasan Yota Wujudkan Asa (SIYOTA)</strong> earned <strong>Top 8 National Finalist</strong> honors at the <strong>Green Champions 2026 Awarding Day — Indonesia Digital Innovation Sustainability Summit (IDISS 2026)</strong> hosted with the Green Democracy Institute.</p><p>Championing a <strong>regenerative agriculture</strong> model that unites soil restoration, resource efficiency, and practical digital technology for local farmers, the team demonstrated how youth-led innovation can simultaneously tackle climate resilience and rural food security.</p><figure class="my-6 overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/green-champions-2026-2.jpg" alt="Green Champions 2026 Awarding Day Stage" class="w-full max-h-[520px] object-contain bg-slate-950" loading="lazy"></figure>',
+                    ],
+                    'banner' => 'omc/banners/green-champions-2026-1.jpg',
+                    'author' => 'Tim Redaksi YOTA',
+                    'published_at' => Carbon::now()->subMinute(),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
+        }
+
         if (Schema::hasTable('galleries')) {
             Gallery::updateOrCreate(
                 ['slug' => 'tri-febriansah-finalis-generaz-berbakti-bca-2026'],
@@ -337,6 +365,28 @@ class ProdukBukuYotaSeeder extends Seeder
                     'description' => 'Presentasi finalis Genera-Z Berbakti BCA 2026 oleh Tri Febriansah, Direktur Eksekutif Yayasan Yota Wujudkan Asa mewakili UIN Sunan Gunung Djati Bandung.',
                     'is_active' => true,
                     'order' => 1,
+                ]
+            );
+            Gallery::updateOrCreate(
+                ['slug' => 'green-champions-2026-tim-pertanian-regeneratif-1'],
+                [
+                    'title' => 'Tim Dukungan YOTA — Finalis Top 8 Green Champions 2026 (IDISS 2026)',
+                    'image' => 'omc/banners/green-champions-2026-1.jpg',
+                    'category' => 'Innovation & Research',
+                    'description' => 'Kelompok inovator muda dukungan YOTA yang menjadi Finalis Top 8 Green Champions 2026 dengan inovasi pertanian regeneratif.',
+                    'is_active' => true,
+                    'order' => 2,
+                ]
+            );
+            Gallery::updateOrCreate(
+                ['slug' => 'green-champions-2026-awarding-stage-2'],
+                [
+                    'title' => 'Awarding Day Green Champions 2026 — Penganugerahan Finalis Top 8 Pertanian Regeneratif',
+                    'image' => 'omc/banners/green-champions-2026-2.jpg',
+                    'category' => 'Innovation & Research',
+                    'description' => 'Momen penganugerahan Finalis Top 8 Green Champions 2026 pada Indonesia Digital Innovation Sustainability Summit (IDISS 2026).',
+                    'is_active' => true,
+                    'order' => 3,
                 ]
             );
         }
