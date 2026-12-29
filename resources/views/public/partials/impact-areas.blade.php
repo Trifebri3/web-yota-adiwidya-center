@@ -58,54 +58,54 @@
 {{-- ========================================================================= --}}
 {{-- WHAT WE DO — SIX PROGRAM AREAS (ENAM BIDANG PROGRAM UTAMA YOTA)           --}}
 {{-- ========================================================================= --}}
-<section class="{{ !empty($hideHeader) ? 'pt-14 pb-16 lg:pt-18 lg:pb-20' : 'py-20 lg:py-24' }} bg-transparent font-['Plus_Jakarta_Sans']" id="program-areas">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<section class="{{ !empty($hideHeader) ? 'pt-10 pb-12 md:pt-16 md:pb-20' : 'py-10 md:py-20 lg:py-24' }} bg-transparent font-['Plus_Jakarta_Sans']" id="program-areas">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Section Header (hidden when embedded below dedicated page-hero) --}}
         @if(empty($hideHeader))
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-6 mb-6 md:mb-12">
             <div class="max-w-2xl">
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
+                <p class="text-[11px] md:text-xs font-semibold uppercase tracking-[0.16em] text-[#144D29] mb-1.5">
                     What We Do · Program Areas
                 </p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
+                <h2 class="text-xl sm:text-3xl md:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
                     Enam bidang utama pelaksanaan misi YOTA
                 </h2>
-                <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
+                <p class="text-xs sm:text-sm md:text-base text-slate-600 mt-2 leading-relaxed">
                     We develop people, empower communities, protect ecosystems, and advance practical innovations for a more resilient future.
                 </p>
             </div>
 
             <a href="{{ route('public.impact-areas.index') }}"
-               class="inline-flex items-center gap-2 text-sm font-semibold text-[#144D29] hover:text-[#0D381E] transition-colors group shrink-0">
+               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#144D29] hover:text-[#0D381E] transition-colors group shrink-0">
                 <span>Lihat semua bidang program</span>
                 <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
         </div>
         @endif
 
-        {{-- Clean 3-Column Editorial Program Areas Grid --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {{-- Mobile: 2 Kolom Ringkas | Tablet: 2 Kolom | Desktop: 3 Kolom --}}
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
             @foreach($programAreas as $area)
-            <article class="group bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200/80 hover:border-[#144D29]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+            <article class="group bg-white/90 backdrop-blur-sm rounded-2xl p-3.5 md:p-7 border border-slate-200/80 hover:border-[#144D29]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F2F5F0] text-[#144D29] font-mono text-xs font-bold group-hover:bg-[#144D29] group-hover:text-[#BEF264] transition-colors">
+                    <div class="flex items-center justify-between mb-2.5 md:mb-4">
+                        <span class="inline-flex items-center justify-center w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-[#F2F5F0] text-[#144D29] font-mono text-[11px] md:text-xs font-bold group-hover:bg-[#144D29] group-hover:text-[#BEF264] transition-colors">
                             {{ $area['code'] }}
                         </span>
-                        <span class="text-[11px] font-medium text-slate-400">Program Area</span>
+                        <span class="hidden sm:inline text-[11px] font-medium text-slate-400">Program Area</span>
                     </div>
 
-                    <h3 class="text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors leading-snug mb-2.5">
+                    <h3 class="text-sm sm:text-base md:text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors leading-snug mb-1.5 md:mb-2.5">
                         <a href="{{ route('public.impact-areas.show', $area['slug']) }}">{{ $area['name'] }}</a>
                     </h3>
 
-                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                    <p class="text-[11px] sm:text-xs md:text-sm text-slate-600 leading-relaxed line-clamp-3 md:line-clamp-none mb-3 md:mb-5">
                         {{ $area['summary'] }}
                     </p>
 
-                    {{-- Cakupan Ringkas --}}
-                    <div class="flex flex-wrap gap-1.5 mb-6">
+                    {{-- Cakupan Ringkas (Hidden di layar sangat kecil agar hemat ruang) --}}
+                    <div class="hidden sm:flex flex-wrap gap-1.5 mb-5">
                         @foreach(array_slice($area['scopes'], 0, 3) as $scope)
                             <span class="px-2.5 py-1 rounded-md bg-[#F6F8F5] text-slate-600 text-[11px] font-medium border border-slate-200/60">
                                 {{ $scope }}
@@ -114,10 +114,10 @@
                     </div>
                 </div>
 
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="pt-2.5 md:pt-4 border-t border-slate-100 flex items-center justify-between">
                     <a href="{{ route('public.impact-areas.show', $area['slug']) }}"
-                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#144D29] hover:text-[#0D381E] group/link">
-                        <span>Explore programs</span>
+                       class="inline-flex items-center gap-1 text-xs md:text-sm font-semibold text-[#144D29] hover:text-[#0D381E] group/link">
+                        <span>Explore</span>
                         <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
                 </div>

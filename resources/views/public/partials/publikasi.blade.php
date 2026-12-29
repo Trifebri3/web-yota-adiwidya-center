@@ -31,63 +31,63 @@
 {{-- ========================================================================= --}}
 {{-- PUBLIKASI, KABAR & KAJIAN ILMIAH (EDITORIAL MAGAZINE LAYOUT ALA CERAH)    --}}
 {{-- ========================================================================= --}}
-<section class="py-20 lg:py-24 bg-white/75 backdrop-blur-sm border-y border-slate-200/60 font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<section class="py-10 md:py-20 lg:py-24 bg-white/75 backdrop-blur-sm border-y border-slate-200/60 font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {{-- Header --}}
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 md:gap-4 mb-6 md:mb-12">
             <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
+                <p class="text-[11px] md:text-xs font-semibold uppercase tracking-[0.16em] text-[#144D29] mb-1.5">
                     Publikasi &amp; Pengetahuan
                 </p>
-                <h2 class="text-3xl sm:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
+                <h2 class="text-xl sm:text-3xl md:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
                     Kabar terbaru, opini, dan kajian ilmiah
                 </h2>
             </div>
 
             <a href="{{ route('public.publications.index') }}"
-               class="inline-flex items-center gap-2 text-sm font-semibold text-[#144D29] hover:text-[#0D381E] transition-colors group">
+               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#144D29] hover:text-[#0D381E] transition-colors group">
                 <span>Semua publikasi</span>
                 <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
         </div>
 
         {{-- Editorial Grid: Left Featured + Right Clean Stack --}}
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
 
-            {{-- Featured Publication (5 cols) --}}
+            {{-- Featured Publication (Compact Horizontal di HP, Featured Card di Desktop) --}}
             @if($featured)
             @php
                 $featuredImage = $resolveImg($featured->banner ?? null);
-                $featuredTitle = is_array($featured->title ?? null) ? ($featured->title[$lang] ?? reset($featured->title)) : ($featured->title ?? '');
-                $featuredContent = is_array($featured->content ?? null) ? ($featured->content[$lang] ?? reset($featured->content)) : ($featured->content ?? '');
+                $featuredTitle = is_array($featured->title ?? null) ? ($featured->title[$lang] ?? array_values($featured->title)[0] ?? '') : ($featured->title ?? '');
+                $featuredContent = is_array($featured->content ?? null) ? ($featured->content[$lang] ?? array_values($featured->content)[0] ?? '') : ($featured->content ?? '');
             @endphp
-            <article class="lg:col-span-5 group bg-[#F6F8F5] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/40 hover:shadow-md transition-all duration-300">
-                <a href="{{ route('public.publications.show', $featured->slug) }}" class="block aspect-[16/10] overflow-hidden bg-slate-200">
+            <article class="lg:col-span-5 group bg-[#F6F8F5] rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/40 hover:shadow-md transition-all duration-300 flex flex-row lg:flex-col">
+                <a href="{{ route('public.publications.show', $featured->slug) }}" class="block w-28 sm:w-36 lg:w-full shrink-0 lg:aspect-[16/10] overflow-hidden bg-slate-200">
                     <img src="{{ $featuredImage }}"
                          alt="{{ $featuredTitle }}"
                          loading="lazy"
                          onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-3');"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </a>
-                <div class="p-7">
-                    <div class="flex items-center gap-3 text-xs font-semibold text-[#144D29] mb-3">
+                <div class="p-3.5 sm:p-5 lg:p-7 flex-1 min-w-0">
+                    <div class="flex items-center gap-2 text-[10px] sm:text-xs font-semibold text-[#144D29] mb-1.5 lg:mb-3">
                         <span class="uppercase tracking-wider">{{ $featured->type ?? 'Publikasi' }}</span>
                         @if($featured->published_at)
                         <span class="text-slate-300">•</span>
                         <span class="text-slate-500 font-normal">{{ \Carbon\Carbon::parse($featured->published_at)->translatedFormat('d M Y') }}</span>
                         @endif
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-[#0D381E] leading-snug mb-3 group-hover:text-[#144D29] transition-colors line-clamp-3">
+                    <h3 class="text-sm sm:text-lg lg:text-2xl font-bold text-[#0D381E] leading-snug mb-1.5 lg:mb-3 group-hover:text-[#144D29] transition-colors line-clamp-2 lg:line-clamp-3">
                         <a href="{{ route('public.publications.show', $featured->slug) }}">{{ $featuredTitle }}</a>
                     </h3>
-                    <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-5">
+                    <p class="hidden sm:block text-xs lg:text-sm text-slate-600 leading-relaxed line-clamp-2 lg:line-clamp-3 mb-3 lg:mb-5">
                         {{ Str::limit(strip_tags($featuredContent), 150) }}
                     </p>
                     <a href="{{ route('public.publications.show', $featured->slug) }}"
-                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#144D29] hover:text-[#0D381E]">
+                       class="inline-flex items-center gap-1 text-xs lg:text-sm font-semibold text-[#144D29] hover:text-[#0D381E]">
                         <span>Baca selengkapnya</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        <svg class="w-3.5 h-3.5 lg:w-4 lg:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
                 </div>
             </article>

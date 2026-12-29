@@ -8,89 +8,95 @@
 @endphp
 
 @if(!empty($osProjects))
-<section id="transparansi-yota-os" class="py-20 bg-[#EFF4EE]/70 backdrop-blur-[2px]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<section id="transparansi-yota-os" class="py-10 md:py-20 bg-[#EFF4EE]/70 backdrop-blur-[2px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-10">
         <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
             <div>
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#144D29] text-xs font-semibold uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#144D29] text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
                     Sinkronisasi Langsung · os.siyota.or.id
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
+                <h2 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1.5">
                     Transparansi Proyek, Progres &amp; Dampak Lapangan
                 </h2>
-                <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
                     Data proyek, capaian program, penerima manfaat, titik lokasi GIS, dan jejak karbon terverifikasi langsung dari YOTA OS.
                 </p>
             </div>
-            <a href="{{ route('public.transparansi.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#144D29] text-white text-sm font-medium hover:bg-emerald-900 transition self-start">
-                Buka Portal Transparansi Lengkap →
+            <a href="{{ route('public.transparansi.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#144D29] text-white text-xs sm:text-sm font-medium hover:bg-emerald-900 transition self-start">
+                Portal Transparansi →
             </a>
         </div>
 
-        <!-- 3 KPI Cards (Matching os.siyota.or.id Portal Transparansi Publik) -->
-        <div class="grid sm:grid-cols-3 gap-4">
-            <div class="rounded-2xl bg-white p-6 border border-slate-200/70 shadow-xs">
-                <p class="text-xs font-medium text-slate-500">Proyek &amp; Program Publik</p>
-                <p class="text-2xl font-bold text-slate-900 mt-1">
-                    {{ $osSummary['projects_count'] ?? 0 }} Proyek · {{ $osSummary['programs_count'] ?? 0 }} Program
+        <!-- 3 KPI Cards: Selalu 1 Baris (3 Kolom) di HP, Tablet & Desktop -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-4">
+            <div class="rounded-xl sm:rounded-2xl bg-white p-2.5 sm:p-5 md:p-6 border border-slate-200/70 shadow-xs">
+                <p class="text-[10px] sm:text-xs font-medium text-slate-500 leading-tight">Proyek &amp; Program</p>
+                <p class="text-xs sm:text-xl md:text-2xl font-bold text-slate-900 mt-1 leading-tight">
+                    {{ $osSummary['projects_count'] ?? 0 }} · {{ $osSummary['programs_count'] ?? 0 }}
+                    <span class="hidden sm:inline text-base font-semibold text-slate-500">Program</span>
                 </p>
-                <p class="text-xs text-[#144D29] mt-1">Rata-rata progres: {{ $osSummary['avg_progress_percent'] ?? 0 }}%</p>
+                <p class="text-[9px] sm:text-xs text-[#144D29] font-medium mt-1">Progres {{ $osSummary['avg_progress_percent'] ?? 0 }}%</p>
             </div>
 
-            <div class="rounded-2xl bg-white p-6 border border-slate-200/70 shadow-xs">
-                <p class="text-xs font-medium text-slate-500">Jejak Karbon Terverifikasi (Bruto)</p>
-                <p class="text-2xl font-bold text-slate-900 mt-1">
+            <div class="rounded-xl sm:rounded-2xl bg-white p-2.5 sm:p-5 md:p-6 border border-slate-200/70 shadow-xs">
+                <p class="text-[10px] sm:text-xs font-medium text-slate-500 leading-tight">Jejak Karbon</p>
+                <p class="text-xs sm:text-xl md:text-2xl font-bold text-slate-900 mt-1 leading-tight">
                     {{ $osCarbon['gross_generated_tonnes'] ?? 0 }} t CO₂e
                 </p>
-                <p class="text-xs text-slate-500 mt-1">
-                    Emisi Terhindar (Terpisah): {{ $osCarbon['avoided_tonnes'] ?? 0 }} t CO₂e
+                <p class="text-[9px] sm:text-xs text-slate-500 mt-1 leading-tight">
+                    Terhindar: {{ $osCarbon['avoided_tonnes'] ?? 0 }} t
                 </p>
             </div>
 
-            <div class="rounded-2xl bg-white p-6 border border-slate-200/70 shadow-xs">
-                <p class="text-xs font-medium text-slate-500">Titik Lokasi &amp; Penerima Manfaat</p>
-                <p class="text-2xl font-bold text-slate-900 mt-1">
-                    {{ $osSummary['public_sites_count'] ?? 0 }} Lokasi · {{ number_format($osSummary['total_beneficiaries_target'] ?? 0) }} Jiwa
+            <div class="rounded-xl sm:rounded-2xl bg-white p-2.5 sm:p-5 md:p-6 border border-slate-200/70 shadow-xs">
+                <p class="text-[10px] sm:text-xs font-medium text-slate-500 leading-tight">Lokasi &amp; Penerima</p>
+                <p class="text-xs sm:text-xl md:text-2xl font-bold text-slate-900 mt-1 leading-tight">
+                    {{ $osSummary['public_sites_count'] ?? 0 }} · {{ number_format($osSummary['total_beneficiaries_target'] ?? 0) }}
                 </p>
-                <p class="text-xs text-slate-500 mt-1">Lokasi terverifikasi persetujuan privasi</p>
+                <p class="text-[9px] sm:text-xs text-slate-500 mt-1 leading-tight">Jiwa terverifikasi</p>
             </div>
         </div>
 
-        <!-- Program & Dokumentasi Lapangan Grid -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Program & Dokumentasi Lapangan: Horizontal di HP, Grid di Tablet/Desktop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-6">
             @foreach($osProjects as $project)
                 @foreach($project['programs'] ?? [] as $program)
-                    <article class="rounded-2xl bg-white border border-slate-200/70 overflow-hidden shadow-xs flex flex-col justify-between">
-                        <div>
-                            <div class="relative h-44 bg-emerald-950/10">
+                    <article class="rounded-2xl bg-white border border-slate-200/70 overflow-hidden shadow-xs flex flex-row sm:flex-col justify-between">
+                        <div class="flex flex-row sm:flex-col flex-1 min-w-0">
+                            <div class="relative w-24 sm:w-full sm:h-44 shrink-0 bg-emerald-950/10">
                                 @if(!empty($program['photo_url']))
                                     <img src="{{ $program['photo_url'] }}" alt="{{ $program['name'] }}" class="w-full h-full object-cover" loading="lazy">
                                 @else
-                                    <div class="w-full h-full flex items-center justify-center text-[#144D29]/40 text-xs font-semibold">
-                                        {{ $project['code'] }} · {{ $program['code'] }}
+                                    <div class="w-full h-full flex items-center justify-center text-[#144D29]/40 text-[10px] sm:text-xs font-semibold p-2 text-center">
+                                        {{ $project['code'] }}
                                     </div>
                                 @endif
-                                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#144D29] text-white text-[11px] font-semibold">
+                                <span class="hidden sm:inline-block absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#144D29] text-white text-[11px] font-semibold">
                                     {{ $program['code'] }}
                                 </span>
                             </div>
 
-                            <div class="p-5 space-y-2.5">
-                                <div class="flex items-center justify-between text-xs">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#144D29] font-semibold">
+                            <div class="p-3 sm:p-5 space-y-1.5 sm:space-y-2.5 flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-[#144D29] font-semibold truncate">
                                         {{ $program['status'] }}
                                     </span>
-                                    <span class="font-semibold text-[#144D29]">
-                                        Progres {{ $program['progress_percent'] }}%
+                                    <span class="font-semibold text-[#144D29] shrink-0">
+                                        {{ $program['progress_percent'] }}%
                                     </span>
                                 </div>
-                                <h3 class="font-bold text-slate-900 text-base leading-snug">{{ $program['name'] }}</h3>
-                                <p class="text-sm text-slate-600 line-clamp-3">{{ $program['description'] }}</p>
+                                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug line-clamp-2">{{ $program['name'] }}</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 sm:line-clamp-3">{{ $program['description'] }}</p>
+                                <div class="sm:hidden pt-1">
+                                    <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full bg-[#144D29]" style="width: {{ min(100, (float) $program['progress_percent']) }}%"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="px-5 pb-5 space-y-2">
+                        <div class="hidden sm:block px-5 pb-5 space-y-2">
                             <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
                                 <div class="h-full bg-[#144D29]" style="width: {{ min(100, (float) $program['progress_percent']) }}%"></div>
                             </div>
