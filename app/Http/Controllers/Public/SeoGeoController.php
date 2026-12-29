@@ -164,6 +164,69 @@ class SeoGeoController extends Controller
     }
 
     /**
+     * Dedicated Google News XML Sitemap (/news-sitemap.xml)
+     * Compliant with http://www.google.com/schemas/sitemap-news/0.9
+     */
+    public function newsSitemap(): Response
+    {
+        $xml = Cache::remember('siyota_google_news_sitemap_xml', 900, function () {
+            $base = 'https://siyota.or.id';
+            $articles = collect();
+
+            if (Schema::hasTable('publications')) {
+                // Google News prefers articles from the last 48h; fallback to latest 30 verified articles so feed is never empty
+                $recent = Publication::where('is_verified', true)
+                    ->where('published_at', '>=', now()->subDays(2))
+                    ->latest('published_at')
+                    ->take(50)
+                    ->get();
+
+                $articles = $recent->isNotEmpty()
+                    ? $recent
+                    : Publication::where('is_verified', true)->latest('published_at')->take(30)->get();
+            }
+
+            $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+            $out .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
+
+            foreach ($articles as $pub) {
+                if (!$pub->slug) continue;
+                $title = $this->pickText($pub->title, 'id');
+                $pubDate = optional($pub->published_at ?? $pub->created_at)->toAtomString() ?? now()->toAtomString();
+                $loc = $base . '/publications/' . $pub->slug;
+                $img = $this->toAbsoluteImage($pub->banner);
+
+                $out .= "  <url>\n";
+                $out .= '    <loc>' . e($loc) . "</loc>\n";
+                $out .= "    <news:news>\n";
+                $out .= "      <news:publication>\n";
+                $out .= "        <news:name>Yayasan Yota Wujudkan Asa (SIYOTA)</news:name>\n";
+                $out .= "        <news:language>id</news:language>\n";
+                $out .= "      </news:publication>\n";
+                $out .= '      <news:publication_date>' . e($pubDate) . "</news:publication_date>\n";
+                $out .= '      <news:title>' . e(Str::limit($title, 180)) . "</news:title>\n";
+                $out .= "    </news:news>\n";
+                if ($img) {
+                    $out .= "    <image:image>\n";
+                    $out .= '      <image:loc>' . e($img) . "</image:loc>\n";
+                    $out .= '      <image:title>' . e(Str::limit($title, 160)) . "</image:title>\n";
+                    $out .= "    </image:image>\n";
+                }
+                $out .= "  </url>\n";
+            }
+
+            $out .= '</urlset>';
+
+            return $out;
+        });
+
+        return response($xml, 200, [
+            'Content-Type' => 'application/xml; charset=utf-8',
+            'Cache-Control' => 'public, max-age=900',
+        ]);
+    }
+
+    /**
      * AI Discovery Standard: /llms.txt (llmstxt.org)
      * Structured, authoritative summary for ChatGPT, Perplexity, Gemini, Claude & Copilot
      */

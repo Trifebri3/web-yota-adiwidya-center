@@ -50,8 +50,9 @@ Route::redirect('/privacy-policy', '/kebijakan-privasi', 301);
 Route::view('/syarat-ketentuan', 'public.legal.terms')->name('public.terms');
 Route::redirect('/terms-and-conditions', '/syarat-ketentuan', 301);
 
-// Global SEO, GEO & AEO Discovery Endpoints (Dynamic Sitemap, LLMs.txt, RSS Feed, Knowledge Graph)
+// Global SEO, GEO & AEO Discovery Endpoints (Dynamic Sitemap, Google News Sitemap, LLMs.txt, RSS Feed, Knowledge Graph)
 Route::get('/sitemap.xml', [\App\Http\Controllers\Public\SeoGeoController::class, 'sitemap'])->name('seo.sitemap');
+Route::get('/news-sitemap.xml', [\App\Http\Controllers\Public\SeoGeoController::class, 'newsSitemap'])->name('seo.news-sitemap');
 Route::get('/llms.txt', [\App\Http\Controllers\Public\SeoGeoController::class, 'llmsTxt'])->name('seo.llms');
 Route::get('/llms-full.txt', [\App\Http\Controllers\Public\SeoGeoController::class, 'llmsFullTxt'])->name('seo.llms-full');
 Route::get('/feed.xml', [\App\Http\Controllers\Public\SeoGeoController::class, 'rssFeed'])->name('seo.feed');

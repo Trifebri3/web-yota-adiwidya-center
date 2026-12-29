@@ -11,8 +11,11 @@ Disallow: /register
 Disallow: /password/
 Disallow: /telemetry/
 
-# Explicitly welcome major Global Search & AI Citation Crawlers
+# Explicitly welcome major Global Search, Google News & AI Citation Crawlers
 User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-News
 Allow: /
 
 User-agent: Bingbot
@@ -41,6 +44,7 @@ Allow: /
 
 # Canonical Discovery Endpoints
 Sitemap: https://siyota.or.id/sitemap.xml
+Sitemap: https://siyota.or.id/news-sitemap.xml
 # AI Knowledge Index (llmstxt.org): https://siyota.or.id/llms.txt
 # Full AI Knowledge Index: https://siyota.or.id/llms-full.txt
 # RSS Feed: https://siyota.or.id/feed.xml

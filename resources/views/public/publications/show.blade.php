@@ -7,15 +7,86 @@
     $articleContent = is_array($publication->content) ? ($publication->content[$locale] ?? $publication->content['id'] ?? '') : $publication->content;
     $bannerUrl = !empty($publication->banner)
         ? (Str::startsWith($publication->banner, 'http') ? $publication->banner : asset('storage/' . $publication->banner))
-        : asset('pilar/pilar6/Blue Mosaic Youth Development Icons.png');
+        : asset('image/og-share.jpg');
+    $publishedIso = optional($publication->published_at ?? $publication->created_at)->toAtomString() ?? now()->toAtomString();
+    $modifiedIso = optional($publication->updated_at ?? $publication->published_at ?? $publication->created_at)->toAtomString() ?? $publishedIso;
+    $articleSection = ucwords(str_replace('_', ' ', (string) ($publication->type ?? 'Berita Resmi')));
+    $authorName = $publication->author ?: 'Tim Redaksi Yayasan Yota Wujudkan Asa';
+
+    $newsArticleJsonLd = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'NewsArticle',
+                '@id' => url()->current() . '#newsarticle',
+                'mainEntityOfPage' => [
+                    '@type' => 'WebPage',
+                    '@id' => url()->current(),
+                ],
+                'headline' => Str::limit(strip_tags($articleTitle), 110, ''),
+                'description' => Str::limit(strip_tags($articleDesc ?: $articleContent), 200),
+                'image' => [$bannerUrl],
+                'datePublished' => $publishedIso,
+                'dateModified' => $modifiedIso,
+                'inLanguage' => $locale === 'en' ? 'en-US' : 'id-ID',
+                'articleSection' => $articleSection,
+                'isAccessibleForFree' => true,
+                'author' => [
+                    '@type' => 'Organization',
+                    'name' => $authorName,
+                    'url' => 'https://siyota.or.id/tentang-kami/profil',
+                ],
+                'publisher' => [
+                    '@type' => 'Organization',
+                    '@id' => 'https://siyota.or.id/#organization',
+                    'name' => 'Yayasan Yota Wujudkan Asa (SIYOTA)',
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => asset('image/logo.png'),
+                    ],
+                ],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 1,
+                        'name' => 'Beranda',
+                        'item' => 'https://siyota.or.id/',
+                    ],
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 2,
+                        'name' => 'Warta & Publikasi',
+                        'item' => 'https://siyota.or.id/publications',
+                    ],
+                    [
+                        '@type' => 'ListItem',
+                        'position' => 3,
+                        'name' => $articleTitle,
+                        'item' => url()->current(),
+                    ],
+                ],
+            ],
+        ],
+    ];
 @endphp
 
-@section('title', $articleTitle . ' — Warta YOTA | SIYOTA.org')
+@section('title', $articleTitle . ' — Warta YOTA | SIYOTA.OR.ID')
 @section('seo_title', $articleTitle)
 @section('seo_description', Str::limit(strip_tags($articleDesc), 160))
 @section('og_title', $articleTitle)
 @section('og_image', $bannerUrl)
 @section('og_type', 'article')
+
+@push('jsonld')
+    <meta property="article:published_time" content="{{ $publishedIso }}">
+    <meta property="article:modified_time" content="{{ $modifiedIso }}">
+    <meta property="article:section" content="{{ $articleSection }}">
+    <meta property="article:author" content="{{ $authorName }}">
+    <script type="application/ld+json">{!! json_encode($newsArticleJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <article x-data="{ copied: false, shareLink() { navigator.clipboard.writeText(window.location.href); this.copied = true; setTimeout(() => this.copied = false, 2500); } }"
@@ -39,9 +110,9 @@
                     {{ str_replace('_', ' ', $publication->type) }}
                 </span>
                 <span class="text-slate-300">•</span>
-                <span class="text-xs text-slate-500 font-bold">
+                <time datetime="{{ $publishedIso }}" class="text-xs text-slate-500 font-bold">
                     {{ optional($publication->published_at)->translatedFormat('l, d F Y') ?? date('d M Y') }}
-                </span>
+                </time>
                 <span class="text-slate-300">•</span>
                 <span class="text-xs text-slate-400 font-mono flex items-center gap-1">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
