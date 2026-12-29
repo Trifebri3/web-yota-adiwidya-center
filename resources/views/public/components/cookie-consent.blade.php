@@ -125,6 +125,18 @@
             },
 
             readConsentCookie() {
+                try {
+                    const ls = window.localStorage.getItem('yota_consent_v1');
+                    if (ls) return JSON.parse(ls);
+                } catch (e) {}
+
+                const clientMatch = document.cookie.match(/(?:^|;\s*)yota_consent_client=([^;]+)/);
+                if (clientMatch) {
+                    try {
+                        return JSON.parse(decodeURIComponent(clientMatch[1]));
+                    } catch (e) {}
+                }
+
                 const match = document.cookie.match(/(?:^|;\s*)yota_consent=([^;]+)/);
                 if (!match) return null;
                 try {
@@ -134,7 +146,29 @@
                 }
             },
 
+            persistClientConsent(status) {
+                const payload = {
+                    status,
+                    essential: true,
+                    analytics: !!this.prefs.analytics,
+                    personalization: !!this.prefs.personalization,
+                    updated_at: new Date().toISOString(),
+                };
+                try {
+                    window.localStorage.setItem('yota_consent_v1', JSON.stringify(payload));
+                } catch (e) {}
+                try {
+                    const maxAge = 60 * 60 * 24 * 365;
+                    document.cookie = `yota_consent_client=${encodeURIComponent(JSON.stringify(payload))}; path=/; max-age=${maxAge}; SameSite=Lax`;
+                } catch (e) {}
+            },
+
             async saveConsent(status) {
+                // Simpan langsung di browser & tutup banner seketika agar tidak muncul berulang saat pindah halaman
+                this.persistClientConsent(status);
+                this.showBanner = false;
+                this.showSettings = false;
+
                 try {
                     const res = await fetch('{{ route("telemetry.consent") }}', {
                         method: 'POST',
@@ -151,14 +185,16 @@
                     });
                     if (res.ok) {
                         const data = await res.json();
-                        this.showBanner = false;
-                        this.showSettings = false;
                         if (data.preferences && data.preferences.analytics) {
                             this.collectMetadata();
                         }
+                    } else if (this.prefs.analytics) {
+                        this.collectMetadata();
                     }
                 } catch (e) {
-                    this.showBanner = false;
+                    if (this.prefs.analytics) {
+                        this.collectMetadata();
+                    }
                 }
             },
 
