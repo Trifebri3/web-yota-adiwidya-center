@@ -441,6 +441,56 @@ class ProdukBukuYotaSeeder extends Seeder
                     'comments_count' => 0,
                 ]
             );
+
+            Publication::updateOrCreate(
+                ['slug' => 'sinergi-kolaboratif-yota-dan-mahasiswa-uin-bandung-dorong-pengelolaan-sampah-berkelanjutan-di-desa-purbayani'],
+                [
+                    'type' => 'lingkungan',
+                    'title' => [
+                        'id' => 'Sinergi Kolaboratif YOTA dan Mahasiswa UIN Bandung Dorong Pengelolaan Sampah Berkelanjutan di Desa Purbayani',
+                        'en' => 'Collaborative Synergy of YOTA and UIN Bandung Students Advances Sustainable Waste Management in Purbayani Village',
+                    ],
+                    'description' => [
+                        'id' => 'Garut, 2026 — PT YOTA INOVASI NUSANTARA bersinergi bersama Yayasan YOTA Wujudkan Asa, mahasiswa UIN Sunan Gunung Djati Bandung, Pemerintah Desa Purbayani, dan DLH Kabupaten Garut membangun saung maggot, mesin pencacah, komposter, serta edukasi pengelolaan sampah berkelanjutan di Desa Purbayani.',
+                        'en' => 'Garut, 2026 — PT YOTA INOVASI NUSANTARA, Yayasan YOTA Wujudkan Asa, UIN Sunan Gunung Djati Bandung students, Purbayani Village Government, and Garut Environmental Agency built maggot bioconversion huts, shredders, composters, and community waste education in Purbayani Village.',
+                    ],
+                    'content' => [
+                        'id' => '<p><strong>Garut, 2026</strong> — Upaya membangun lingkungan yang lebih bersih dan berkelanjutan membutuhkan kolaborasi dari berbagai pihak. Semangat tersebut diwujudkan melalui kegiatan sosial dan pengabdian masyarakat yang dilaksanakan secara kolaboratif oleh PT YOTA INOVASI NUSANTARA, melalui sinergi bersama Yayasan YOTA Wujudkan Asa, mahasiswa UIN Sunan Gunung Djati Bandung, Pemerintah Desa Purbayani, serta Dinas Lingkungan Hidup (DLH) Kabupaten Garut.</p>'
+                            . '<figure class="my-6 overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/sinergi-kolaboratif-yota-uin-bandung-purbayani-2.jpg" alt="Sinergi Kolaboratif YOTA dan Mahasiswa UIN Bandung di Desa Purbayani" class="w-full max-h-[520px] object-cover" loading="lazy"></figure>'
+                            . '<p>Kegiatan yang dilaksanakan di Desa Purbayani, Kabupaten Garut ini berfokus pada penguatan pengelolaan sampah, khususnya sampah organik yang berasal dari aktivitas masyarakat dan kegiatan wisata di kawasan pantai.</p>'
+                            . '<p>Tingginya aktivitas wisata di kawasan tersebut turut menghasilkan timbulan sampah yang perlu mendapatkan penanganan secara tepat. Melihat kondisi tersebut, kolaborasi berbagai pihak diarahkan tidak hanya pada kegiatan bersih-bersih, tetapi pada pembangunan fasilitas pengelolaan sampah yang dapat dimanfaatkan dan dikembangkan oleh masyarakat secara berkelanjutan.</p>'
+                            . '<h3>Membangun Fasilitas Pengelolaan Sampah dari Hulu</h3>'
+                            . '<p>Melalui program ini, tim bersama masyarakat Desa Purbayani membangun sejumlah fasilitas pendukung pengelolaan sampah organik.</p>'
+                            . '<p>Salah satu fasilitas utama yang dibangun adalah <strong>saung maggot</strong>, yang menjadi bagian dari upaya pemanfaatan sampah organik menjadi sumber daya yang memiliki nilai guna. Selain itu, program juga menghadirkan <strong>mesin pencacah, fasilitas komposter, perangkat pengolahan dan pembakaran sampah</strong>, serta berbagai sarana pendukung lainnya.</p>'
+                            . '<p>Fasilitas tersebut diharapkan dapat menjadi bagian dari sistem pengelolaan sampah di tingkat desa, sehingga sampah yang dihasilkan dari aktivitas masyarakat maupun wisatawan dapat mulai ditangani secara lebih terstruktur. Tidak hanya membangun fasilitas, program ini juga dilengkapi dengan penyediaan tempat sampah di sejumlah titik strategis sebagai upaya mendorong kebiasaan membuang dan memilah sampah pada tempatnya.</p>'
+                            . '<h3>Edukasi Menjadi Bagian Penting dari Program</h3>'
+                            . '<figure class="my-6 overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/sinergi-kolaboratif-yota-uin-bandung-purbayani-3.jpg" alt="Edukasi Pengelolaan Sampah kepada Masyarakat dan Sekolah di Desa Purbayani" class="w-full max-h-[520px] object-cover" loading="lazy"></figure>'
+                            . '<p>YOTA memandang bahwa pembangunan fasilitas tidak akan memberikan dampak maksimal tanpa adanya perubahan pengetahuan dan perilaku masyarakat. Karena itu, kegiatan juga diisi dengan edukasi kepada masyarakat dan sosialisasi mengenai pengelolaan sampah, termasuk pentingnya pemilahan dan pengolahan sampah sejak dari sumbernya.</p>'
+                            . '<p>Edukasi juga dilakukan kepada lingkungan sekolah sebagai bagian dari upaya membangun kesadaran generasi muda terhadap persoalan lingkungan. Melalui pendekatan tersebut, anak-anak dan masyarakat tidak hanya diperkenalkan pada persoalan sampah, tetapi juga diajak memahami bahwa sampah dapat dikelola dan dimanfaatkan kembali apabila ditangani dengan metode yang tepat.</p>'
+                            . '<h3>Kolaborasi sebagai Kekuatan Utama</h3>'
+                            . '<p>Kegiatan di Desa Purbayani menjadi contoh bahwa persoalan sosial dan lingkungan membutuhkan pendekatan kolaboratif. PT YOTA INOVASI NUSANTARA bersama Yayasan YOTA Wujudkan Asa hadir membawa pendekatan dan dukungan program, sementara mahasiswa UIN Sunan Gunung Djati Bandung terlibat dalam proses pelaksanaan kegiatan sosial dan edukasi di lapangan. Di sisi lain, sinergi dengan Dinas Lingkungan Hidup Kabupaten Garut serta Pemerintah Desa Purbayani menjadi bagian penting dalam memastikan program dapat berjalan sesuai dengan kondisi dan kebutuhan masyarakat setempat.</p>'
+                            . '<h3>Bukan Sekadar Membangun Fasilitas</h3>'
+                            . '<figure class="my-6 overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/sinergi-kolaboratif-yota-uin-bandung-purbayani-4.jpg" alt="Pembangunan Kemandirian Pengelolaan Lingkungan Desa Purbayani" class="w-full max-h-[520px] object-cover" loading="lazy"></figure>'
+                            . '<p>Bagi YOTA, program ini bukan sekadar tentang membangun saung maggot, memasang tempat sampah, atau menyediakan peralatan pengolahan sampah. Lebih dari itu, kegiatan ini merupakan bagian dari upaya membangun kesadaran dan kemandirian masyarakat dalam mengelola lingkungan di wilayahnya sendiri.</p>'
+                            . '<p>Desa memiliki potensi besar untuk mengembangkan sistem pengelolaan sampah yang sesuai dengan karakter wilayahnya. Terlebih, Desa Purbayani memiliki aktivitas wisata yang menjadi bagian dari kehidupan ekonomi masyarakat. Karena itu, pengelolaan sampah menjadi bagian penting dalam menjaga keberlanjutan lingkungan sekaligus mendukung keberlangsungan aktivitas wisata di kawasan tersebut.</p>'
+                            . '<h3>Menjadi Awal dari Kolaborasi yang Lebih Panjang</h3>'
+                            . '<p>PT YOTA INOVASI NUSANTARA berharap kegiatan yang dilaksanakan di Desa Purbayani dapat menjadi awal yang baik dari kolaborasi jangka panjang antara YOTA, pemerintah desa, masyarakat, mahasiswa, serta berbagai pihak lainnya.</p>'
+                            . '<blockquote>“Kami berharap apa yang dilakukan bersama di Desa Purbayani ini dapat menjadi awal yang baik. Bukan hanya berhenti pada pembangunan fasilitas, tetapi dapat terus berkembang menjadi gerakan bersama yang memberikan manfaat bagi masyarakat dan lingkungan.”</blockquote>'
+                            . '<p>YOTA juga menyampaikan apresiasi dan terima kasih kepada seluruh pihak yang telah terlibat dalam pelaksanaan kegiatan, khususnya Pemerintah Desa Purbayani, Dinas Lingkungan Hidup Kabupaten Garut, mahasiswa UIN Sunan Gunung Djati Bandung, serta seluruh masyarakat yang telah menerima dan mendukung kegiatan ini.</p>'
+                            . '<p>Sebab pada akhirnya, perubahan tidak selalu dimulai dari sesuatu yang besar. Ia dapat dimulai dari satu desa, satu fasilitas, satu kelompok masyarakat, dan sekelompok anak muda yang memilih untuk turun tangan. Dari Purbayani, sebuah langkah kecil untuk lingkungan diharapkan dapat tumbuh menjadi gerakan kolaboratif yang lebih besar.</p>',
+                        'en' => '<p><strong>Garut, 2026</strong> — Building a cleaner and more sustainable environment requires multi-stakeholder collaboration. Through joint action uniting PT YOTA INOVASI NUSANTARA, Yayasan YOTA Wujudkan Asa, students of UIN Sunan Gunung Djati Bandung, the Purbayani Village Government, and the Garut Regency Environmental Agency (DLH), a sustainable waste management ecosystem has been established in coastal Purbayani Village.</p>'
+                            . '<figure class="my-6 overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/sinergi-kolaboratif-yota-uin-bandung-purbayani-2.jpg" alt="YOTA and UIN Bandung Collaborative Action in Purbayani" class="w-full max-h-[520px] object-cover" loading="lazy"></figure>'
+                            . '<p>Key infrastructure built together with local residents includes a <strong>maggot bioconversion house (saung maggot)</strong>, organic waste shredder, composting units, and strategic waste bins—paired with community and school environmental literacy sessions so coastal tourism and village ecosystems thrive together sustainably.</p>',
+                    ],
+                    'banner' => 'omc/banners/sinergi-kolaboratif-yota-uin-bandung-purbayani.jpg',
+                    'author' => 'Tim Riset YOIN & Redaksi YOTA',
+                    'published_at' => Carbon::parse('2026-09-06 08:41:21'),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
         }
 
         if (Schema::hasTable('galleries')) {
