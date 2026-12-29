@@ -142,33 +142,33 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-[#071E11]/90 via-transparent to-[#071E11]/30"></div>
 
                 {{-- Content --}}
-                <div class="relative h-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col justify-center py-20 z-20">
+                <div class="relative h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col justify-center pt-10 pb-24 sm:py-20 z-20">
                     <div class="max-w-3xl">
                         {{-- Eyebrow with YOTA Lime Accent Bar --}}
-                        <div class="inline-flex items-center gap-3 mb-5">
-                            <span class="w-8 h-[2px] bg-[#BEF264] rounded-full"></span>
-                            <span class="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-[#BEF264]" x-text="slide.category"></span>
+                        <div class="inline-flex items-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-5">
+                            <span class="w-6 sm:w-8 h-[2px] bg-[#BEF264] rounded-full"></span>
+                            <span class="text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.18em] text-[#BEF264]" x-text="slide.category"></span>
                         </div>
 
                         {{-- Main Editorial Headline --}}
-                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight text-white mb-5 leading-[1.12]"
+                        <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold tracking-tight text-white mb-3.5 sm:mb-5 leading-[1.15] sm:leading-[1.12]"
                             x-text="slide.title">
                         </h1>
 
                         {{-- Concise Summary --}}
-                        <p class="text-sm sm:text-base md:text-lg text-slate-200/90 mb-9 leading-relaxed font-normal line-clamp-3 max-w-2xl"
+                        <p class="text-xs sm:text-base md:text-lg text-slate-200/90 mb-6 sm:mb-9 leading-relaxed font-normal line-clamp-3 max-w-2xl"
                            x-text="slide.summary">
                         </p>
 
                         {{-- Clean Primary & Secondary CTAs --}}
-                        <div class="flex flex-wrap items-center gap-3.5">
+                        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
                             <a :href="slide.button_link"
-                               class="inline-flex items-center gap-2.5 bg-[#BEF264] hover:bg-white text-[#0D381E] px-7 py-3.5 rounded-full font-semibold text-sm transition-all duration-200 shadow-sm">
+                               class="inline-flex items-center gap-2 bg-[#BEF264] hover:bg-white text-[#0D381E] px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full font-semibold text-xs sm:text-sm transition-all duration-200 shadow-sm">
                                 <span x-text="slide.button_text"></span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                             </a>
                             <a href="{{ route('public.programs.index') }}"
-                               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/40 hover:border-white hover:bg-white/10 text-white font-medium text-sm transition-all duration-200">
+                               class="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full border border-white/40 hover:border-white hover:bg-white/10 text-white font-medium text-xs sm:text-sm transition-all duration-200">
                                 <span>Lihat Program Kami</span>
                             </a>
                         </div>
@@ -179,7 +179,7 @@
 
         {{-- Minimal Slide Controls (Only when > 1 slide) --}}
         <template x-if="slides.length > 1">
-            <div class="absolute bottom-8 left-0 right-0 z-30">
+            <div class="absolute bottom-4 sm:bottom-8 left-0 right-0 z-30">
                 <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <template x-for="(slide, idx) in slides" :key="slide.id">
