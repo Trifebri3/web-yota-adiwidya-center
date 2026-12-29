@@ -77,6 +77,7 @@
     <meta itemprop="name" content="{{ $ogTitle }}">
     <meta itemprop="description" content="{{ $ogDesc }}">
     <meta itemprop="image" content="{{ $ogImage }}">
+    <meta name="thumbnail" content="{{ $ogImage }}">
     <link rel="image_src" href="{{ $ogImage }}">
 
     {{-- Twitter Cards --}}
@@ -94,8 +95,14 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    {{-- Favicon --}}
-    <link rel="icon" type="image/png" href="{{ asset('image/logo.png') }}">
+    {{-- Google Search & Multi-Platform Favicon / Site Logo Suite (48px-multiple 1:1 square) --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('favicon-48x48.png') }}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('favicon-96x96.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('android-chrome-192x192.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
     {{-- Alpine.js & Tailwind --}}
     <script defer src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
@@ -144,8 +151,14 @@
                 "logo": {
                     "@type": "ImageObject",
                     "@id": "https://siyota.or.id/#logo",
-                    "url": "{{ asset('image/logo.png') }}",
+                    "url": "https://siyota.or.id/android-chrome-512x512.png",
+                    "contentUrl": "https://siyota.or.id/android-chrome-512x512.png",
+                    "width": 512,
+                    "height": 512,
                     "caption": "Yayasan Yota Wujudkan Asa — Yota Adiwidya Center Logo"
+                },
+                "image": {
+                    "@id": "https://siyota.or.id/#logo"
                 },
                 "description": "Yayasan Yota Wujudkan Asa (Yota Adiwidya Center / SIYOTA) is an Indonesian social foundation advancing Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, and Knowledge, Publication & Advocacy through Human-Centered Community Development (HCCD) and applied AIoT/IoT technology.",
                 "areaServed": [
@@ -207,6 +220,22 @@
                     "target": "https://siyota.or.id/publications?q={search_term_string}",
                     "query-input": "required name=search_term_string"
                 }
+            },
+            {
+                "@type": "WebPage",
+                "@id": "{{ url()->current() }}#webpage",
+                "url": "{{ url()->current() }}",
+                "name": @json($ogTitle),
+                "description": @json($ogDesc),
+                "isPartOf": { "@id": "https://siyota.or.id/#website" },
+                "about": { "@id": "https://siyota.or.id/#organization" },
+                "primaryImageOfPage": {
+                    "@type": "ImageObject",
+                    "url": @json($ogImage),
+                    "width": 1200,
+                    "height": 630
+                },
+                "thumbnailUrl": @json($ogImage)
             }
         ]
     }
