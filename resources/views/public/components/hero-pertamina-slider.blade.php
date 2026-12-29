@@ -226,35 +226,80 @@
         }
     } catch (\Throwable $e) {}
 @endphp
-<section class="bg-white/75 backdrop-blur-sm border-b border-slate-200/60 py-14 lg:py-16 font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 items-center">
+<section class="bg-white/80 backdrop-blur-sm border-b border-slate-200/60 py-8 md:py-12 font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div class="lg:col-span-6">
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2.5">
+                <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-1.5">
                     Building Resilience from the Ground Up
                 </p>
-                <h2 class="text-2xl sm:text-3xl font-bold text-[#0D381E] leading-snug tracking-tight">
+                <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-[#0D381E] leading-snug tracking-tight">
                     Mengembangkan manusia, memberdayakan masyarakat, menjaga ekosistem, dan memajukan inovasi nyata.
                 </h2>
             </div>
-            <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-6 lg:border-l lg:border-slate-200 lg:pl-10">
+            <div class="lg:col-span-6 grid grid-cols-4 gap-3 sm:gap-6 lg:border-l lg:border-slate-200 lg:pl-10">
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">6</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Bidang Program Utama</div>
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">6</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Bidang Program</div>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">1.000+</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Penerima Manfaat</div>
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">1.000+</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Penerima Manfaat</div>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">{{ $liveProgramCount }}</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Program &amp; Kegiatan</div>
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">{{ $liveProgramCount }}</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Program &amp; Aksi</div>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">{{ $livePubCount }}</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Publikasi &amp; Riset</div>
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">{{ $livePubCount }}</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Publikasi &amp; Riset</div>
                 </div>
             </div>
+        </div>
+
+        {{-- 3 Tombol Aksi Cepat Hemat Ruang (Daftar Hub/Relawan, Kursus Gratis EDU, Layanan Digital Gratis) --}}
+        <div class="mt-6 pt-5 border-t border-slate-200/70 grid grid-cols-1 sm:grid-cols-3 gap-2.5 md:gap-3.5">
+            <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#144D29] hover:bg-[#0D381E] text-white transition-all shadow-xs">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-white/15 text-[#BEF264] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                        <span class="block text-xs sm:text-sm font-bold leading-tight truncate">Daftar Kegiatan &amp; Relawan</span>
+                        <span class="block text-[10px] sm:text-[11px] text-emerald-100/80 truncate">Portal YOTA Hub · Volunteer</span>
+                    </div>
+                </div>
+                <span class="text-[#BEF264] font-bold text-sm shrink-0 group-hover:translate-x-0.5 transition-transform">↗</span>
+            </a>
+
+            <a href="https://edu.siyota.or.id" target="_blank" rel="noopener noreferrer"
+               class="group flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#F2F7F3] hover:bg-[#BEF264]/35 text-[#0D381E] border border-[#144D29]/20 transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-[#144D29] text-[#BEF264] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                        <span class="block text-xs sm:text-sm font-bold leading-tight truncate">Ikuti Kursus Gratis</span>
+                        <span class="block text-[10px] sm:text-[11px] text-slate-600 truncate">YOTA EDU · E-Learning &amp; Sertifikat</span>
+                    </div>
+                </div>
+                <span class="text-[#144D29] font-bold text-sm shrink-0 group-hover:translate-x-0.5 transition-transform">↗</span>
+            </a>
+
+            <a href="{{ route('public.tentangkami.kontak', ['kemitraan' => 'layanan-digital-gratis']) }}"
+               class="group flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white hover:bg-[#F2F7F3] text-[#0D381E] border border-slate-200 hover:border-[#144D29]/35 transition-all">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-8 h-8 rounded-lg bg-[#F2F5F0] text-[#144D29] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                        <span class="block text-xs sm:text-sm font-bold leading-tight truncate">Layanan Digital Gratis</span>
+                        <span class="block text-[10px] sm:text-[11px] text-slate-600 truncate">Digitalisasi Desa, Sekolah &amp; Komunitas</span>
+                    </div>
+                </div>
+                <span class="text-[#144D29] font-bold text-sm shrink-0 group-hover:translate-x-0.5 transition-transform">→</span>
+            </a>
         </div>
     </div>
 </section>
