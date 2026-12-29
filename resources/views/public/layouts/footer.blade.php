@@ -121,6 +121,8 @@
                     <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Kebijakan Privasi</a>
                     <span>•</span>
                     <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Syarat &amp; Ketentuan</a>
+                    <span>•</span>
+                    <button type="button" onclick="window.dispatchEvent(new CustomEvent('yota:open-cookie-settings'))" class="hover:text-[#BEF264] transition-colors">Pengaturan Cookie</button>
                 </div>
             </div>
 

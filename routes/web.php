@@ -680,6 +680,19 @@ Route::middleware(['auth', 'role:pembina,pengawas'])->prefix('audit')->name('aud
 
 
 
+// =========================================================================
+// COOKIE CONSENT & VISITOR METADATA TELEMETRY (SIYOTA.OR.ID)
+// =========================================================================
+use App\Http\Controllers\VisitorTelemetryController;
+
+Route::post('/telemetry/consent', [VisitorTelemetryController::class, 'saveConsent'])->name('telemetry.consent');
+Route::post('/telemetry/collect', [VisitorTelemetryController::class, 'collect'])->name('telemetry.collect');
+
+Route::middleware(['auth'])->prefix('admin/visitor-analytics')->name('admin.visitor-analytics.')->group(function () {
+    Route::get('/', [VisitorTelemetryController::class, 'adminIndex'])->name('index');
+    Route::get('/export', [VisitorTelemetryController::class, 'exportCsv'])->name('export');
+});
+
 require __DIR__.'/auth.php';
 
 use App\Http\Controllers\PublicPortfolioController;

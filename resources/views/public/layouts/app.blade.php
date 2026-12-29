@@ -170,6 +170,9 @@
     {{-- Landmark Footer --}}
     @include('public.layouts.footer')
 
+    {{-- Cookie Consent & Visitor Metadata Collector --}}
+    @include('public.components.cookie-consent')
+
     @stack('scripts')
 </body>
 </html>
