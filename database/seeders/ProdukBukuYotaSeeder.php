@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\DocPublication;
+use App\Models\Gallery;
+use App\Models\Publication;
 use App\Models\SocialProduct;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
@@ -292,6 +294,51 @@ class ProdukBukuYotaSeeder extends Seeder
                     ]
                 );
             }
+        }
+
+        // =====================================================================
+        // 3. ARTIKEL PRESTASI: TRI FEBRIANSAH — FINALIS GENERA-Z BERBAKTI BCA 2026
+        // =====================================================================
+        if (Schema::hasTable('publications')) {
+            Publication::updateOrCreate(
+                ['slug' => 'tri-febriansah-direktur-eksekutif-yota-finalis-genera-z-berbakti-bca-2026-uin-bandung'],
+                [
+                    'type' => 'berita_resmi',
+                    'title' => [
+                        'id' => 'Tri Febriansah, Direktur Eksekutif YOTA, Pimpin Tim UIN Bandung Tembus Finalis Genera-Z Berbakti BCA 2026',
+                        'en' => 'YOTA Executive Director Tri Febriansah Leads UIN Bandung Team to Genera-Z Berbakti BCA 2026 Finals',
+                    ],
+                    'description' => [
+                        'id' => 'Direktur Eksekutif Yayasan Yota Wujudkan Asa, Tri Febriansah, terpilih sebagai Ketua Tim sekaligus Finalis Genera-Z Berbakti BCA 2026 mewakili UIN Sunan Gunung Djati Bandung dengan membawa inovasi pengabdian masyarakat berbasis teknologi tepat guna.',
+                        'en' => 'Yayasan Yota Wujudkan Asa Executive Director Tri Febriansah led the UIN Sunan Gunung Djati Bandung delegation as Team Leader and Finalist of Genera-Z Berbakti BCA 2026 with community-driven appropriate technology innovations.',
+                    ],
+                    'content' => [
+                        'id' => '<p>Kebanggaan tersendiri hadir bagi keluarga besar <strong>Yayasan Yota Wujudkan Asa (SIYOTA)</strong>. <strong>Tri Febriansah</strong>, Direktur Eksekutif YOTA, berhasil memimpin delegasi mahasiswa <strong>UIN Sunan Gunung Djati Bandung</strong> sebagai <strong>Ketua Tim sekaligus Finalis ajang nasional Genera-Z Berbakti BCA 2026</strong>.</p><p>Di panggung presentasi final Genera-Z Berbakti BCA 2026, Tri Febriansah memaparkan gagasan serta prototipe inovasi pengabdian masyarakat yang berangkat dari persoalan riil warga desa—memadukan pendekatan pemberdayaan komunitas (<em>Human-Centered Community Development</em>), penguatan UMKM, serta penerapan teknologi tepat guna yang dapat langsung dirasakan manfaatnya oleh masyarakat.</p><p>Capaian ini tidak hanya mencerminkan kapasitas kepemimpinan generasi muda di lingkungan kampus dan yayasan, tetapi juga memperkuat komitmen YOTA dalam menjembatani riset akademik, inovasi teknologi, dan aksi sosial nyata di akar rumput. Semangat kolaborasi yang dibawa dari panggung Genera-Z Berbakti BCA 2026 diharapkan terus menginspirasi para relawan, mahasiswa, dan mitra YOTA di seluruh Indonesia untuk membangun ketangguhan masyarakat secara berkelanjutan.</p>',
+                        'en' => '<p>A proud milestone for <strong>Yayasan Yota Wujudkan Asa (SIYOTA)</strong>: Executive Director <strong>Tri Febriansah</strong> successfully led the <strong>UIN Sunan Gunung Djati Bandung</strong> student delegation as <strong>Team Leader and National Finalist of Genera-Z Berbakti BCA 2026</strong>.</p><p>On the national finals stage, Tri Febriansah presented a community-centered innovation prototype addressing real grassroots challenges—combining Human-Centered Community Development, local MSME empowerment, and practical appropriate technology built for lasting social impact.</p><p>This achievement reinforces YOTA’s commitment to bridging academic research, youth leadership, and tangible community resilience across Indonesia.</p>',
+                    ],
+                    'banner' => 'omc/banners/tri-febriansah-generaz-bca-2026.jpg',
+                    'author' => 'Tim Redaksi YOTA',
+                    'published_at' => Carbon::now(),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
+        }
+
+        if (Schema::hasTable('galleries')) {
+            Gallery::updateOrCreate(
+                ['slug' => 'tri-febriansah-finalis-generaz-berbakti-bca-2026'],
+                [
+                    'title' => 'Tri Febriansah — Ketua Tim & Finalis Genera-Z Berbakti BCA 2026 (UIN Bandung)',
+                    'image' => 'omc/banners/tri-febriansah-generaz-bca-2026.jpg',
+                    'category' => 'Youth Development',
+                    'description' => 'Presentasi finalis Genera-Z Berbakti BCA 2026 oleh Tri Febriansah, Direktur Eksekutif Yayasan Yota Wujudkan Asa mewakili UIN Sunan Gunung Djati Bandung.',
+                    'is_active' => true,
+                    'order' => 1,
+                ]
+            );
         }
     }
 }
