@@ -521,7 +521,7 @@ class ProdukBukuYotaSeeder extends Seeder
                             . '<p>Combining the <strong>SAVIORA disaster-education board game</strong>, illustrated children’s books, educational robotics, early warning prototypes, and school evacuation drills, the initiative equips children with lifelong safety skills.</p>'
                             . '<p><strong>Open Recruitment Coming Soon!</strong> Youth volunteers, child-education facilitators, creative storytellers, and tech mentors are invited to pre-register via <strong><a href="https://hub.siyota.or.id" target="_blank" rel="noopener">YOTA Hub (hub.siyota.or.id)</a></strong>.</p>',
                     ],
-                    'banner' => 'products/boardgames/saviora.jpg',
+                    'banner' => 'omc/banners/yota-jaga-bencana-anak-2026-banner.jpg',
                     'author' => 'Tim Redaksi & Program YOTA',
                     'published_at' => Carbon::now()->addMinutes(5),
                     'is_verified' => true,

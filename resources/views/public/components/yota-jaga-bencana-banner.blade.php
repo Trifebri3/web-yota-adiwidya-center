@@ -8,12 +8,12 @@
             <div class="pointer-events-none absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#BEF264]/15 blur-3xl"></div>
 
             <div class="relative p-4 sm:p-6 md:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 md:gap-6">
-                <div class="flex items-start sm:items-center gap-3.5 sm:gap-5 min-w-0">
-                    {{-- Compact Thumbnail --}}
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-5 min-w-0">
+                    {{-- Official YOTA Disaster Resilience Banner Thumbnail --}}
                     <a href="{{ route('public.publications.show', 'yota-jaga-bencana-anak-2026-hadir-segera-open-recruitment-yuk-ikuti') }}"
-                       class="hidden sm:block w-24 h-20 md:w-28 md:h-24 rounded-xl overflow-hidden shrink-0 border border-white/15 bg-[#071E11]">
-                        <img src="{{ asset('storage/products/boardgames/saviora.jpg') }}"
-                             alt="YOTA Jaga Bencana Anak 2026"
+                       class="block w-full sm:w-44 md:w-52 aspect-[16/9] rounded-xl overflow-hidden shrink-0 border border-white/20 bg-[#143A47] shadow-sm">
+                        <img src="{{ asset('storage/omc/banners/yota-jaga-bencana-anak-2026-banner.jpg') }}"
+                             alt="Program YOTA Disaster Resilience — YOTA Jaga Bencana Anak 2026"
                              loading="lazy"
                              class="w-full h-full object-cover">
                     </a>
