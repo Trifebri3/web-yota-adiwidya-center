@@ -58,10 +58,11 @@
 {{-- ========================================================================= --}}
 {{-- WHAT WE DO — SIX PROGRAM AREAS (ENAM BIDANG PROGRAM UTAMA YOTA)           --}}
 {{-- ========================================================================= --}}
-<section class="py-20 lg:py-24 bg-transparent font-['Plus_Jakarta_Sans']" id="program-areas">
+<section class="{{ !empty($hideHeader) ? 'pt-14 pb-16 lg:pt-18 lg:pb-20' : 'py-20 lg:py-24' }} bg-transparent font-['Plus_Jakarta_Sans']" id="program-areas">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-        {{-- Section Header --}}
+        {{-- Section Header (hidden when embedded below dedicated page-hero) --}}
+        @if(empty($hideHeader))
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div class="max-w-2xl">
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
@@ -81,6 +82,7 @@
                 <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
         </div>
+        @endif
 
         {{-- Clean 3-Column Editorial Program Areas Grid --}}
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

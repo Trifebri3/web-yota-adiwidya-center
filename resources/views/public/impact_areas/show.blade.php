@@ -250,14 +250,14 @@
     $storyData = $pillarStories[$pillarSlug] ?? $pillarStories['default'];
 @endphp
 
-@section('title', $pillarName . ' | 6 Pilar Program YOTA — SIYOTA.org')
-@section('seo_title', $pillarName . ' - Pilar Strategis Yayasan Yota Wujudkan Asa')
+@section('title', $pillarName . ' | Program Areas YOTA — SIYOTA.OR.ID')
+@section('seo_title', $pillarName . ' — Program Area Yayasan Yota Wujudkan Asa')
 @section('seo_description', Str::limit($impactArea->description ?? '', 160))
-@section('og_title', $pillarName . ' | 6 Pilar Program YOTA — SIYOTA.org')
-@section('og_image', $impactArea->motif_url ?? asset('pilar/pilar6/Blue Mosaic Youth Development Icons.png'))
+@section('og_title', $pillarName . ' | Program Areas YOTA — SIYOTA.OR.ID')
+@section('og_image', $impactArea->motif_url ?? asset('image/og-share.jpg'))
 
 @section('content')
-<div class="bg-[#FDFDFB] min-h-screen font-['Plus_Jakarta_Sans']">
+<div class="bg-transparent min-h-screen font-['Plus_Jakarta_Sans']">
 
     {{-- ========================================================================= --}}
     {{-- A. HERO BANNER PILAR                                                      --}}
