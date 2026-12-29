@@ -584,6 +584,58 @@ class KegiatanYotaSeeder extends Seeder
                     'published_by' => 'Yota Adiwidya Center · Innovation & Research',
                 ]
             );
+
+            SocialProduct::updateOrCreate(
+                ['slug' => 'board-game-chocostrategy'],
+                [
+                    'category' => 'Educational Products',
+                    'banner_image' => 'products/boardgames/chocostrategy.jpg',
+                    'name' => [
+                        'id' => 'Board Game CHOCOSTRATEGY — Kebun Berkelanjutan',
+                        'en' => 'CHOCOSTRATEGY Board Game — Sustainable Cacao Agroforestry',
+                    ],
+                    'description' => [
+                        'id' => 'CHOCOSTRATEGY adalah permainan papan edukatif bertema agroforestri kakao berkelanjutan (SIYOTA Agroforestry) yang mengajak pemain menyeimbangkan produktivitas kebun dan kelestarian ekosistem melalui pengambilan keputusan strategis.',
+                        'en' => 'CHOCOSTRATEGY is an educational board game on sustainable cacao agroforestry that teaches players to balance farm productivity and ecosystem conservation through strategic decision-making.',
+                    ],
+                    'features' => [
+                        'id' => 'Dilengkapi Guide Book lengkap, Kartu Kebun Kakao, Kartu Tantangan, Kartu Aksi, Kartu Bonus, serta Kartu Spesial Penjaga Kakao dengan sistem skor Produksi & Konservasi.',
+                        'en' => 'Includes a full Guide Book, Cacao Farm Cards, Challenge Cards, Action Cards, Bonus Cards, and Special Cacao Guardian Cards with Production & Conservation scoring.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Memperkenalkan konsep pertanian regeneratif, agroforestri, dan konservasi lingkungan secara menyenangkan bagi pelajar, pemuda, maupun komunitas petani.',
+                        'en' => 'Introduces regenerative agriculture, agroforestry, and environmental stewardship in an engaging format for students, youth, and farming communities.',
+                    ],
+                    'is_active' => true,
+                    'published_by' => 'Yota Adiwidya Center · Educational Products',
+                ]
+            );
+
+            SocialProduct::updateOrCreate(
+                ['slug' => 'board-game-saviora'],
+                [
+                    'category' => 'Educational Products',
+                    'banner_image' => 'products/boardgames/saviora.jpg',
+                    'name' => [
+                        'id' => 'Board Game SAVIORA — Smart Action for Earth Rescue',
+                        'en' => 'SAVIORA Board Game — Smart Action for Earth Rescue',
+                    ],
+                    'description' => [
+                        'id' => 'SAVIORA (Smart Action for Earth Rescue) adalah board game edukasi kebencanaan dan teknologi IoT yang melatih pemain merancang sistem peringatan dini serta respons darurat berbasis sensor untuk menyelamatkan lingkungan dan masyarakat.',
+                        'en' => 'SAVIORA (Smart Action for Earth Rescue) is an interactive disaster resilience and IoT education board game that trains players to design sensor-based early warning and emergency response systems.',
+                    ],
+                    'features' => [
+                        'id' => 'Dilengkapi Guide Book, Papan Misi Pusat Komando, Kartu Bencana (Kebakaran Hutan, dll.), Kartu Sensor Detektif (Water Level Sensor), Kartu Mikrokontroler (ESP32, Heltec LoRa), dan Kartu Aksi Darurat.',
+                        'en' => 'Includes a Guide Book, Command Center Game Board, Hazard Cards, Detective Sensor Cards (Water Level Sensor), Microcontroller Cards (ESP32, Heltec LoRa), and Emergency Action Cards.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Menggabungkan literasi STEM/IoT dengan kesiapsiagaan bencana secara seru dan kolaboratif bagi sekolah, pramuka, relawan, dan komunitas tangguh bencana.',
+                        'en' => 'Blends STEM/IoT literacy with disaster preparedness in a fun, collaborative game for schools, scouts, volunteers, and resilient communities.',
+                    ],
+                    'is_active' => true,
+                    'published_by' => 'Yota Adiwidya Center · Educational Products',
+                ]
+            );
         }
 
         // Update HeroSlide lama jika file gambarnya tidak ada di storage agar memakai foto resmi CAP 2026
