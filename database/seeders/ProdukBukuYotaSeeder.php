@@ -415,6 +415,32 @@ class ProdukBukuYotaSeeder extends Seeder
                     'comments_count' => 0,
                 ]
             );
+
+            Publication::updateOrCreate(
+                ['slug' => 'kelompok-inovator-yota-finalis-pfsains-pertamina-foundation-2026'],
+                [
+                    'type' => 'berita_resmi',
+                    'title' => [
+                        'id' => 'Kelompok Inovator YOTA Tembus Finalis PFsains Pertamina Foundation 2026',
+                        'en' => 'YOTA Innovator Team Named Finalist at Pertamina Foundation PFsains 2026',
+                    ],
+                    'description' => [
+                        'id' => 'Kelompok riset dan inovasi binaan Yayasan Yota Wujudkan Asa (Yota Adiwidya Center) berhasil melaju sebagai Finalis ajang nasional PFsains 2026 yang diselenggarakan oleh Pertamina Foundation.',
+                        'en' => 'A research and innovation team from Yayasan Yota Wujudkan Asa (Yota Adiwidya Center) has been selected as a National Finalist at Pertamina Foundation’s PFsains 2026.',
+                    ],
+                    'content' => [
+                        'id' => '<p>Kabar membanggakan kembali datang dari ekosistem riset dan teknologi <strong>Yayasan Yota Wujudkan Asa (Yota Adiwidya Center)</strong>. Kelompok inovator binaan YOTA berhasil menembus jajaran <strong>Finalis PFsains (Pertamina Foundation Sains) 2026</strong>, kompetisi inovasi sains dan teknologi energi serta keberlanjutan tingkat nasional yang diselenggarakan oleh <strong>Pertamina Foundation</strong>.</p><p>PFsains merupakan wadah apresiasi bagi para peneliti, akademisi, dan inovator muda Indonesia yang menghadirkan terobosan ilmiah serta teknologi tepat guna untuk mendukung transisi energi, efisiensi sumber daya, dan solusi berkelanjutan bagi masyarakat. Keberhasilan kelompok YOTA menembus tahap finalis menunjukkan kuatnya kualitas riset terapan dan pengembangan prototipe yang dibangun di bawah bidang <strong>Innovation & Research</strong> YOTA.</p><p>Pencapaian di PFsains 2026 ini melengkapi deretan prestasi Yota Adiwidya Center di kancah nasional bersama Pertamina Foundation—membuktikan bahwa riset ilmiah yang berakar pada kebutuhan nyata masyarakat mampu melahirkan inovasi berdampak luas dan berkelanjutan.</p>',
+                        'en' => '<p>Another proud national achievement for <strong>Yayasan Yota Wujudkan Asa (Yota Adiwidya Center)</strong>: a research and innovation team nurtured within the YOTA ecosystem has been named a <strong>National Finalist at PFsains (Pertamina Foundation Sains) 2026</strong>, organized by <strong>Pertamina Foundation</strong>.</p><p>PFsains spotlights high-impact scientific breakthroughs and practical technologies advancing sustainability, resource efficiency, and community resilience. Reaching the finalist stage underscores the strength of YOTA’s <strong>Innovation & Research</strong> program area in turning applied science into real-world grassroots solutions.</p>',
+                    ],
+                    'banner' => '',
+                    'author' => 'Tim Redaksi YOTA',
+                    'published_at' => Carbon::now()->addMinutes(3),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
         }
 
         if (Schema::hasTable('galleries')) {
