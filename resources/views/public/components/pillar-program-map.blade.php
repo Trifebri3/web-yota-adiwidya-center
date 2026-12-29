@@ -650,15 +650,35 @@
             // Zoom control di kiri bawah
             L.control.zoom({ position: 'bottomright' }).addTo(mapInstance);
 
-            // Layer Peta Canvas Elegan (Esri World Light Gray Base & Reference)
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-                attribution: '&copy; Esri, HERE, Garmin, OSM contributors | YOTA Adiwidya Center',
+            // Layer Peta Realistis Default (Esri World Imagery Satelit + Label Batas & Nama Wilayah)
+            const satelliteBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '&copy; Esri, Maxar, Earthstar Geographics | YOTA Adiwidya Center',
                 maxZoom: 18
-            }).addTo(mapInstance);
+            });
+            const satelliteLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 18
+            });
+            const satelliteGroup = L.layerGroup([satelliteBase, satelliteLabels]).addTo(mapInstance);
 
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+            // Alternatif Layer: Topografi Alam & Peta Jalan
+            const topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '&copy; Esri, HERE, Garmin, OSM | YOTA Adiwidya Center',
                 maxZoom: 18
-            }).addTo(mapInstance);
+            });
+            const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors | YOTA Adiwidya Center',
+                maxZoom: 18
+            });
+
+            L.control.layers(
+                {
+                    'Satelit Realistis': satelliteGroup,
+                    'Topografi Alam': topoLayer,
+                    'Peta Jalan': streetLayer,
+                },
+                null,
+                { position: 'topleft' }
+            ).addTo(mapInstance);
 
             // Buat Cluster Group dengan Spiderfy Otomatis (Mencegah Pin Bertumpuk/Tabrakan)
             clusterGroup = L.markerClusterGroup({
