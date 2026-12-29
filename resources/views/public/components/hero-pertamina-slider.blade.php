@@ -228,8 +228,8 @@
                     <div class="text-xs text-slate-600 mt-1 leading-snug">Bidang Program Utama</div>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">1.450+</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Pemuda &amp; Relawan</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">1.000+</div>
+                    <div class="text-xs text-slate-600 mt-1 leading-snug">Penerima Manfaat</div>
                 </div>
                 <div>
                     <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">142+</div>
