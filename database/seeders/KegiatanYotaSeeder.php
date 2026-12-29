@@ -378,7 +378,7 @@ class KegiatanYotaSeeder extends Seeder
         foreach ($activities as $item) {
             $bannerPath = $item['photos'] > 0
                 ? "kegiatan-yota/{$item['slug']}/1.jpg"
-                : null;
+                : '';
 
             $startDate = Carbon::parse($item['date']);
             $endDate = Carbon::parse($item['end_date']);
