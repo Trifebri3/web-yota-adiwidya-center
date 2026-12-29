@@ -117,14 +117,7 @@ use App\Http\Controllers\Public\PublicReviewController;
 Route::get('/testimonials', [PublicReviewController::class, 'index'])->name('public.reviews.index');
 Route::post('/testimonials/submit', [PublicReviewController::class, 'store'])->name('public.reviews.store');
 
-// SITEMAP XML (Technical SEO)
-Route::get('/sitemap.xml', function () {
-    $path = public_path('sitemap.xml');
-    if (file_exists($path)) {
-        return response()->file($path, ['Content-Type' => 'application/xml']);
-    }
-    abort(404);
-})->name('sitemap');
+// Sitemap XML sudah dilayani secara dinamis oleh SeoGeoController@sitemap di atas
 
 
 
