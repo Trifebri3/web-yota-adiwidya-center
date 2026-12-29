@@ -6,6 +6,7 @@ use App\Models\Gallery;
 use App\Models\ImpactArea;
 use App\Models\Program;
 use App\Models\Publication;
+use App\Models\SocialProduct;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
@@ -46,6 +47,33 @@ class KegiatanYotaSeeder extends Seeder
                 'goal_en' => 'Strengthening sustainable village waste management and community empowerment in Purbayani, Caringin, Garut through program handover and capacity building under the theme Sustaining What Has Grown.',
                 'article_id' => '<p>Yayasan Yota Wujudkan Asa bersama <strong>PT Yota Inovasi Nusantara</strong> dan <strong>Pemerintah Desa Purbayani</strong> resmi menggelar rangkaian <strong>Collaborative Action Program (CAP) 2026</strong> bertema <strong><em>"Menjaga yang Sudah Tumbuh"</em></strong> di Desa Purbayani, Kecamatan Caringin, Kabupaten Garut, Jawa Barat.</p><p>Kegiatan ini mencakup <strong>serah terima dokumen program</strong> secara resmi bersama Pemerintah Desa Purbayani dan unsur Babinsa TNI AD setempat, dilanjutkan dengan sesi <strong>peningkatan kapasitas pengelolaan sampah desa</strong> yang melibatkan perangkat desa, tokoh masyarakat, kelompok pengelola sampah lokal, serta relawan muda YOTA.</p><p>Melalui pendekatan kolaboratif yang memadukan semangat pemuda, kearifan warga pesisir Garut selatan, dan tata kelola program berkelanjutan, CAP 2026 dirancang agar inisiatif lingkungan yang telah dirintis terus bertumbuh dan dikelola secara mandiri oleh masyarakat Desa Purbayani.</p>',
                 'article_en' => '<p>Yayasan Yota Wujudkan Asa together with <strong>PT Yota Inovasi Nusantara</strong> and the <strong>Purbayani Village Government</strong> officially carried out <strong>Collaborative Action Program (CAP) 2026</strong> themed <strong><em>"Menjaga yang Sudah Tumbuh"</em></strong> in Purbayani Village, Caringin, Garut Regency, West Java.</p><p>The milestone featured the formal program handover with village leadership and local Babinsa representatives, alongside a community waste management capacity-building workshop uniting local residents and young YOTA fellows.</p>',
+            ],
+            [
+                'slug' => 'biotag',
+                'title_id' => 'BioTag: Sistem Penandaan Digital & Monitoring Konservasi Pohon YOTA',
+                'title_en' => 'BioTag: YOTA Digital Tree Tagging & Conservation Monitoring System',
+                'area_codes' => ['03', '04'],
+                'area_label' => 'Environmental Conservation',
+                'pub_type' => 'lingkungan',
+                'status' => 'ongoing',
+                'date' => '2026-03-20',
+                'end_date' => '2026-12-31',
+                'location_name' => 'Kawasan Konservasi & Desa Binaan Jawa Barat',
+                'province' => 'Jawa Barat',
+                'city' => 'Kab. Bandung',
+                'detail_address' => 'Kawasan Reboisasi & Konservasi Hutan Binaan YOTA, Jawa Barat',
+                'coordinates' => '-7.1520, 107.5950',
+                'quota_total' => 100,
+                'quota_used' => 50,
+                'photos' => 5,
+                'target_id' => 'Kelompok tani hutan, relawan konservasi, dan pengelola kawasan reboisasi',
+                'target_en' => 'Forest farmer groups, conservation volunteers, and reforestation managers',
+                'method_id' => 'Pemasangan label penanda digital BioTag (QR/ID unik) pada pohon hasil penanaman, pencatatan geospasial, dan monitoring pertumbuhan berkala.',
+                'method_en' => 'Installing BioTag digital identification markers (unique QR/ID) on planted trees, geospatial logging, and periodic growth monitoring.',
+                'goal_id' => 'Menghadirkan solusi penandaan pohon digital BioTag agar setiap pohon yang ditanam dalam program konservasi YOTA memiliki identitas, catatan spesies, dan riwayat pemantauan pertumbuhan yang transparan dan terukur.',
+                'goal_en' => 'Providing the BioTag digital tree-tagging solution so every tree planted in YOTA conservation programs has verifiable identity, species records, and transparent growth monitoring.',
+                'article_id' => '<p><strong>BioTag</strong> adalah inovasi teknologi tepat guna yang dikembangkan oleh Yayasan Yota Wujudkan Asa untuk menjawab tantangan terbesar dalam kegiatan penanaman pohon: <strong>keberlanjutan pemantauan pasca-tanam</strong>.</p><p>Melalui pemasangan penanda fisik <strong>BioTag</strong> yang terhubung dengan identitas digital pada tiap pohon, relawan, pengelola hutan desa, maupun mitra dapat memindai dan mencatat data spesies, lokasi tanam, kondisi kesehatan, hingga perkembangan pertumbuhan pohon secara berkala. Pendekatan ini menjadikan aksi reboisasi lebih akuntabel, edukatif, dan terukur dampaknya bagi pemulihan ekosistem.</p>',
+                'article_en' => '<p><strong>BioTag</strong> is an appropriate technology innovation developed by Yayasan Yota Wujudkan Asa to solve a core challenge in reforestation: <strong>post-planting survival monitoring</strong>.</p><p>By attaching durable physical BioTag markers linked to digital tree records, volunteers, village forest stewards, and partners can track species, growth progress, and conservation outcomes transparently over time.</p>',
             ],
             [
                 'slug' => 'green-journey-edu-adventure-2024',
@@ -527,6 +555,35 @@ class KegiatanYotaSeeder extends Seeder
                     );
                 }
             }
+        }
+
+        // Seed BioTag ke Katalog Products & Solutions (/innovation)
+        if (Schema::hasTable('social_products')) {
+            SocialProduct::updateOrCreate(
+                ['slug' => 'biotag'],
+                [
+                    'category' => 'Technology & Innovation',
+                    'banner_image' => 'kegiatan-yota/biotag/1.jpg',
+                    'name' => [
+                        'id' => 'BioTag — Penanda & Monitoring Pohon Digital',
+                        'en' => 'BioTag — Digital Tree Tagging & Monitoring',
+                    ],
+                    'description' => [
+                        'id' => 'BioTag adalah solusi penandaan pohon berbasis identitas digital (QR/ID unik) yang dikembangkan YOTA untuk memantau pertumbuhan, kesehatan, dan keberlangsungan hidup pohon pasca-penanaman secara transparan.',
+                        'en' => 'BioTag is a digital tree-tagging and conservation monitoring solution developed by YOTA to transparently track tree species, survival, and growth after planting.',
+                    ],
+                    'features' => [
+                        'id' => 'Penanda fisik tahan cuaca dengan kode unik, pencatatan spesies & tanggal tanam, pelacakan riwayat perawatan, serta integrasi pelaporan konservasi YOTA.',
+                        'en' => 'Weather-resistant physical tree tags with unique IDs, species & planting logs, maintenance tracking, and YOTA conservation reporting integration.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Meningkatkan akuntabilitas program reboisasi, memudahkan pemantauan kelompok tani hutan & relawan, serta menjadi media edukasi keanekaragaman hayati bagi masyarakat.',
+                        'en' => 'Improves reforestation accountability, simplifies monitoring for forest farmer groups and volunteers, and serves as an interactive biodiversity education tool.',
+                    ],
+                    'is_active' => true,
+                    'published_by' => 'Yota Adiwidya Center · Innovation & Research',
+                ]
+            );
         }
 
         // Update HeroSlide lama jika file gambarnya tidak ada di storage agar memakai foto resmi CAP 2026
