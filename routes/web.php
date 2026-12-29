@@ -709,6 +709,16 @@ Route::middleware(['auth'])->prefix('omc/visitor-analytics')->name('omc.visitor-
     Route::get('/export', [VisitorTelemetryController::class, 'exportCsv'])->name('export');
 });
 
+// Kontrol On/Off & Edit Banner Promo Beranda (Admin & OMC)
+Route::middleware(['auth'])->prefix('admin/promo-banner')->name('admin.promo-banner.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\OMC\PromoBannerController::class, 'edit'])->name('edit');
+    Route::post('/', [\App\Http\Controllers\OMC\PromoBannerController::class, 'update'])->name('update');
+});
+Route::middleware(['auth'])->prefix('omc/promo-banner')->name('omc.promo-banner.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\OMC\PromoBannerController::class, 'edit'])->name('edit');
+    Route::post('/', [\App\Http\Controllers\OMC\PromoBannerController::class, 'update'])->name('update');
+});
+
 require __DIR__.'/auth.php';
 
 use App\Http\Controllers\PublicPortfolioController;
