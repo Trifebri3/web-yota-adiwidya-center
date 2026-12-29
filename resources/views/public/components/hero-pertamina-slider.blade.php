@@ -209,8 +209,23 @@
 </section>
 
 {{-- ========================================================================= --}}
-{{-- INSTITUTIONAL MISSION & IMPACT SNAPSHOT (GAYA CERAH + IDENTITAS YOTA)     --}}
+{{-- INSTITUTIONAL MISSION & IMPACT SNAPSHOT (100% SINKRON DARI DATABASE)      --}}
 {{-- ========================================================================= --}}
+@php
+    $liveProgramCount = 0;
+    $livePubCount = 0;
+    try {
+        if (\Illuminate\Support\Facades\Schema::hasTable('programs')) {
+            $liveProgramCount = \App\Models\Program::count();
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('publications')) {
+            $livePubCount += \App\Models\Publication::where('is_verified', true)->count();
+        }
+        if (\Illuminate\Support\Facades\Schema::hasTable('scientific_articles')) {
+            $livePubCount += \App\Models\ScientificArticle::count();
+        }
+    } catch (\Throwable $e) {}
+@endphp
 <section class="bg-white/75 backdrop-blur-sm border-b border-slate-200/60 py-14 lg:py-16 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
@@ -232,12 +247,12 @@
                     <div class="text-xs text-slate-600 mt-1 leading-snug">Penerima Manfaat</div>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">142+</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Publikasi &amp; Riset</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">{{ $liveProgramCount }}</div>
+                    <div class="text-xs text-slate-600 mt-1 leading-snug">Program &amp; Kegiatan</div>
                 </div>
                 <div>
-                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">100%</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Transparansi Terbuka</div>
+                    <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">{{ $livePubCount }}</div>
+                    <div class="text-xs text-slate-600 mt-1 leading-snug">Publikasi &amp; Riset</div>
                 </div>
             </div>
         </div>
