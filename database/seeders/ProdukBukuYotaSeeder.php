@@ -263,10 +263,11 @@ class ProdukBukuYotaSeeder extends Seeder
                 [
                     'slug' => 'buku-anak-menanam-tanpa-tanah',
                     'title' => [
-                        'id' => 'Buku Anak: Menanam Tanpa Tanah',
-                        'en' => 'Children’s Book: Growing Plants Without Soil',
+                        'id' => 'Petualangan Kebun Tanpa Tanah: Mengenal Hidroponik melalui STEAM',
+                        'en' => 'Soilless Garden Adventure: Learning Hydroponics through STEAM',
                     ],
-                    'description' => 'Buku bacaan edukatif ramah anak yang memperkenalkan teknik bercocok tanam modern tanpa tanah (hidroponik & media alternatif) dengan ilustrasi dan bahasa yang mudah dipahami.',
+                    'description' => 'Buku bacaan edukatif ramah anak yang memperkenalkan teknik bercocok tanam modern tanpa tanah (hidroponik) melalui pendekatan STEAM dengan ilustrasi dan bahasa yang mudah dipahami.',
+                    'cover_image' => 'docs/covers/buku-petualangan-kebun-tanpa-tanah.jpg',
                     'published_at' => Carbon::parse('2025-07-01'),
                 ],
                 [
@@ -287,7 +288,7 @@ class ProdukBukuYotaSeeder extends Seeder
                         'title' => $b['title'],
                         'category' => 'buku',
                         'description' => $b['description'],
-                        'cover_image' => '',
+                        'cover_image' => $b['cover_image'] ?? '',
                         'pdf_path' => '#',
                         'published_at' => $b['published_at'],
                         'is_verified' => true,
