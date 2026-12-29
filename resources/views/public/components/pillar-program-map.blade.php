@@ -61,10 +61,18 @@
         $regencyName = $detectRegency($dbp);
         $center = $regencyCenters[$regencyName] ?? ['lat' => -6.9175, 'lng' => 107.6191, 'province' => 'Jawa Barat'];
 
-        $pTitle = is_array($dbp->title) ? ($dbp->title[$lang] ?? reset($dbp->title) ?? 'Kegiatan YOTA') : ($dbp->title ?? 'Kegiatan YOTA');
-        $pGoal = is_array($dbp->goal) ? ($dbp->goal[$lang] ?? reset($dbp->goal) ?? '') : ($dbp->goal ?? '');
-        $pImpact = is_array($dbp->impact_summary ?? null) ? ($dbp->impact_summary[$lang] ?? reset($dbp->impact_summary) ?? '') : ($dbp->impact_summary ?? '');
-        $pTarget = is_array($dbp->target_audience ?? null) ? ($dbp->target_audience[$lang] ?? reset($dbp->target_audience) ?? '') : ($dbp->target_audience ?? '');
+        $pickLocalized = function ($val, $fallback = '') use ($lang) {
+            if (!is_array($val)) {
+                return (string) ($val ?? $fallback);
+            }
+            $vals = array_values($val);
+            return (string) ($val[$lang] ?? $val['id'] ?? ($vals[0] ?? $fallback));
+        };
+
+        $pTitle = $pickLocalized($dbp->title, 'Kegiatan YOTA');
+        $pGoal = $pickLocalized($dbp->goal, '');
+        $pImpact = $pickLocalized($dbp->impact_summary ?? null, '');
+        $pTarget = $pickLocalized($dbp->target_audience ?? null, '');
         $stats = is_array($dbp->impact_stats) ? $dbp->impact_stats : [];
         $programArea = $stats['program_area'] ?? 'Inisiatif YOTA';
 
