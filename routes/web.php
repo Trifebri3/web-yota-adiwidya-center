@@ -91,11 +91,15 @@ Route::prefix('impact-areas')->name('public.impact-areas.')->group(function () {
 
 use App\Http\Controllers\Public\PublicOsTransparencyController;
 
-// Live Sync Transparansi Proyek, Progres & Dampak dari os.siyota.or.id
+// Live Sync Transparansi Proyek, Progres, Dampak & Artikel dari os.siyota.or.id
 Route::get('/transparansi-dampak', [PublicOsTransparencyController::class, 'index'])
     ->name('public.transparansi.index');
 Route::post('/api/sync/yota-os', [PublicOsTransparencyController::class, 'webhookSync'])
     ->name('api.sync.yota-os');
+Route::post('/api/sync/yota-os/project', [PublicOsTransparencyController::class, 'syncProject'])
+    ->name('api.sync.yota-os.project');
+Route::post('/api/sync/yota-os/article', [PublicOsTransparencyController::class, 'publishArticle'])
+    ->name('api.sync.yota-os.article');
 
 use App\Http\Controllers\Public\PublicProgramController;
 // Grouping Route Publik (Tanpa Middleware Auth)

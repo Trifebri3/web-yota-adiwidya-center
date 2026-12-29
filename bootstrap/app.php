@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
 ->withMiddleware(function (Middleware $middleware) {
     $middleware->validateCsrfTokens(except: [
         'api/sync/yota-os',
+        'api/sync/yota-os/*',
         'telemetry/collect',
     ]);
 
