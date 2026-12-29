@@ -9,67 +9,82 @@
     'breadcrumb' => 'Galeri Dokumentasi',
 ])
 
-<div class="bg-transparent min-h-screen font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 lg:py-20">
+<section class="py-14 lg:py-20 bg-transparent font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-        <div class="flex flex-wrap justify-center gap-3 mb-16">
+        {{-- Category Filter Pills --}}
+        <div class="flex flex-wrap items-center gap-2.5 mb-10 pb-6 border-b border-slate-200/70">
             <a href="{{ route('public.gallery.index') }}"
-               class="px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all {{ !request('category') ? 'bg-[#064e3b] text-white shadow-xl shadow-green-900/20' : 'bg-white text-slate-400 border border-slate-100 hover:bg-slate-50' }}">
+               class="px-5 py-2.5 rounded-full text-xs font-semibold transition-all border {{ !request('category') ? 'bg-[#144D29] text-white border-[#144D29] shadow-sm' : 'bg-white/90 text-slate-600 border-slate-200 hover:border-[#144D29]/40 hover:text-[#144D29]' }}">
                 Semua Foto
             </a>
             @foreach($categories as $cat)
-            <a href="{{ route('public.gallery.index', ['category' => $cat]) }}"
-               class="px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all {{ request('category') == $cat ? 'bg-[#064e3b] text-white shadow-xl shadow-green-900/20' : 'bg-white text-slate-400 border border-slate-100 hover:bg-slate-50' }}">
-                {{ $cat }}
-            </a>
+                <a href="{{ route('public.gallery.index', ['category' => $cat]) }}"
+                   class="px-5 py-2.5 rounded-full text-xs font-semibold transition-all border {{ request('category') == $cat ? 'bg-[#144D29] text-white border-[#144D29] shadow-sm' : 'bg-white/90 text-slate-600 border-slate-200 hover:border-[#144D29]/40 hover:text-[#144D29]' }}">
+                    {{ $cat }}
+                </a>
             @endforeach
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-container">
+        {{-- Gallery Grid --}}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="gallery-container">
             @forelse($galleries as $gallery)
-            <div class="group relative bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 cursor-pointer"
-                 onclick="openLightbox('{{ asset('storage/' . $gallery->image) }}', '{{ $gallery->title }}', '{{ $gallery->category }}')">
-
-                <div class="aspect-[4/5] overflow-hidden">
-                    <img src="{{ asset('storage/' . $gallery->image) }}"
+            @php
+                $gImg = $gallery->image ? asset('storage/' . $gallery->image) : asset('noimage.svg');
+            @endphp
+            <article class="group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 cursor-pointer flex flex-col"
+                     onclick="openLightbox(@js($gImg), @js($gallery->title), @js($gallery->category))">
+                <div class="relative aspect-[4/3] overflow-hidden bg-[#F2F5F0]">
+                    <img src="{{ $gImg }}"
                          alt="{{ $gallery->title }}"
-                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                         loading="lazy"
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    @if($gallery->category)
+                    <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[#0D381E] text-[11px] font-semibold shadow-sm">
+                        {{ $gallery->category }}
+                    </span>
+                    @endif
                 </div>
-
-                <div class="absolute inset-0 bg-gradient-to-t from-[#064e3b]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-8 flex flex-col justify-end">
-                    <span class="text-lime-400 text-[10px] font-black uppercase tracking-[0.2em] mb-2">{{ $gallery->category }}</span>
-                    <h3 class="text-white text-xl font-bold leading-tight">{{ $gallery->title }}</h3>
-                    <p class="text-lime-100/60 text-xs mt-2 line-clamp-2 font-light italic">
-                        {{ $gallery->description ?? 'Lihat detail dokumentasi kegiatan.' }}
-                    </p>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-[#0D381E] leading-snug group-hover:text-[#144D29] transition-colors line-clamp-2">
+                            {{ $gallery->title }}
+                        </h3>
+                        @if($gallery->description)
+                        <p class="text-xs text-slate-600 mt-2 line-clamp-2 leading-relaxed">
+                            {{ $gallery->description }}
+                        </p>
+                        @endif
+                    </div>
                 </div>
-            </div>
+            </article>
             @empty
-            <div class="col-span-full py-32 text-center">
-                <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-8 h-8 text-slate-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                </div>
-                <p class="text-slate-400 italic">Belum ada dokumentasi di kategori ini.</p>
+            <div class="col-span-full bg-white/95 rounded-2xl border border-slate-200/80 p-12 text-center">
+                <img src="{{ asset('noimage.svg') }}" alt="Belum ada dokumentasi" class="w-32 h-32 mx-auto object-contain mb-4">
+                <h3 class="text-lg font-bold text-[#0D381E]">Belum ada dokumentasi pada kategori ini</h3>
+                <p class="text-sm text-slate-500 mt-1">Silakan pilih kategori foto lainnya.</p>
             </div>
             @endforelse
         </div>
 
-        <div class="mt-20">
+        <div class="mt-12">
             {{ $galleries->links() }}
         </div>
     </div>
-</div>
+</section>
 
-<div id="lightbox" class="fixed inset-0 bg-[#064e3b]/95 backdrop-blur-xl z-[99] hidden flex items-center justify-center p-6 md:p-12 transition-all duration-500">
-    <button onclick="closeLightbox()" class="absolute top-10 right-10 text-white/50 hover:text-white transition-colors">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l18 18"/></svg>
+{{-- Clean Fullscreen Lightbox --}}
+<div id="lightbox" class="fixed inset-0 bg-[#071E11]/95 backdrop-blur-md z-[9999] hidden flex items-center justify-center p-6 md:p-12" onclick="if (event.target === this) closeLightbox();">
+    <button type="button" onclick="closeLightbox()" aria-label="Tutup pratinjau foto"
+            class="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
     </button>
 
     <div class="max-w-5xl w-full flex flex-col items-center">
-        <img id="lightbox-img" src="" class="max-h-[70vh] w-auto rounded-3xl shadow-2xl border border-white/10 mb-8">
-        <div class="text-center">
-            <span id="lightbox-cat" class="text-lime-400 text-[10px] font-black uppercase tracking-[0.3em] block mb-2"></span>
-            <h2 id="lightbox-title" class="text-3xl md:text-4xl font-black text-white uppercase tracking-tight"></h2>
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded-2xl shadow-2xl border border-white/15 mb-5">
+        <div class="text-center max-w-2xl">
+            <span id="lightbox-cat" class="text-[#BEF264] text-xs font-semibold uppercase tracking-wider block mb-1"></span>
+            <h2 id="lightbox-title" class="text-xl md:text-2xl font-bold text-white leading-snug"></h2>
         </div>
     </div>
 </div>
@@ -77,18 +92,16 @@
 <script>
     function openLightbox(src, title, cat) {
         document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox-title').innerText = title;
-        document.getElementById('lightbox-cat').innerText = cat;
+        document.getElementById('lightbox-img').alt = title || '';
+        document.getElementById('lightbox-title').innerText = title || '';
+        document.getElementById('lightbox-cat').innerText = cat || '';
         document.getElementById('lightbox').classList.remove('hidden');
-        document.body.style.overflow = 'hidden'; // Stop scroll
+        document.body.style.overflow = 'hidden';
     }
-
     function closeLightbox() {
         document.getElementById('lightbox').classList.add('hidden');
-        document.body.style.overflow = 'auto'; // Enable scroll
+        document.body.style.overflow = '';
     }
-
-    // Close on Escape key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeLightbox();
     });

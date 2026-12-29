@@ -6,8 +6,15 @@
 
 @section('content')
 @php
-    $locale = App::getLocale();
+    $locale = app()->getLocale();
     $docs = \App\Models\DocPublication::getGallery();
+    $tabs = [
+        'all' => 'Semua Dokumen',
+        'buku' => 'Buku & Monograf',
+        'annual_report' => 'Laporan Tahunan',
+        'policy_brief' => 'Policy Brief',
+        'official_statement' => 'Pernyataan Resmi',
+    ];
 @endphp
 
 @include('public.components.page-hero', [
@@ -17,114 +24,86 @@
     'breadcrumb' => 'Buku & Monograf',
 ])
 
-<div class="bg-transparent min-h-screen py-14 lg:py-20 px-6 font-['Plus_Jakarta_Sans']" x-data="{ activeTab: 'all' }">
-    <div class="max-w-7xl mx-auto">
+<section class="py-14 lg:py-20 bg-transparent font-['Plus_Jakarta_Sans']" x-data="{ activeTab: 'all' }">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
-        {{-- Tab Navigation --}}
-        <div class="flex flex-wrap justify-center gap-2.5 mb-14">
-            @php
-                $tabs = [
-                    'all' => 'all_docs',
-                    'buku' => 'buku_monograf',
-                    'annual_report' => 'annual_reports',
-                    'policy_brief' => 'policy_briefs',
-                    'official_statement' => 'official_statements'
-                ];
-            @endphp
-
+        {{-- Filter Tabs --}}
+        <div class="flex flex-wrap items-center gap-2.5 mb-10 pb-6 border-b border-slate-200/70">
             @foreach($tabs as $key => $label)
-            <button @click="activeTab = '{{ $key }}'"
-                :class="activeTab === '{{ $key }}' ? 'bg-[#052c24] text-[#BEF264] shadow-xl shadow-[#052c24]/20' : 'bg-white text-slate-400 border border-slate-100'"
-                class="px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95">
-                {{ __('doc.' . $label) }}
-            </button>
+                <button type="button"
+                        @click="activeTab = '{{ $key }}'"
+                        :class="activeTab === '{{ $key }}' ? 'bg-[#144D29] text-white border-[#144D29] shadow-sm' : 'bg-white/90 text-slate-600 border-slate-200 hover:border-[#144D29]/40 hover:text-[#144D29]'"
+                        class="px-5 py-2.5 rounded-full text-xs font-semibold transition-all border">
+                    {{ $label }}
+                </button>
             @endforeach
         </div>
 
         {{-- Document Grid --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             @forelse($docs as $doc)
-            <div x-show="activeTab === 'all' || activeTab === '{{ $doc->category }}'"
-                 x-transition:enter="transition ease-out duration-500"
-                 x-transition:enter-start="opacity-0 transform translate-y-8"
-                 x-transition:enter-end="opacity-100 transform translate-y-0"
-                 class="group bg-white rounded-[2.5rem] overflow-hidden border border-slate-50 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all duration-700 flex flex-col h-full">
+            @php
+                $docTitle = is_array($doc->title) ? ($doc->title[$locale] ?? $doc->title['id'] ?? 'Dokumen YOTA') : $doc->title;
+                $docDesc = is_array($doc->description) ? ($doc->description[$locale] ?? $doc->description['id'] ?? '') : ($doc->description ?? '');
+                $docCat = is_array($doc->category_label) ? ($doc->category_label[$locale] ?? $doc->category_label['id'] ?? 'Dokumen') : ($doc->category_label ?? 'Dokumen');
 
-                {{-- Cover Image dengan Rasio A4 (1:1.41) --}}
-                <div class="relative w-full aspect-[1/1.414] overflow-hidden bg-[#052c24]">
-                    @if($doc->cover_image)
-                        @php
-                            $coverSrc = Str::startsWith($doc->cover_image, 'http') 
-                                ? $doc->cover_image 
-                                : (Str::startsWith($doc->cover_image, 'pilar/') || Str::startsWith($doc->cover_image, 'image/') 
-                                    ? asset($doc->cover_image) 
-                                    : asset('storage/'.$doc->cover_image));
-                        @endphp
-                        <img src="{{ $coverSrc }}" 
-                             alt="{{ is_array($doc->title) ? ($doc->title[$locale] ?? $doc->title['id'] ?? 'Doc Cover') : $doc->title }}"
-                             class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-105 opacity-90 group-hover:opacity-100">
-                    @else
-                        <div class="w-full h-full flex flex-col items-center justify-center bg-slate-100">
-                            <svg class="w-20 h-20 text-slate-200" fill="currentColor" viewBox="0 0 20 20"><path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/></svg>
-                            <span class="text-[10px] font-black uppercase text-slate-300 tracking-widest mt-4">No Preview</span>
-                        </div>
-                    @endif
+                $coverSrc = asset('noimage.svg');
+                if ($doc->cover_image) {
+                    $coverSrc = \Illuminate\Support\Str::startsWith($doc->cover_image, 'http')
+                        ? $doc->cover_image
+                        : (\Illuminate\Support\Str::startsWith($doc->cover_image, ['pilar/', 'image/'])
+                            ? asset($doc->cover_image)
+                            : asset('storage/' . $doc->cover_image));
+                }
+            @endphp
+            <article x-show="activeTab === 'all' || activeTab === '{{ $doc->category }}'"
+                     x-transition
+                     class="group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 flex flex-col">
 
-                    {{-- Category Floating Badge --}}
-                    <div class="absolute top-6 left-6">
-                        <span class="px-5 py-2 bg-white/90 backdrop-blur-md rounded-full text-[9px] font-black uppercase tracking-widest text-[#052c24] shadow-lg">
-                            {{ is_array($doc->category_label) ? ($doc->category_label[$locale] ?? $doc->category_label['id']) : $doc->category_label }}
-                        </span>
-                    </div>
+                {{-- Cover A4 --}}
+                <div class="relative aspect-[4/5] overflow-hidden bg-[#F2F5F0]">
+                    <img src="{{ $coverSrc }}"
+                         alt="{{ $docTitle }}"
+                         loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[#0D381E] text-[11px] font-semibold shadow-sm">
+                        {{ $docCat }}
+                    </span>
                 </div>
 
-                {{-- Content Body --}}
-                <div class="p-8 flex-grow flex flex-col">
-                    <h3 class="text-xl font-black text-[#052c24] mb-3 line-clamp-2 uppercase leading-tight">
-                        {{ is_array($doc->title) ? ($doc->title[$locale] ?? $doc->title['id'] ?? 'Untitled') : $doc->title }}
-                    </h3>
-
-                    <div class="text-slate-500 text-sm italic mb-6 line-clamp-3">
-                        {{ is_array($doc->description) ? ($doc->description[$locale] ?? $doc->description['id'] ?? '-') : ($doc->description ?? '-') }}
+                {{-- Body --}}
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#0D381E] leading-snug mb-2 line-clamp-2 group-hover:text-[#144D29] transition-colors">
+                            {{ $docTitle }}
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-5">
+                            {{ $docDesc ?: 'Publikasi dan dokumen resmi Yayasan Yota Wujudkan Asa.' }}
+                        </p>
                     </div>
 
-                    <div class="mt-auto pt-6 border-t border-slate-50 flex items-center justify-between">
-                        <div class="flex flex-col">
-                            <span class="text-[8px] font-black text-slate-300 uppercase tracking-widest mb-1">Release Date</span>
-                            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tight">
-                                {{ optional($doc->published_at)->translatedFormat('d M Y') ?? '-' }}
-                            </span>
-                        </div>
-
-                        {{-- Update Link: Menghapus prefix storage karena path berisi URL Google Drive --}}
-                        <a href="{{ $doc->pdf_path }}" 
-                           target="_blank" 
-                           class="flex items-center gap-3 bg-slate-50 hover:bg-[#BEF264] text-[#052c24] px-5 py-3 rounded-xl transition-all duration-500 group/btn">
-                            <span class="text-[9px] font-black uppercase tracking-widest">
-                                LIHAT LAPORAN
-                                    </span>
-<svg class="w-4 h-4 transform group-hover/btn:translate-y-1 transition-transform" 
-     fill="none" 
-     stroke="currentColor" 
-     viewBox="0 0 24 24">
-    <path stroke-linecap="round" 
-          stroke-linejoin="round" 
-          stroke-width="2" 
-          d="M7 3h6l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1z"/>
-</svg>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <span class="text-xs text-slate-500">
+                            {{ optional($doc->published_at)->translatedFormat('d M Y') ?? '-' }}
+                        </span>
+                        <a href="{{ $doc->pdf_path }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#144D29] hover:bg-[#0D381E] text-white text-xs font-semibold transition-colors">
+                            <span>Buka Dokumen</span>
+                            <span>↗</span>
                         </a>
                     </div>
                 </div>
-            </div>
+            </article>
             @empty
-            <div class="col-span-full py-40 text-center">
-                <div class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                </div>
-                <h4 class="text-sm font-black text-slate-300 uppercase tracking-[0.3em]">{{ __('doc.no_docs') }}</h4>
+            <div class="col-span-full bg-white/95 rounded-2xl border border-slate-200/80 p-12 text-center">
+                <img src="{{ asset('noimage.svg') }}" alt="Belum ada dokumen" class="w-32 h-32 mx-auto object-contain mb-4">
+                <h3 class="text-lg font-bold text-[#0D381E]">Belum ada dokumen terpublikasi</h3>
+                <p class="text-sm text-slate-500 mt-1">Pustaka dokumen dan monograf resmi YOTA akan segera tersedia di sini.</p>
             </div>
             @endforelse
         </div>
     </div>
-</div>
+</section>
 @endsection
