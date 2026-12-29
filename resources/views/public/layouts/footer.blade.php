@@ -118,9 +118,9 @@
                     &copy; {{ date('Y') }} Yayasan Yota Wujudkan Asa. Seluruh Hak Cipta Dilindungi.
                 </p>
                 <div class="flex items-center gap-3 text-xs text-slate-400">
-                    <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Kebijakan Privasi</a>
+                    <a href="{{ route('public.privacy') }}" class="hover:text-white transition-colors">Kebijakan Privasi</a>
                     <span>•</span>
-                    <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Syarat &amp; Ketentuan</a>
+                    <a href="{{ route('public.terms') }}" class="hover:text-white transition-colors">Syarat &amp; Ketentuan</a>
                     <span>•</span>
                     <button type="button" onclick="window.dispatchEvent(new CustomEvent('yota:open-cookie-settings'))" class="hover:text-[#BEF264] transition-colors">Pengaturan Cookie</button>
                 </div>

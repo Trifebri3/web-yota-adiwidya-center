@@ -28,7 +28,7 @@
             <div class="flex-1 min-w-0">
                 <h3 class="text-sm font-bold text-white">Privasi &amp; Penggunaan Cookies</h3>
                 <p class="text-xs text-slate-200/90 leading-relaxed mt-1">
-                    SIYOTA.OR.ID menggunakan cookies untuk menjaga keamanan sesi, menyimpan preferensi bahasa, serta mengumpulkan metadata analitik pengunjung (perangkat, wilayah, halaman, dan sumber rujukan) guna meningkatkan kualitas layanan publik kami.
+                    SIYOTA.OR.ID menggunakan cookies untuk menjaga keamanan sesi, menyimpan preferensi bahasa, serta mengumpulkan metadata analitik pengunjung (perangkat, wilayah, halaman, dan sumber rujukan) guna meningkatkan kualitas layanan publik kami. Lihat <a href="{{ route('public.privacy') }}" class="text-[#BEF264] underline hover:text-white">Kebijakan Privasi</a> &amp; <a href="{{ route('public.terms') }}" class="text-[#BEF264] underline hover:text-white">Syarat &amp; Ketentuan</a>.
                 </p>
 
                 {{-- Custom Preferences Panel --}}

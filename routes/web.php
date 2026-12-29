@@ -44,6 +44,12 @@ Route::prefix('tentang-kami')->name('public.tentangkami.')->group(function () {
 
 });
 
+// Halaman Legal Resmi (Kebijakan Privasi & Syarat Ketentuan — UU PDP, UU ITE, UUD 1945)
+Route::view('/kebijakan-privasi', 'public.legal.privacy')->name('public.privacy');
+Route::redirect('/privacy-policy', '/kebijakan-privasi', 301);
+Route::view('/syarat-ketentuan', 'public.legal.terms')->name('public.terms');
+Route::redirect('/terms-and-conditions', '/syarat-ketentuan', 301);
+
 use App\Http\Controllers\Public\PublicPublicationController;
 
 // Grouping Route Publikasi
