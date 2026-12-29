@@ -55,6 +55,22 @@
     }
 
     $slidesArray = $heroSlidesList->map(function($slide) {
+        $fallbackImg = asset('image/foto1.jpg');
+        $imgUrl = $fallbackImg;
+
+        if (!empty($slide->image_url)) {
+            $imgUrl = $slide->image_url;
+        } elseif (!empty($slide->image)) {
+            $raw = ltrim((string) $slide->image, '/');
+            if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
+                $imgUrl = $raw;
+            } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($raw)) {
+                $imgUrl = asset('storage/' . $raw);
+            } elseif (file_exists(public_path($raw))) {
+                $imgUrl = asset($raw);
+            }
+        }
+
         return [
             'id' => $slide->id,
             'category' => $slide->category ?? 'PENGUMUMAN',
@@ -62,7 +78,7 @@
             'summary' => $slide->summary ?? '',
             'button_text' => $slide->button_text ?? 'Baca Selengkapnya',
             'button_link' => $slide->button_link ?? '#',
-            'image' => $slide->image_url ?? (isset($slide->image) ? asset('storage/' . $slide->image) : 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80')
+            'image' => $imgUrl,
         ];
     })->values();
 @endphp
@@ -138,6 +154,7 @@
                         :fetchpriority="index === 0 ? 'high' : 'auto'"
                         :loading="index === 0 ? 'eager' : 'lazy'"
                         decoding="async"
+                        onerror="this.onerror=null;this.src='{{ asset('image/bg.jpg') }}';"
                         class="w-full h-full object-cover object-center"
                         width="1920"
                         height="800"

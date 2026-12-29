@@ -179,9 +179,21 @@
         // Kuota
         $pBen = $dbp->quota_total > 0 ? number_format($dbp->quota_total) . ' Kuota Peserta/Relawan' : 'Program Terdaftar';
 
+        // Foto Banner Program (dengan fallback aman)
+        $pImage = asset('image/default-cover.jpg');
+        if (!empty($dbp->banner_image)) {
+            $rawBanner = ltrim((string) $dbp->banner_image, '/');
+            if (str_starts_with($rawBanner, 'http://') || str_starts_with($rawBanner, 'https://')) {
+                $pImage = $rawBanner;
+            } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($rawBanner)) {
+                $pImage = asset('storage/' . $rawBanner);
+            }
+        }
+
         $mapLocations[] = [
             'id' => $dbp->id,
             'title' => $pTitle,
+            'image' => $pImage,
             'pillar_code' => $pCode,
             'pillar_name' => $pMeta['name'],
             'pillar_color' => $pMeta['color'],
@@ -466,16 +478,24 @@
                 {{-- SIDEBAR LIST / ACTIVE HIGHLIGHT (4 Cols on Desktop) --}}
                 <div class="lg:col-span-4 flex flex-col justify-between space-y-4">
 
-                    {{-- Active Highlight Card dengan Hierarki Wilayah --}}
-                    <div id="activeLocationCard" class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm transition-all">
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span id="cardPillarBadge" class="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm bg-[#144D29]">
+                    {{-- Active Highlight Card dengan Foto & Hierarki Wilayah --}}
+                    <div id="activeLocationCard" class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm transition-all">
+                        <div class="relative h-40 w-full bg-slate-100 overflow-hidden">
+                            <img id="cardImage"
+                                 src="{{ $firstLoc['image'] ?? asset('image/default-cover.jpg') }}"
+                                 alt="{{ $firstLoc['title'] ?? 'Program YOTA' }}"
+                                 onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                            <span id="cardPillarBadge" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm bg-[#144D29]">
                                 PROGRAM &amp; KEGIATAN
                             </span>
-                            <span id="cardStatusBadge" class="text-[9px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                            <span id="cardStatusBadge" class="absolute top-3 right-3 text-[9px] font-black uppercase tracking-wider text-emerald-900 bg-white/95 px-2.5 py-0.5 rounded-full shadow-sm">
                                 {{ $firstLoc['status'] ?? 'Sedang Berjalan' }}
                             </span>
                         </div>
+
+                        <div class="p-6">
 
                         <h4 id="cardTitle" class="text-base md:text-lg font-black text-[#052c24] leading-snug uppercase tracking-tight mb-2">
                             {{ $firstLoc['title'] ?? 'Pilih Program' }}
@@ -511,6 +531,7 @@
                             <span>Buka Detail Program</span>
                             <span>→</span>
                         </a>
+                        </div>
                     </div>
 
                     {{-- Scrollable List of Locations --}}
@@ -797,6 +818,7 @@
 
         // Update Tampilan Card Informasi Aktif
         function updateActiveCard(loc) {
+            const cardImage = document.getElementById('cardImage');
             const cardPillar = document.getElementById('cardPillarBadge');
             const cardStatus = document.getElementById('cardStatusBadge');
             const cardTitle = document.getElementById('cardTitle');
@@ -806,6 +828,11 @@
             const cardDesc = document.getElementById('cardDesc');
             const cardBeneficiaries = document.getElementById('cardBeneficiaries');
             const cardActionBtn = document.getElementById('cardActionBtn');
+
+            if (cardImage && loc.image) {
+                cardImage.src = loc.image;
+                cardImage.alt = loc.title;
+            }
 
             if (cardPillar) {
                 cardPillar.innerText = 'PROGRAM & KEGIATAN';
