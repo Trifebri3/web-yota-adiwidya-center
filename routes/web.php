@@ -699,6 +699,11 @@ Route::middleware(['auth'])->prefix('admin/visitor-analytics')->name('admin.visi
     Route::get('/export', [VisitorTelemetryController::class, 'exportCsv'])->name('export');
 });
 
+Route::middleware(['auth'])->prefix('omc/visitor-analytics')->name('omc.visitor-analytics.')->group(function () {
+    Route::get('/', [VisitorTelemetryController::class, 'adminIndex'])->name('index');
+    Route::get('/export', [VisitorTelemetryController::class, 'exportCsv'])->name('export');
+});
+
 require __DIR__.'/auth.php';
 
 use App\Http\Controllers\PublicPortfolioController;

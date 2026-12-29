@@ -115,6 +115,13 @@
             Review & Testimoni
         </a>
 
+        <a href="{{ route('omc.visitor-analytics.index') }}" class="nav-link {{ request()->routeIs('omc.visitor-analytics.*') ? 'active' : '' }}">
+            <span class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            </span>
+            Analitik &amp; Cookie Pengunjung
+        </a>
+
         <div class="menu-group">SISTEM TERVERIFIKASI</div>
 
         <a href="{{ route('admin.users.index') }}" class="nav-link">

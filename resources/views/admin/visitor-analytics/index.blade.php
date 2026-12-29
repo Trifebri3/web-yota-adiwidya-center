@@ -15,12 +15,18 @@
                 <p class="text-xs uppercase tracking-[0.18em] text-[#BEF264] font-semibold">SIYOTA.OR.ID • Cookie &amp; Telemetry</p>
                 <h1 class="text-2xl font-bold mt-1">Analitik &amp; Metadata Pengunjung</h1>
             </div>
+            @php
+                $isOmcContext = request()->routeIs('omc.*');
+                $exportUrl = $isOmcContext ? route('omc.visitor-analytics.export') : route('admin.visitor-analytics.export');
+                $backUrl = $isOmcContext ? route('omc.index') : route('admin.dashboard');
+                $backLabel = $isOmcContext ? '← Kembali ke OMC' : '← Kembali ke Admin';
+            @endphp
             <div class="flex items-center gap-3">
-                <a href="{{ route('admin.visitor-analytics.export') }}" class="px-4 py-2 rounded-xl bg-[#BEF264] text-[#0D381E] text-sm font-semibold hover:bg-white transition">
+                <a href="{{ $exportUrl }}" class="px-4 py-2 rounded-xl bg-[#BEF264] text-[#0D381E] text-sm font-semibold hover:bg-white transition">
                     Export CSV
                 </a>
-                <a href="{{ url('/dashboard') }}" class="px-4 py-2 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition">
-                    ← Kembali ke Dashboard
+                <a href="{{ $backUrl }}" class="px-4 py-2 rounded-xl bg-white/10 text-white text-sm font-medium hover:bg-white/20 transition">
+                    {{ $backLabel }}
                 </a>
             </div>
         </div>
