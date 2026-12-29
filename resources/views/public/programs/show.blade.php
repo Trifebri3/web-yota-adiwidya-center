@@ -28,7 +28,7 @@
     };
 
     // Foto Banner Utama
-    $bannerSrc = asset('image/hero-cap-2026.jpg');
+    $bannerSrc = asset('image/og-share.jpg');
     $hasBannerPhoto = false;
     if (!empty($program->banner_image)) {
         $raw = ltrim((string) $program->banner_image, '/');

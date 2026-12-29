@@ -5,9 +5,15 @@
     $articleTitle = is_array($publication->title) ? ($publication->title[$locale] ?? $publication->title['id'] ?? 'Untitled') : $publication->title;
     $articleDesc = is_array($publication->description) ? ($publication->description[$locale] ?? $publication->description['id'] ?? '') : $publication->description;
     $articleContent = is_array($publication->content) ? ($publication->content[$locale] ?? $publication->content['id'] ?? '') : $publication->content;
-    $bannerUrl = !empty($publication->banner)
-        ? (Str::startsWith($publication->banner, 'http') ? $publication->banner : asset('storage/' . $publication->banner))
-        : asset('image/og-share.jpg');
+    $bannerUrl = asset('image/og-share.jpg');
+    if (!empty($publication->banner)) {
+        $rawBanner = ltrim((string) $publication->banner, '/');
+        if (Str::startsWith($rawBanner, ['http://', 'https://'])) {
+            $bannerUrl = $rawBanner;
+        } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($rawBanner)) {
+            $bannerUrl = asset('storage/' . $rawBanner);
+        }
+    }
     $publishedIso = optional($publication->published_at ?? $publication->created_at)->toAtomString() ?? now()->toAtomString();
     $modifiedIso = optional($publication->updated_at ?? $publication->published_at ?? $publication->created_at)->toAtomString() ?? $publishedIso;
     $articleSection = ucwords(str_replace('_', ' ', (string) ($publication->type ?? 'Berita Resmi')));

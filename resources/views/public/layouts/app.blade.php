@@ -31,34 +31,62 @@
     @php
         $defaultOgImage = asset('image/og-share.jpg');
         $ogImage = trim($__env->yieldContent('og_image')) ?: $defaultOgImage;
+
+        // Pastikan file lokal benar-benar ada agar WhatsApp/Facebook/Telegram tidak dapat 404
         if (!str_starts_with($ogImage, 'http')) {
             $ogImage = url($ogImage);
         }
+        $ogImage = preg_replace('#^http://#i', 'https://', $ogImage);
+        $parsedPath = parse_url($ogImage, PHP_URL_PATH) ?: '';
+        if (str_starts_with($parsedPath, '/storage/')) {
+            $relStorage = ltrim(substr($parsedPath, strlen('/storage/')), '/');
+            if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($relStorage)) {
+                $ogImage = preg_replace('#^http://#i', 'https://', $defaultOgImage);
+            }
+        } elseif ($parsedPath !== '' && str_starts_with($parsedPath, '/') && !file_exists(public_path(ltrim($parsedPath, '/')))) {
+            $ogImage = preg_replace('#^http://#i', 'https://', $defaultOgImage);
+        }
+        $ogImage = str_replace(' ', '%20', $ogImage);
+
+        $ogExt = strtolower(pathinfo(parse_url($ogImage, PHP_URL_PATH) ?: '', PATHINFO_EXTENSION));
+        $ogMime = match ($ogExt) {
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+            default => 'image/jpeg',
+        };
+
         $ogTitle = trim($__env->yieldContent('og_title')) ?: (trim($__env->yieldContent('title')) ?: 'Yayasan Yota Wujudkan Asa | SIYOTA.or.id');
         $ogDesc = trim($__env->yieldContent('seo_description')) ?: 'Yayasan Yota Wujudkan Asa (SIYOTA) — Building Resilience from the Ground Up melalui 6 Program Areas, inisiatif kolaboratif, riset terapan, dan solusi teknologi sosial.';
     @endphp
 
     {{-- 2. OPEN GRAPH & SOCIAL PROTOCOL (WHATSAPP, FACEBOOK, TELEGRAM, LINKEDIN) --}}
     <meta property="og:locale" content="{{ app()->getLocale() == 'en' ? 'en_US' : 'id_ID' }}">
+    <meta property="og:locale:alternate" content="{{ app()->getLocale() == 'en' ? 'id_ID' : 'en_US' }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="Yayasan Yota Wujudkan Asa (SIYOTA)">
     <meta property="og:title" content="{{ $ogTitle }}">
     <meta property="og:description" content="{{ $ogDesc }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:image:url" content="{{ $ogImage }}">
     <meta property="og:image:secure_url" content="{{ $ogImage }}">
-    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:type" content="{{ $ogMime }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ $ogTitle }}">
+    <meta itemprop="name" content="{{ $ogTitle }}">
+    <meta itemprop="description" content="{{ $ogDesc }}">
+    <meta itemprop="image" content="{{ $ogImage }}">
+    <link rel="image_src" href="{{ $ogImage }}">
 
     {{-- Twitter Cards --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@siyota_org">
-    <meta name="twitter:creator" content="@siyota_org">
+    <meta name="twitter:site" content="@yota_center">
+    <meta name="twitter:creator" content="@yota_center">
     <meta name="twitter:title" content="{{ $ogTitle }}">
     <meta name="twitter:description" content="{{ $ogDesc }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
+    <meta name="twitter:image:alt" content="{{ $ogTitle }}">
 
     {{-- 3. ASSET PRECONNECT & OPTIMIZATION --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
