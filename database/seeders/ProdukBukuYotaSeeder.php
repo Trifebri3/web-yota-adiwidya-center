@@ -389,6 +389,32 @@ class ProdukBukuYotaSeeder extends Seeder
                     'comments_count' => 0,
                 ]
             );
+
+            Publication::updateOrCreate(
+                ['slug' => 'yota-adiwidya-center-menang-pfmuda-pertamina-foundation-kategori-sociopreneur'],
+                [
+                    'type' => 'berita_resmi',
+                    'title' => [
+                        'id' => 'Yota Adiwidya Center Raih Kemenangan di Ajang PFmuda Pertamina Foundation Kategori Sociopreneur',
+                        'en' => 'Yota Adiwidya Center Wins Pertamina Foundation PFmuda Award in the Sociopreneur Category',
+                    ],
+                    'description' => [
+                        'id' => 'Yota Adiwidya Center (Yayasan Yota Wujudkan Asa) berhasil menjadi pemenang pada kompetisi proyek sosial nasional PFmuda yang diselenggarakan oleh Pertamina Foundation pada kategori Sociopreneur.',
+                        'en' => 'Yota Adiwidya Center (Yayasan Yota Wujudkan Asa) has been named a winner of Pertamina Foundation’s national youth social project competition, PFmuda, in the Sociopreneur category.',
+                    ],
+                    'content' => [
+                        'id' => '<p>Capaian strategis kembali diraih oleh <strong>Yota Adiwidya Center (Yayasan Yota Wujudkan Asa)</strong> di tingkat nasional. Yota Adiwidya Center resmi terpilih sebagai <strong>pemenang kompetisi proyek sosial PFmuda (Pertamina Foundation Muda)</strong> yang diselenggarakan oleh <strong>Pertamina Foundation</strong> pada <strong>Kategori Sociopreneur</strong>.</p><p>PFmuda merupakan program inkubasi dan kompetisi proyek sosial bergengsi dari Pertamina Foundation yang menjaring inisiatif-inisiatif terbaik generasi muda Indonesia dalam menjawab persoalan sosial, ekonomi, dan lingkungan secara berkelanjutan. Pada <strong>Kategori Sociopreneur</strong>, Yota Adiwidya Center dinilai unggul karena mampu merancang model kewirausahaan sosial yang memadukan pemberdayaan masyarakat akar rumput, pemanfaatan teknologi tepat guna, serta keberlanjutan ekonomi komunitas.</p><p>Melalui pendekatan <em>Human-Centered Community Development</em> (HCCD) dan ekosistem inovasi yang dibangun bersama pemuda serta komunitas lokal, Yota Adiwidya Center berkomitmen memastikan setiap intervensi tidak berhenti sebagai kegiatan sesaat, melainkan tumbuh menjadi solusi sosial-ekonomi yang mandiri dan terukur dampaknya.</p><p>Kemenangan di PFmuda Pertamina Foundation Kategori Sociopreneur ini menjadi pemacu semangat sekaligus penguatan kolaborasi bagi seluruh pengurus, relawan, dan mitra YOTA untuk terus memperluas skala dampak—membangun ketangguhan masyarakat Indonesia dari akar rumput (<em>Building Resilience from the Ground Up</em>).</p>',
+                        'en' => '<p><strong>Yota Adiwidya Center (Yayasan Yota Wujudkan Asa)</strong> has achieved a major national milestone by winning <strong>PFmuda (Pertamina Foundation Muda)</strong>, the flagship youth social project competition organized by <strong>Pertamina Foundation</strong>, in the <strong>Sociopreneur Category</strong>.</p><p>Recognizing impactful youth-led initiatives across Indonesia, PFmuda’s Sociopreneur track spotlights ventures that unite social innovation, grassroots community empowerment, appropriate technology, and sustainable economic models. Yota Adiwidya Center stood out for its <em>Human-Centered Community Development</em> (HCCD) approach and measurable community resilience impact.</p><p>This recognition energizes YOTA’s team, volunteers, and partners to scale inclusive social entrepreneurship and continue <em>Building Resilience from the Ground Up</em> across Indonesia.</p>',
+                    ],
+                    'banner' => '',
+                    'author' => 'Tim Redaksi YOTA',
+                    'published_at' => Carbon::now()->addMinutes(2),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
         }
 
         if (Schema::hasTable('galleries')) {
