@@ -1,1017 +1,597 @@
 @php
     $lang = app()->getLocale();
 
-    // 1. Ambil data program murni dari Database (dikelola langsung oleh tim OMC)
+    // 1. Ambil semua kegiatan/program dari database
     $dbPrograms = collect();
     try {
         if (\Illuminate\Support\Facades\Schema::hasTable('programs')) {
-            $dbPrograms = \App\Models\Program::all();
+            $dbPrograms = \App\Models\Program::orderByDesc('start_date')->get();
         }
     } catch (\Throwable $e) {
         $dbPrograms = collect();
     }
 
-    // 2. Metadata Resmi 6 Pilar YOTA
-    $pillarsMeta = [
-        ['code' => 'ALL', 'name' => 'Semua Pilar', 'color' => '#052c24', 'slug' => 'all'],
-        ['code' => '01', 'name' => 'Youth Development', 'color' => '#0361a4', 'slug' => 'youth-development'],
-        ['code' => '02', 'name' => 'Community Empowerment', 'color' => '#b8984b', 'slug' => 'community-empowerment'],
-        ['code' => '03', 'name' => 'Environmental Conservation', 'color' => '#34763d', 'slug' => 'environmental-conservation'],
-        ['code' => '04', 'name' => 'Innovation & Research', 'color' => '#04717f', 'slug' => 'innovation-research'],
-        ['code' => '05', 'name' => 'Disaster Resilience', 'color' => '#8f2c2d', 'slug' => 'disaster-resilience'],
-        ['code' => '06', 'name' => 'Knowledge & Publication', 'color' => '#55307f', 'slug' => 'knowledge-publication'],
+    // Koordinat pusat Kabupaten/Kota (TIDAK menampilkan koordinat alamat spesifik demi privasi)
+    $regencyCenters = [
+        'Kota Bandung'       => ['lat' => -6.9175, 'lng' => 107.6191, 'province' => 'Jawa Barat'],
+        'Kab. Bandung'       => ['lat' => -7.0253, 'lng' => 107.5198, 'province' => 'Jawa Barat'],
+        'Kab. Bandung Barat' => ['lat' => -6.8402, 'lng' => 107.5143, 'province' => 'Jawa Barat'],
+        'Kab. Garut'         => ['lat' => -7.2278, 'lng' => 107.9087, 'province' => 'Jawa Barat'],
+        'Kab. Cianjur'       => ['lat' => -6.8167, 'lng' => 107.1333, 'province' => 'Jawa Barat'],
+        'Kab. Sumedang'      => ['lat' => -6.8586, 'lng' => 107.9266, 'province' => 'Jawa Barat'],
+        'Kab. Tasikmalaya'   => ['lat' => -7.3506, 'lng' => 108.2172, 'province' => 'Jawa Barat'],
+        'Kab. Bogor'         => ['lat' => -6.5971, 'lng' => 106.8060, 'province' => 'Jawa Barat'],
+        'DKI Jakarta'        => ['lat' => -6.2088, 'lng' => 106.8456, 'province' => 'DKI Jakarta'],
+        'Kab. Sleman'        => ['lat' => -7.7156, 'lng' => 110.3556, 'province' => 'D.I. Yogyakarta'],
+        'Kota Yogyakarta'    => ['lat' => -7.7956, 'lng' => 110.3695, 'province' => 'D.I. Yogyakarta'],
+        'Kota Semarang'      => ['lat' => -6.9667, 'lng' => 110.4167, 'province' => 'Jawa Tengah'],
+        'Kota Surabaya'      => ['lat' => -7.2575, 'lng' => 112.7521, 'province' => 'Jawa Timur'],
+        'Kota Malang'        => ['lat' => -7.9667, 'lng' => 112.6333, 'province' => 'Jawa Timur'],
+        'Kota Denpasar'      => ['lat' => -8.6705, 'lng' => 115.2126, 'province' => 'Bali'],
     ];
 
-    $pillarsLookup = [
-        '01' => ['name' => 'Youth Development', 'color' => '#0361a4', 'slug' => 'youth-development'],
-        '02' => ['name' => 'Community Empowerment', 'color' => '#b8984b', 'slug' => 'community-empowerment'],
-        '03' => ['name' => 'Environmental Conservation', 'color' => '#34763d', 'slug' => 'environmental-conservation'],
-        '04' => ['name' => 'Innovation & Research', 'color' => '#04717f', 'slug' => 'innovation-research'],
-        '05' => ['name' => 'Disaster Resilience', 'color' => '#8f2c2d', 'slug' => 'disaster-resilience'],
-        '06' => ['name' => 'Knowledge & Publication', 'color' => '#55307f', 'slug' => 'knowledge-publication'],
-    ];
+    $detectRegency = function ($dbp) use ($regencyCenters) {
+        $stats = is_array($dbp->impact_stats) ? $dbp->impact_stats : [];
+        $cityRaw = trim((string) ($stats['city'] ?? ''));
+        $locRaw = trim((string) ($dbp->location_name ?? ''));
+        $hay = strtolower($cityRaw . ' ' . $locRaw);
 
-    // Fallback otomatis koordinat kota-kota di Indonesia
-    $cityCoordinates = [
-        'bandung barat' => [-6.8402, 107.5143],
-        'bandung' => [-6.9175, 107.6191],
-        'sleman' => [-7.7156, 110.3556],
-        'yogyakarta' => [-7.7956, 110.3695],
-        'jogja' => [-7.7956, 110.3695],
-        'sumedang' => [-6.8586, 107.9266],
-        'garut' => [-7.2278, 107.9087],
-        'cianjur' => [-6.8167, 107.1333],
-        'jakarta' => [-6.2088, 106.8456],
-        'surabaya' => [-7.2575, 112.7521],
-        'bogor' => [-6.5971, 106.8060],
-        'semarang' => [-6.9667, 110.4167],
-        'malang' => [-7.9667, 112.6333],
-        'denpasar' => [-8.6705, 115.2126],
-        'bali' => [-8.4095, 115.1889],
-        'medan' => [3.5952, 98.6722],
-        'makassar' => [-5.1477, 119.4327],
-        'ambon' => [-3.6547, 128.1906],
-    ];
+        if (str_contains($hay, 'garut') || str_contains($hay, 'cisewu') || str_contains($hay, 'kiaragoong')) return 'Kab. Garut';
+        if (str_contains($hay, 'bandung barat') || str_contains($hay, 'lembang') || str_contains($hay, 'padalarang')) return 'Kab. Bandung Barat';
+        if (str_contains($hay, 'baleendah') || str_contains($hay, 'pangalengan') || str_contains($hay, 'kab. bandung') || str_contains($hay, 'kabupaten bandung') || str_contains($hay, 'soreang') || str_contains($hay, 'malabar')) return 'Kab. Bandung';
+        if (str_contains($hay, 'cianjur')) return 'Kab. Cianjur';
+        if (str_contains($hay, 'sumedang')) return 'Kab. Sumedang';
+        if (str_contains($hay, 'tasikmalaya')) return 'Kab. Tasikmalaya';
+        if (str_contains($hay, 'bogor')) return 'Kab. Bogor';
+        if (str_contains($hay, 'jakarta')) return 'DKI Jakarta';
+        if (str_contains($hay, 'sleman')) return 'Kab. Sleman';
+        if (str_contains($hay, 'yogyakarta') || str_contains($hay, 'jogja')) return 'Kota Yogyakarta';
+        if (str_contains($hay, 'semarang')) return 'Kota Semarang';
+        if (str_contains($hay, 'surabaya')) return 'Kota Surabaya';
+        if (str_contains($hay, 'malang')) return 'Kota Malang';
+        if (str_contains($hay, 'bali') || str_contains($hay, 'denpasar')) return 'Kota Denpasar';
 
-    $mapLocations = [];
+        return 'Kota Bandung';
+    };
+
+    $regenciesAgg = [];
+    $milestonesByYear = [];
 
     foreach ($dbPrograms as $dbp) {
-        // Tentukan Pilar (dari impact_stats atau relasi)
-        $pCode = '01';
-        if (is_array($dbp->impact_stats) && !empty($dbp->impact_stats['pillar_code'])) {
-            $pCode = str_pad($dbp->impact_stats['pillar_code'], 2, '0', STR_PAD_LEFT);
-        } else {
-            try {
-                if (\Illuminate\Support\Facades\Schema::hasTable('impact_areas') && $dbp->impactAreas()->exists()) {
-                    $pCode = str_pad($dbp->impactAreas->first()->code ?? '01', 2, '0', STR_PAD_LEFT);
-                }
-            } catch (\Throwable $e) {}
-        }
-        if (!isset($pillarsLookup[$pCode])) {
-            $pCode = '01';
-        }
-        $pMeta = $pillarsLookup[$pCode];
+        $regencyName = $detectRegency($dbp);
+        $center = $regencyCenters[$regencyName] ?? ['lat' => -6.9175, 'lng' => 107.6191, 'province' => 'Jawa Barat'];
 
-        // Hierarki Wilayah (Provinsi -> Kabupaten/Kota -> Detail Lokasi)
+        $pTitle = is_array($dbp->title) ? ($dbp->title[$lang] ?? reset($dbp->title) ?? 'Kegiatan YOTA') : ($dbp->title ?? 'Kegiatan YOTA');
+        $pGoal = is_array($dbp->goal) ? ($dbp->goal[$lang] ?? reset($dbp->goal) ?? '') : ($dbp->goal ?? '');
+        $pImpact = is_array($dbp->impact_summary ?? null) ? ($dbp->impact_summary[$lang] ?? reset($dbp->impact_summary) ?? '') : ($dbp->impact_summary ?? '');
+        $pTarget = is_array($dbp->target_audience ?? null) ? ($dbp->target_audience[$lang] ?? reset($dbp->target_audience) ?? '') : ($dbp->target_audience ?? '');
         $stats = is_array($dbp->impact_stats) ? $dbp->impact_stats : [];
-        $province = $stats['province'] ?? null;
-        $city = $stats['city'] ?? null;
-        $detailAddress = $stats['detail_address'] ?? null;
+        $programArea = $stats['program_area'] ?? 'Inisiatif YOTA';
 
-        // Auto-infer Provinsi & Kota jika belum tersimpan di JSON
-        $locName = $dbp->location_name ?? '';
-        $locLower = strtolower($locName);
+        $beneficiariesCount = (int) ($dbp->quota_used > 0 ? $dbp->quota_used : ($dbp->quota_total ?? 0));
 
-        if (empty($province)) {
-            if (str_contains($locLower, 'jawa barat') || str_contains($locLower, 'bandung') || str_contains($locLower, 'sumedang') || str_contains($locLower, 'garut') || str_contains($locLower, 'cianjur') || str_contains($locLower, 'bogor')) {
-                $province = 'Jawa Barat';
-            } elseif (str_contains($locLower, 'yogyakarta') || str_contains($locLower, 'sleman') || str_contains($locLower, 'jogja')) {
-                $province = 'D.I. Yogyakarta';
-            } elseif (str_contains($locLower, 'jakarta')) {
-                $province = 'DKI Jakarta';
-            } elseif (str_contains($locLower, 'jawa timur') || str_contains($locLower, 'surabaya') || str_contains($locLower, 'malang')) {
-                $province = 'Jawa Timur';
-            } elseif (str_contains($locLower, 'jawa tengah') || str_contains($locLower, 'semarang')) {
-                $province = 'Jawa Tengah';
-            } elseif (str_contains($locLower, 'bali') || str_contains($locLower, 'denpasar')) {
-                $province = 'Bali';
-            } else {
-                $province = 'Jawa Barat';
+        // Foto dokumentasi (dengan fallback maskot noimage.svg)
+        $pImage = asset('noimage.svg');
+        $hasRealPhoto = false;
+        if (!empty($dbp->banner_image)) {
+            $rawBanner = ltrim((string) $dbp->banner_image, '/');
+            if (str_starts_with($rawBanner, 'http://') || str_starts_with($rawBanner, 'https://')) {
+                $pImage = $rawBanner;
+                $hasRealPhoto = true;
+            } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($rawBanner)) {
+                $pImage = asset('storage/' . $rawBanner);
+                $hasRealPhoto = true;
             }
         }
 
-        if (empty($city)) {
-            if (str_contains($locLower, 'bandung barat')) {
-                $city = 'Kab. Bandung Barat';
-            } elseif (str_contains($locLower, 'bandung')) {
-                $city = 'Kota Bandung';
-            } elseif (str_contains($locLower, 'sleman')) {
-                $city = 'Kab. Sleman';
-            } elseif (str_contains($locLower, 'sumedang')) {
-                $city = 'Kab. Sumedang';
-            } elseif (str_contains($locLower, 'garut')) {
-                $city = 'Kab. Garut';
-            } elseif (str_contains($locLower, 'cianjur')) {
-                $city = 'Kab. Cianjur';
-            } elseif (str_contains($locLower, 'jakarta')) {
-                $city = 'Jakarta Pusat';
-            } elseif (str_contains($locLower, 'surabaya')) {
-                $city = 'Kota Surabaya';
-            } else {
-                $city = $dbp->location_name ?: 'Kota Bandung';
-            }
-        }
-
-        if (empty($detailAddress)) {
-            $detailAddress = $locName ?: ($city . ', ' . $province);
-        }
-
-        // Ekstraksi Koordinat GPS
-        $lat = null;
-        $lng = null;
-        if (!empty($dbp->coordinates) && str_contains($dbp->coordinates, ',')) {
-            $parts = explode(',', $dbp->coordinates);
-            if (count($parts) === 2 && is_numeric(trim($parts[0])) && is_numeric(trim($parts[1]))) {
-                $lat = (float)trim($parts[0]);
-                $lng = (float)trim($parts[1]);
-            }
-        }
-
-        // Fallback koordinat kota jika input kosong atau 0,0
-        if (($lat === null || $lng === null || ($lat == 0 && $lng == 0))) {
-            foreach ($cityCoordinates as $cName => $cCoords) {
-                if (str_contains($locLower, $cName)) {
-                    $lat = $cCoords[0];
-                    $lng = $cCoords[1];
-                    break;
+        // Kumpulkan foto tambahan jika berasal dari folder kegiatan-yota/<slug>/
+        $extraDocs = [];
+        if ($hasRealPhoto) {
+            $extraDocs[] = $pImage;
+            $slugDir = 'kegiatan-yota/' . $dbp->slug;
+            for ($k = 2; $k <= 4; $k++) {
+                if (\Illuminate\Support\Facades\Storage::disk('public')->exists("{$slugDir}/{$k}.jpg")) {
+                    $extraDocs[] = asset("storage/{$slugDir}/{$k}.jpg");
                 }
             }
         }
 
-        // Default ke Bandung jika tetap belum ada
-        if ($lat === null || $lng === null || ($lat == 0 && $lng == 0)) {
-            $lat = -6.9175;
-            $lng = 107.6191;
-        }
-
-        // Judul Multibahasa
-        $pTitle = is_array($dbp->title) ? ($dbp->title[$lang] ?? reset($dbp->title) ?? 'Program YOTA') : ($dbp->title ?? 'Program YOTA');
-
-        // Status
         $pStatus = match($dbp->status) {
             'ongoing' => 'Sedang Berjalan',
             'upcoming' => 'Akan Datang',
             'history' => 'Selesai',
             default => 'Aktif'
         };
-        $pStatusColor = match($dbp->status) {
-            'ongoing' => '#16a34a',
-            'upcoming' => '#2563eb',
-            default => '#64748b'
-        };
 
-        // Deskripsi Goal
-        $pGoal = '';
-        if (!empty($dbp->goal)) {
-            $pGoal = is_array($dbp->goal) ? ($dbp->goal[$lang] ?? reset($dbp->goal) ?? '') : $dbp->goal;
+        $year = $dbp->start_date ? (string) $dbp->start_date->format('Y') : '2026';
+        $monthLabel = $dbp->start_date ? $dbp->start_date->translatedFormat('M Y') : $year;
+
+        // Agregasi per Kabupaten/Kota (Hanya ringkasan dampak, bukan titik lokasi persis)
+        if (!isset($regenciesAgg[$regencyName])) {
+            $regenciesAgg[$regencyName] = [
+                'regency' => $regencyName,
+                'province' => $center['province'],
+                'lat' => $center['lat'],
+                'lng' => $center['lng'],
+                'activities_count' => 0,
+                'beneficiaries_total' => 0,
+                'areas' => [],
+                'activities' => [],
+            ];
         }
-
-        // Kuota
-        $pBen = $dbp->quota_total > 0 ? number_format($dbp->quota_total) . ' Kuota Peserta/Relawan' : 'Program Terdaftar';
-
-        // Foto Banner Program (dengan fallback maskot YOTA noimage.svg)
-        $pImage = asset('noimage.svg');
-        if (!empty($dbp->banner_image)) {
-            $rawBanner = ltrim((string) $dbp->banner_image, '/');
-            if (str_starts_with($rawBanner, 'http://') || str_starts_with($rawBanner, 'https://')) {
-                $pImage = $rawBanner;
-            } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($rawBanner)) {
-                $pImage = asset('storage/' . $rawBanner);
-            }
+        $regenciesAgg[$regencyName]['activities_count']++;
+        $regenciesAgg[$regencyName]['beneficiaries_total'] += $beneficiariesCount;
+        if (!in_array($programArea, $regenciesAgg[$regencyName]['areas'], true)) {
+            $regenciesAgg[$regencyName]['areas'][] = $programArea;
         }
-
-        $mapLocations[] = [
-            'id' => $dbp->id,
+        $regenciesAgg[$regencyName]['activities'][] = [
             'title' => $pTitle,
-            'image' => $pImage,
-            'pillar_code' => $pCode,
-            'pillar_name' => $pMeta['name'],
-            'pillar_color' => $pMeta['color'],
-            'pillar_slug' => $pMeta['slug'],
-            'province' => $province,
-            'city' => $city,
-            'detail_address' => $detailAddress,
-            'location_name' => $city . ', ' . $province,
-            'lat' => $lat,
-            'lng' => $lng,
+            'year' => $year,
             'status' => $pStatus,
-            'status_color' => $pStatusColor,
-            'beneficiaries' => $pBen,
+            'beneficiaries' => $beneficiariesCount,
             'url' => route('public.programs.show', $dbp->slug ?? $dbp->id),
-            'desc' => \Illuminate\Support\Str::limit(strip_tags($pGoal), 140),
+        ];
+
+        // Susun Milestone Kegiatan per Tahun
+        $milestonesByYear[$year][] = [
+            'id' => $dbp->id,
+            'slug' => $dbp->slug,
+            'title' => $pTitle,
+            'year' => $year,
+            'month' => $monthLabel,
+            'regency' => $regencyName,
+            'province' => $center['province'],
+            'program_area' => $programArea,
+            'status' => $pStatus,
+            'beneficiaries' => $beneficiariesCount,
+            'target_audience' => strip_tags((string) $pTarget),
+            'description' => strip_tags((string) $pGoal),
+            'impact' => strip_tags((string) ($pImpact ?: $pGoal)),
+            'image' => $pImage,
+            'has_photo' => $hasRealPhoto,
+            'docs' => $extraDocs,
+            'url' => route('public.programs.show', $dbp->slug ?? $dbp->id),
         ];
     }
 
-    $totalTitik = count($mapLocations);
-    $firstLoc = $mapLocations[0] ?? null;
+    // Urutkan kabupaten berdasarkan jumlah kegiatan terbanyak
+    $regencyList = collect($regenciesAgg)->sortByDesc('activities_count')->values();
+    $totalRegencies = $regencyList->count();
+    $totalActivities = $dbPrograms->count();
 
-    // Kumpulan unik Provinsi dan Kabupaten untuk dropdown filter bertingkat
-    $provincesList = collect($mapLocations)->pluck('province')->unique()->sort()->values();
-    $citiesByProv = collect($mapLocations)->groupBy('province')->map(function($items) {
-        return $items->pluck('city')->unique()->sort()->values();
-    });
+    // Urutkan tahun milestone dari terbaru ke terlama
+    krsort($milestonesByYear);
+    $yearsList = array_keys($milestonesByYear);
+    $defaultYear = $yearsList[0] ?? '2026';
 @endphp
 
-{{-- LEAFLET & LEAFLET MARKERCLUSTER ASSETS (Solusi Anti-Tabrakan Data Pin) --}}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
 <style>
-    /* Styling Custom Pin Leaflet */
-    .yota-map-pin {
+    .yota-regency-pin {
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         cursor: pointer;
     }
-    .yota-map-pin:hover {
-        transform: scale(1.3) translateY(-4px);
-        z-index: 9999 !important;
-    }
-    .yota-map-pin-inner {
-        width: 30px;
-        height: 30px;
-        border-radius: 9999px;
-        border: 2.5px solid #ffffff;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-        display: flex;
+    .yota-regency-badge {
+        display: inline-flex;
         align-items: center;
-        justify-content: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        background: #0D381E;
         color: #ffffff;
-        font-family: monospace;
-        font-weight: 900;
+        border: 2px solid #BEF264;
+        box-shadow: 0 10px 25px rgba(7, 30, 17, 0.45);
+        font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: transform 0.2s ease, background-color 0.2s ease;
     }
-    .yota-pulse-wave {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        border-radius: 9999px;
-        opacity: 0.5;
-        animation: yotaPinPulse 2.2s infinite cubic-bezier(0.25, 1, 0.5, 1);
-        pointer-events: none;
+    .yota-regency-badge:hover {
+        transform: scale(1.08);
+        background: #144D29;
     }
-    @keyframes yotaPinPulse {
-        0% { transform: scale(0.9); opacity: 0.7; }
-        70% { transform: scale(2.2); opacity: 0; }
-        100% { transform: scale(2.4); opacity: 0; }
-    }
-
-    /* Styling Klaster Geospasial Anti-Tabrakan */
-    .yota-cluster-pin {
-        display: flex;
+    .yota-regency-count {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-    }
-    .yota-cluster-bubble {
-        width: 44px;
-        height: 44px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
         border-radius: 9999px;
-        background-color: #052c24;
-        border: 3px solid #BEF264;
-        color: #BEF264;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 10px 25px -5px rgba(5, 44, 36, 0.5);
-        cursor: pointer;
-        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .yota-cluster-bubble:hover {
-        transform: scale(1.15);
-    }
-    .yota-cluster-count {
-        font-family: monospace;
-        font-weight: 900;
-        font-size: 13px;
-        line-height: 1;
-    }
-    .yota-cluster-label {
-        font-size: 7px;
+        background: #BEF264;
+        color: #0D381E;
+        font-size: 10px;
         font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        opacity: 0.85;
     }
-
-    /* Popup Styling */
     .leaflet-popup-content-wrapper {
         border-radius: 1.25rem !important;
         padding: 0 !important;
         overflow: hidden !important;
-        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.25) !important;
-        border: 1px solid rgba(226, 232, 240, 0.9) !important;
+        box-shadow: 0 20px 45px -12px rgba(7, 30, 17, 0.35) !important;
     }
     .leaflet-popup-content {
         margin: 0 !important;
-        line-height: 1.4 !important;
     }
     .leaflet-container {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
 </style>
 
-<div class="pt-16 pb-6 border-t border-slate-200/80 font-['Plus_Jakarta_Sans']" id="sebaran-pilar" x-data="{ viewMode: 'map' }">
-    <div class="max-w-7xl mx-auto">
+{{-- ========================================================================= --}}
+{{-- BAGIAN 1: PETA SATELIT BESAR — SEBARAN DAMPAK PER KABUPATEN / KOTA        --}}
+{{-- ========================================================================= --}}
+<div class="font-['Plus_Jakarta_Sans'] space-y-16" id="sebaran-pilar">
 
-        {{-- Section Header --}}
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
-            <div>
+    <div>
+        {{-- Header Peta --}}
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-6">
+            <div class="max-w-2xl">
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
-                    Peta Aksi Lapangan
+                    Sebaran Wilayah Dampak · Agregasi Kabupaten/Kota
                 </p>
-                <h3 class="text-2xl md:text-3xl font-bold text-[#0D381E] tracking-tight leading-tight">
-                    Persebaran Program &amp; Kegiatan YOTA
-                </h3>
-                <p class="text-sm text-slate-600 max-w-2xl mt-2 font-normal">
-                    Klik titik lokasi atau pilih program di bawah untuk melihat detail kegiatan dan wilayah pelaksanaannya.
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
+                    Peta Dampak YOTA per Kabupaten &amp; Kota
+                </h2>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Klik titik Kabupaten atau Kota di peta untuk melihat ringkasan jumlah kegiatan, penerima manfaat, dan bidang program yang berjalan di wilayah tersebut.
                 </p>
             </div>
 
-            {{-- Mode Switch (Peta vs Daftar Aksesibel) & Mini Counter --}}
-            <div class="flex items-center gap-3">
-                <div class="inline-flex p-1 bg-slate-100 rounded-2xl border border-slate-200" role="tablist" aria-label="Pilihan Tampilan Sebaran">
-                    <button type="button" @click="viewMode = 'map'" :class="viewMode === 'map' ? 'bg-[#052c24] text-[#BEF264] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5" role="tab" :aria-selected="viewMode === 'map'">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                        <span>Peta Interaktif</span>
-                    </button>
-                    <button type="button" @click="viewMode = 'list'" :class="viewMode === 'list' ? 'bg-[#052c24] text-[#BEF264] shadow-sm' : 'text-slate-600 hover:text-slate-900'" class="px-3.5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-1.5" role="tab" :aria-selected="viewMode === 'list'">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
-                        <span>Daftar Aksesibel</span>
-                    </button>
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="px-4 py-2.5 rounded-2xl bg-white/95 border border-slate-200/80 shadow-xs text-xs">
+                    <span class="text-slate-500">Wilayah Terjangkau:</span>
+                    <strong class="text-[#0D381E] ml-1">{{ $totalRegencies }} Kab/Kota</strong>
                 </div>
-
-                <div class="hidden sm:flex px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm items-center gap-2">
-                    <span class="text-xs font-black text-slate-400">Total Program:</span>
-                    <span class="text-sm font-black text-[#052c24] font-mono">{{ $totalTitik }} Titik</span>
+                <div class="px-4 py-2.5 rounded-2xl bg-[#0D381E] text-white shadow-xs text-xs">
+                    <span class="text-slate-300">Total Kegiatan:</span>
+                    <strong class="text-[#BEF264] ml-1">{{ $totalActivities }} Aksi</strong>
                 </div>
             </div>
         </div>
 
-        {{-- BREADCRUMB & FILTER WILAYAH BERTINGKAT (PROVINSI -> KABUPATEN/KOTA) --}}
-        <div class="bg-white rounded-3xl p-4 md:p-5 border border-slate-200/90 shadow-sm mb-6 space-y-4">
-            
-            {{-- Baris 1: Filter Dropdown Wilayah & Breadcrumb --}}
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                
-                {{-- Breadcrumb Geospasial Aktif --}}
-                <div class="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto whitespace-nowrap">
-                    <span class="text-[#052c24] font-black uppercase tracking-wider">Nasional</span>
-                    <span>/</span>
-                    <span id="breadcrumbProvince" class="text-emerald-700 font-black">Semua Provinsi</span>
-                    <span>/</span>
-                    <span id="breadcrumbCity" class="text-slate-600 font-medium">Semua Kab/Kota</span>
-                </div>
-
-                {{-- Dropdowns Filter Wilayah --}}
-                <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
-                    
-                    {{-- Dropdown Provinsi --}}
-                    <div class="relative w-full sm:w-auto">
-                        <select id="provFilterSelect" onchange="filterByProvince(this.value)" class="w-full sm:w-48 appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 pr-8 text-xs font-black text-[#052c24] uppercase tracking-wider focus:ring-2 focus:ring-lime-500 transition-all cursor-pointer">
-                            <option value="ALL">Semua Provinsi ({{ $provincesList->count() }})</option>
-                            @foreach($provincesList as $prov)
-                                @php $cnt = collect($mapLocations)->where('province', $prov)->count(); @endphp
-                                <option value="{{ $prov }}">{{ $prov }} ({{ $cnt }})</option>
-                            @endforeach
-                        </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </div>
-                    </div>
-
-                    {{-- Dropdown Kabupaten / Kota --}}
-                    <div class="relative w-full sm:w-auto">
-                        <select id="cityFilterSelect" onchange="filterByCity(this.value)" class="w-full sm:w-52 appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 pr-8 text-xs font-black text-[#052c24] uppercase tracking-wider focus:ring-2 focus:ring-lime-500 transition-all cursor-pointer">
-                            <option value="ALL">Semua Kab / Kota</option>
-                        </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                        </div>
-                    </div>
-
-                    {{-- Tombol Reset Wilayah --}}
-                    <button type="button" onclick="resetRegionFilters()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-600 transition-all whitespace-nowrap">
-                        Reset
-                    </button>
-                </div>
-
-            </div>
-
-            {{-- Baris 2: Daftar Cepat Program & Kegiatan (Klik untuk langsung fokus titik) --}}
-            @if($totalTitik > 0)
-            <div class="pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto scrollbar-none select-none">
+        {{-- Chips Pilih Cepat per Kabupaten/Kota --}}
+        @if($totalRegencies > 0)
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 select-none">
+            <button type="button"
+                    onclick="yotaFocusAllRegencies()"
+                    class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#0D381E] text-white border border-[#0D381E] hover:bg-[#144D29] transition-colors">
+                Semua Wilayah ({{ $totalRegencies }})
+            </button>
+            @foreach($regencyList as $reg)
                 <button type="button"
-                        onclick="resetRegionFilters()"
-                        class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm border bg-[#052c24] text-white border-[#052c24]">
-                    <span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>
-                    <span>Semua Program &amp; Kegiatan ({{ $totalTitik }})</span>
+                        onclick="yotaFocusRegency(@js($reg['regency']))"
+                        class="px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-white/95 text-slate-700 border border-slate-200 hover:border-[#144D29] hover:text-[#144D29] transition-colors flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#144D29]"></span>
+                    <span>{{ $reg['regency'] }}</span>
+                    <span class="text-[11px] text-slate-400">({{ $reg['activities_count'] }})</span>
                 </button>
-                @foreach($mapLocations as $loc)
-                <button type="button"
-                        onclick="selectLocationFromList({{ $loc['id'] }})"
-                        class="px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm border bg-white text-slate-700 border-slate-200 hover:border-[#144D29] hover:text-[#144D29]">
-                    <span class="w-2 h-2 rounded-full bg-[#144D29] shrink-0"></span>
-                    <span class="max-w-[220px] truncate">{{ $loc['title'] }}</span>
-                </button>
-                @endforeach
-            </div>
-            @endif
-
+            @endforeach
         </div>
-
-        @if($totalTitik === 0)
-            <div class="bg-white rounded-3xl p-12 text-center border border-slate-200/80 shadow-sm">
-                <svg class="w-12 h-12 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                <h4 class="text-lg font-black text-[#052c24] uppercase">Belum Ada Program Terdata di Peta</h4>
-                <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Silakan tambahkan program baru melalui panel OMC untuk menampilkan persebaran geografis aksi YOTA di peta ini.</p>
-                @auth
-                <a href="{{ route('omc.programs.create') }}" class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-black uppercase tracking-wider hover:bg-emerald-800 transition-all">
-                    <span>+ Tambah Program di OMC</span>
-                </a>
-                @endauth
-            </div>
-        @else
-            {{-- Map Container & Interactive Card Layout --}}
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" x-show="viewMode === 'map'">
-
-                {{-- MAP CANVAS (8 Cols on Desktop) --}}
-                <div class="lg:col-span-8 bg-slate-900 rounded-[2.5rem] overflow-hidden border border-slate-200/90 shadow-lg relative min-h-[480px] md:min-h-[580px]">
-
-                    {{-- The Leaflet Map Element --}}
-                    <div id="yotaPillarsMap" class="w-full h-full min-h-[480px] md:min-h-[580px] z-10"></div>
-
-                    {{-- Map Overlay Controls (Top Right) --}}
-                    <div class="absolute top-4 right-4 z-20 flex flex-col gap-2">
-                        <button type="button" onclick="resetMapView()"
-                                class="px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur text-[11px] font-black uppercase tracking-wider text-[#052c24] shadow-md border border-slate-200 hover:bg-white hover:scale-105 transition-all flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
-                            <span>Fokus Indonesia</span>
-                        </button>
-                    </div>
-
-                    {{-- Map Legend Sederhana (Bottom Left) --}}
-                    <div class="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-slate-200 hidden sm:flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#144D29] ring-2 ring-lime-400"></span>
-                        <span class="text-[10px] font-black uppercase tracking-wider text-[#052c24]">Titik Program &amp; Kegiatan YOTA</span>
-                    </div>
-
-                </div>
-
-                {{-- SIDEBAR LIST / ACTIVE HIGHLIGHT (4 Cols on Desktop) --}}
-                <div class="lg:col-span-4 flex flex-col justify-between space-y-4">
-
-                    {{-- Active Highlight Card dengan Foto & Hierarki Wilayah --}}
-                    <div id="activeLocationCard" class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm transition-all">
-                        <div class="relative h-40 w-full bg-slate-100 overflow-hidden">
-                            <img id="cardImage"
-                                 src="{{ $firstLoc['image'] ?? asset('noimage.svg') }}"
-                                 alt="{{ $firstLoc['title'] ?? 'Program YOTA' }}"
-                                 onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-4');"
-                                 class="w-full h-full {{ ($firstLoc['image'] ?? '') === asset('noimage.svg') ? 'object-contain bg-[#F2F5F0] p-4' : 'object-cover' }}">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-                            <span id="cardPillarBadge" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm bg-[#144D29]">
-                                PROGRAM &amp; KEGIATAN
-                            </span>
-                            <span id="cardStatusBadge" class="absolute top-3 right-3 text-[9px] font-black uppercase tracking-wider text-emerald-900 bg-white/95 px-2.5 py-0.5 rounded-full shadow-sm">
-                                {{ $firstLoc['status'] ?? 'Sedang Berjalan' }}
-                            </span>
-                        </div>
-
-                        <div class="p-6">
-
-                        <h4 id="cardTitle" class="text-base md:text-lg font-black text-[#052c24] leading-snug uppercase tracking-tight mb-2">
-                            {{ $firstLoc['title'] ?? 'Pilih Program' }}
-                        </h4>
-
-                        {{-- Tag Hierarki Wilayah (Provinsi & Kabupaten) --}}
-                        <div class="flex flex-wrap items-center gap-2 mb-2">
-                            <span id="cardProvinceBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-black uppercase tracking-wider border border-emerald-200">
-                                {{ $firstLoc['province'] ?? 'Jawa Barat' }}
-                            </span>
-                            <span id="cardCityBadge" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold uppercase tracking-wider">
-                                {{ $firstLoc['city'] ?? 'Kota Bandung' }}
-                            </span>
-                        </div>
-
-                        {{-- Detail Alamat Aksi --}}
-                        <div class="flex items-center gap-2 text-slate-500 text-xs mb-3">
-                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span id="cardLocation" class="font-bold text-[#052c24]">{{ $firstLoc['detail_address'] ?? $firstLoc['location_name'] ?? 'Indonesia' }}</span>
-                        </div>
-
-                        <p id="cardDesc" class="text-xs text-slate-600 leading-relaxed font-normal mb-4">
-                            {{ $firstLoc['desc'] ?? 'Program pemberdayaan aksi nyata YOTA Adiwidya Center.' }}
-                        </p>
-
-                        <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between text-xs mb-5">
-                            <span class="text-slate-400 font-bold text-[11px]">Penerima Manfaat / Kuota:</span>
-                            <span id="cardBeneficiaries" class="font-black text-[#052c24] font-mono">{{ $firstLoc['beneficiaries'] ?? '-' }}</span>
-                        </div>
-
-                        <a id="cardActionBtn" href="{{ $firstLoc['url'] ?? route('public.programs.index') }}"
-                           class="w-full py-3 rounded-2xl bg-[#052c24] text-[#BEF264] hover:bg-emerald-800 text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow hover:scale-102">
-                            <span>Buka Detail Program</span>
-                            <span>→</span>
-                        </a>
-                        </div>
-                    </div>
-
-                    {{-- Scrollable List of Locations --}}
-                    <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm flex-1 flex flex-col">
-                        <div class="flex items-center justify-between mb-3 px-2">
-                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">
-                                Daftar Program Terfilter (<span id="filteredCount">{{ $totalTitik }}</span>)
-                            </span>
-                            <span class="text-[9px] font-bold text-slate-400">Klik untuk fokus titik</span>
-                        </div>
-
-                        <div id="locationsScrollList" class="space-y-2 max-h-[220px] overflow-y-auto pr-1 scrollbar-thin">
-                            @foreach($mapLocations as $idx => $loc)
-                            <div class="location-item-row p-3 rounded-2xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50/80 transition-all cursor-pointer flex items-center justify-between gap-3 {{ $idx === 0 ? 'border-emerald-500 bg-emerald-50/40' : '' }}"
-                                 data-id="{{ $loc['id'] }}"
-                                 data-pillar="{{ $loc['pillar_code'] }}"
-                                 data-province="{{ $loc['province'] }}"
-                                 data-city="{{ $loc['city'] }}"
-                                 onclick="selectLocationFromList({{ $loc['id'] }})">
-                                <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-3 h-3 rounded-full shrink-0 bg-[#144D29] ring-2 ring-lime-300"></span>
-                                    <div class="min-w-0">
-                                        <div class="text-xs font-black text-[#052c24] truncate uppercase tracking-tight">
-                                            {{ $loc['title'] }}
-                                        </div>
-                                        <div class="text-[10px] text-slate-400 font-medium truncate">
-                                            <span class="text-emerald-700 font-bold">{{ $loc['city'] }}</span>, {{ $loc['province'] }}
-                                        </div>
-                                    </div>
-                                </div>
-                                <span class="text-slate-300 hover:text-slate-600 text-xs font-black shrink-0">→</span>
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-            {{-- ACCESSIBLE ALTERNATIVE LIST VIEW (WCAG 2.2 AA) DENGAN HIERARKI WILAYAH --}}
-            <div x-show="viewMode === 'list'" style="display: none;" class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm overflow-hidden">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-xs border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-200 text-slate-400 uppercase font-black tracking-wider text-[10px]">
-                                <th class="py-3 px-4">Pilar</th>
-                                <th class="py-3 px-4">Program & Inisiatif</th>
-                                <th class="py-3 px-4">Provinsi</th>
-                                <th class="py-3 px-4">Kabupaten / Kota</th>
-                                <th class="py-3 px-4">Detail Lokasi</th>
-                                <th class="py-3 px-4">Status</th>
-                                <th class="py-3 px-4">Penerima Manfaat / Target</th>
-                                <th class="py-3 px-4 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            @foreach($mapLocations as $loc)
-                            <tr class="hover:bg-slate-50 transition-colors">
-                                <td class="py-3 px-4 whitespace-nowrap">
-                                    <span class="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm" style="background-color: {{ $loc['pillar_color'] }}">
-                                        PILAR {{ $loc['pillar_code'] }}
-                                    </span>
-                                </td>
-                                <td class="py-3 px-4 font-bold text-[#052c24]">
-                                    {{ $loc['title'] }}
-                                    <p class="text-[11px] text-slate-500 font-normal mt-0.5 line-clamp-1">{{ $loc['desc'] }}</p>
-                                </td>
-                                <td class="py-3 px-4 whitespace-nowrap font-bold text-emerald-800">
-                                    {{ $loc['province'] }}
-                                </td>
-                                <td class="py-3 px-4 whitespace-nowrap text-slate-700 font-medium">
-                                    {{ $loc['city'] }}
-                                </td>
-                                <td class="py-3 px-4 text-slate-600">
-                                    {{ $loc['detail_address'] }}
-                                </td>
-                                <td class="py-3 px-4 whitespace-nowrap">
-                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase text-emerald-800 bg-emerald-50 border border-emerald-200">
-                                        {{ $loc['status'] }}
-                                    </span>
-                                </td>
-                                <td class="py-3 px-4 text-slate-600 font-mono text-[11px] whitespace-nowrap">
-                                    {{ $loc['beneficiaries'] }}
-                                </td>
-                                <td class="py-3 px-4 text-right whitespace-nowrap">
-                                    <a href="{{ $loc['url'] }}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#052c24] text-[#BEF264] text-[10px] font-black uppercase hover:bg-emerald-800 transition-all">
-                                        <span>Detail</span>
-                                        <span>→</span>
-                                    </a>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            </div>
         @endif
 
+        {{-- FULL-WIDTH LARGE SATELLITE MAP --}}
+        <div class="relative w-full h-[500px] sm:h-[580px] lg:h-[640px] rounded-3xl overflow-hidden border border-slate-200/90 shadow-lg bg-slate-900">
+            <div id="yotaRegencyMap" class="w-full h-full z-10"></div>
+
+            {{-- Floating Reset Button --}}
+            <div class="absolute top-4 right-4 z-20">
+                <button type="button" onclick="yotaFocusAllRegencies()"
+                        class="px-4 py-2 rounded-xl bg-white/95 backdrop-blur text-xs font-semibold text-[#0D381E] shadow-md border border-slate-200 hover:bg-white transition-all flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-[#144D29]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    <span>Fokus Semua Wilayah</span>
+                </button>
+            </div>
+
+            {{-- Floating Privacy-Safe Legend --}}
+            <div class="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md px-4 py-2 rounded-xl shadow-md border border-slate-200 hidden sm:flex items-center gap-2.5 text-xs text-[#0D381E]">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#144D29] ring-2 ring-[#BEF264]"></span>
+                <span class="font-semibold">Agregasi Dampak Tingkat Kabupaten/Kota</span>
+            </div>
+        </div>
     </div>
+
+    {{-- ========================================================================= --}}
+    {{-- BAGIAN 2: MILESTONE KEGIATAN PER TAHUN (TERPISAH DARI PETA, INTERAKTIF)   --}}
+    {{-- ========================================================================= --}}
+    @if(!empty($yearsList))
+    <div id="milestone-kegiatan"
+         class="pt-12 border-t border-slate-200/70"
+         x-data="{
+            milestonesByYear: {{ Js::from($milestonesByYear) }},
+            activeYear: '{{ $defaultYear }}',
+            selectedId: {{ $milestonesByYear[$defaultYear][0]['id'] ?? 0 }},
+            get currentList() {
+                return this.milestonesByYear[this.activeYear] || [];
+            },
+            get activeItem() {
+                return this.currentList.find(i => i.id === this.selectedId) || this.currentList[0] || null;
+            },
+            selectYear(y) {
+                this.activeYear = y;
+                const list = this.milestonesByYear[y] || [];
+                this.selectedId = list.length ? list[0].id : 0;
+            }
+         }">
+
+        {{-- Header Milestone + Tab Tahun --}}
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div class="max-w-2xl">
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
+                    Jejak Aksi &amp; Dokumentasi
+                </p>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
+                    Milestone Kegiatan YOTA per Tahun
+                </h2>
+                <p class="text-sm text-slate-600 mt-2">
+                    Pilih tahun dan klik setiap kegiatan untuk melihat deskripsi, dokumentasi lapangan, serta ringkasan dampaknya.
+                </p>
+            </div>
+
+            {{-- Year Switcher Tabs --}}
+            <div class="inline-flex flex-wrap items-center gap-2 p-1.5 bg-white/95 rounded-2xl border border-slate-200/80 shadow-xs self-start md:self-auto">
+                @foreach($yearsList as $yr)
+                    <button type="button"
+                            @click="selectYear('{{ $yr }}')"
+                            :class="activeYear === '{{ $yr }}' ? 'bg-[#0D381E] text-[#BEF264] shadow-sm' : 'text-slate-600 hover:text-[#0D381E] hover:bg-slate-50'"
+                            class="px-5 py-2 rounded-xl text-sm font-bold transition-all">
+                        {{ $yr }}
+                        <span class="text-[11px] opacity-75 ml-1">({{ count($milestonesByYear[$yr]) }})</span>
+                    </button>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Interactive Split Layout: Left Vertical Timeline List | Right Rich Detail Card --}}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            {{-- LEFT: Clickable Vertical Milestone Timeline (5 cols) --}}
+            <div class="lg:col-span-5 relative">
+                <div class="absolute left-5 top-4 bottom-4 w-px bg-slate-200/90 hidden sm:block"></div>
+                <div class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+                    <template x-for="item in currentList" :key="item.id">
+                        <button type="button"
+                                @click="selectedId = item.id"
+                                :class="activeItem && activeItem.id === item.id
+                                    ? 'bg-[#0D381E] text-white border-[#0D381E] shadow-md'
+                                    : 'bg-white/95 text-slate-800 border-slate-200/80 hover:border-[#144D29]/50 hover:bg-white'"
+                                class="w-full text-left relative rounded-2xl p-4 sm:pl-12 border transition-all duration-200 group">
+
+                            {{-- Timeline Dot --}}
+                            <span class="hidden sm:flex absolute left-3.5 top-5 w-3.5 h-3.5 rounded-full border-2 transition-colors"
+                                  :class="activeItem && activeItem.id === item.id
+                                      ? 'bg-[#BEF264] border-[#0D381E]'
+                                      : 'bg-white border-[#144D29] group-hover:bg-[#144D29]'"></span>
+
+                            <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
+                                <span class="font-semibold"
+                                      :class="activeItem && activeItem.id === item.id ? 'text-[#BEF264]' : 'text-[#144D29]'"
+                                      x-text="item.month"></span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium"
+                                      :class="activeItem && activeItem.id === item.id ? 'bg-white/10 text-slate-200' : 'bg-[#F2F5F0] text-slate-600'"
+                                      x-text="item.regency"></span>
+                            </div>
+
+                            <h3 class="text-sm font-bold leading-snug line-clamp-2" x-text="item.title"></h3>
+
+                            <div class="mt-2 flex items-center justify-between text-[11px]"
+                                 :class="activeItem && activeItem.id === item.id ? 'text-slate-300' : 'text-slate-500'">
+                                <span x-text="item.program_area"></span>
+                                <span x-show="item.beneficiaries > 0" x-text="item.beneficiaries + ' penerima manfaat'"></span>
+                            </div>
+                        </button>
+                    </template>
+                </div>
+            </div>
+
+            {{-- RIGHT: Interactive Detail, Documentation & Impact Panel (7 cols) --}}
+            <div class="lg:col-span-7">
+                <template x-if="activeItem">
+                    <div class="bg-white/95 backdrop-blur-sm rounded-3xl overflow-hidden border border-slate-200/80 shadow-md">
+                        {{-- Primary Photo --}}
+                        <div class="relative h-64 sm:h-72 bg-[#F2F5F0] overflow-hidden">
+                            <img :src="activeItem.image"
+                                 :alt="activeItem.title"
+                                 :class="activeItem.has_photo ? 'w-full h-full object-cover' : 'w-full h-full object-contain p-8'"
+                                 onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.className='w-full h-full object-contain p-8 bg-[#F2F5F0]';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" x-show="activeItem.has_photo"></div>
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-full bg-[#0D381E]/90 text-[#BEF264] text-xs font-semibold backdrop-blur-sm" x-text="activeItem.program_area"></span>
+                                <span class="px-3 py-1 rounded-full bg-white/95 text-[#0D381E] text-xs font-semibold shadow-sm" x-text="activeItem.month"></span>
+                            </div>
+                        </div>
+
+                        <div class="p-7 sm:p-8 space-y-6">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2">
+                                    <span class="font-semibold text-[#144D29]" x-text="activeItem.regency + ', ' + activeItem.province"></span>
+                                    <span>•</span>
+                                    <span x-text="activeItem.status"></span>
+                                </div>
+                                <h3 class="text-xl sm:text-2xl font-bold text-[#0D381E] leading-snug" x-text="activeItem.title"></h3>
+                            </div>
+
+                            {{-- Deskripsi Kegiatan --}}
+                            <div>
+                                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Deskripsi Kegiatan</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed" x-text="activeItem.description"></p>
+                            </div>
+
+                            {{-- Ringkasan Dampak & Penerima Manfaat --}}
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-[#F6F8F5] border border-slate-200/70">
+                                <div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Estimasi Penerima Manfaat</span>
+                                    <span class="text-lg font-bold text-[#0D381E]" x-text="activeItem.beneficiaries > 0 ? activeItem.beneficiaries.toLocaleString('id-ID') + '+ Orang' : 'Terdaftar'"></span>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">Sasaran &amp; Dampak</span>
+                                    <span class="text-xs font-medium text-slate-700 line-clamp-2" x-text="activeItem.target_audience || activeItem.impact"></span>
+                                </div>
+                            </div>
+
+                            {{-- Mini Galeri Dokumentasi Tambahan (jika ada > 1 foto) --}}
+                            <div x-show="activeItem.docs && activeItem.docs.length > 1">
+                                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Dokumentasi Lapangan</h4>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                                    <template x-for="(docImg, idx) in activeItem.docs" :key="idx">
+                                        <button type="button"
+                                                @click="activeItem.image = docImg; activeItem.has_photo = true;"
+                                                class="aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all"
+                                                :class="activeItem.image === docImg ? 'border-[#144D29]' : 'border-transparent opacity-80 hover:opacity-100'">
+                                            <img :src="docImg" alt="Dokumentasi" class="w-full h-full object-cover" loading="lazy">
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+
+                            {{-- CTA Link --}}
+                            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                                <a :href="activeItem.url"
+                                   class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#144D29] hover:bg-[#0D381E] text-white text-xs font-semibold transition-colors">
+                                    <span>Buka Detail Kegiatan</span>
+                                    <span>→</span>
+                                </a>
+                                <a href="{{ route('public.publications.index') }}"
+                                   class="text-xs font-semibold text-[#144D29] hover:text-[#0D381E]">
+                                    Baca Berita &amp; Artikel →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+        </div>
+    </div>
+    @endif
+
 </div>
 
-{{-- JAVASCRIPT INICIALISASI MAP, KLASTERING ANTI-TABRAKAN, DAN FILTER HIERARKIS --}}
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const locationsData = @json($mapLocations);
-        const citiesByProvinceMap = @json($citiesByProv);
+    (function () {
+        const regenciesData = @json($regencyList->values());
+        let regencyMap = null;
+        let regencyMarkers = {};
 
-        let activeFilter = 'ALL';
-        let activeProvince = 'ALL';
-        let activeCity = 'ALL';
+        function initYotaRegencyMap() {
+            const el = document.getElementById('yotaRegencyMap');
+            if (!el || regencyMap) return;
 
-        let mapInstance = null;
-        let clusterGroup = null;
-        const markersMap = {};
-
-        // Inisialisasi Peta Leaflet & MarkerCluster Anti-Tabrakan
-        function initMap() {
-            const mapContainer = document.getElementById('yotaPillarsMap');
-            if (!mapContainer || typeof L === 'undefined') return;
-
-            // Pusatkan ke Geografis Indonesia
-            mapInstance = L.map('yotaPillarsMap', {
-                center: [-2.5, 118.0],
-                zoom: 5,
-                minZoom: 4,
-                maxZoom: 18,
-                zoomControl: false,
+            regencyMap = L.map('yotaRegencyMap', {
+                center: [-6.98, 107.65],
+                zoom: 9,
                 scrollWheelZoom: false,
+                zoomControl: false
             });
 
-            // Zoom control di kiri bawah
-            L.control.zoom({ position: 'bottomright' }).addTo(mapInstance);
+            L.control.zoom({ position: 'bottomright' }).addTo(regencyMap);
 
-            // Layer Peta Realistis Default (Esri World Imagery Satelit + Label Batas & Nama Wilayah)
-            const satelliteBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-                attribution: '&copy; Esri, Maxar, Earthstar Geographics | YOTA Adiwidya Center',
-                maxZoom: 18
+            // Basemap Satelit Realistis + Label Wilayah
+            const satBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '&copy; Esri &mdash; YOTA Adiwidya Center',
+                maxZoom: 15
             });
-            const satelliteLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-                maxZoom: 18
+            const satLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 15,
+                opacity: 0.9
             });
-            const satelliteGroup = L.layerGroup([satelliteBase, satelliteLabels]).addTo(mapInstance);
+            const satelliteGroup = L.layerGroup([satBase, satLabels]).addTo(regencyMap);
 
-            // Alternatif Layer: Topografi Alam & Peta Jalan
             const topoLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-                attribution: '&copy; Esri, HERE, Garmin, OSM | YOTA Adiwidya Center',
-                maxZoom: 18
-            });
-            const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors | YOTA Adiwidya Center',
-                maxZoom: 18
+                attribution: '&copy; Esri &mdash; YOTA',
+                maxZoom: 15
             });
 
-            L.control.layers(
-                {
-                    'Satelit Realistis': satelliteGroup,
-                    'Topografi Alam': topoLayer,
-                    'Peta Jalan': streetLayer,
-                },
-                null,
-                { position: 'topleft' }
-            ).addTo(mapInstance);
+            L.control.layers({
+                'Satelit Realistis': satelliteGroup,
+                'Topografi Wilayah': topoLayer
+            }, null, { position: 'topleft' }).addTo(regencyMap);
 
-            // Buat Cluster Group dengan Spiderfy Otomatis (Mencegah Pin Bertumpuk/Tabrakan)
-            clusterGroup = L.markerClusterGroup({
-                showCoverageOnHover: false,
-                maxClusterRadius: 35, // Jarak radius pengelompokan pin yang berdekatan
-                spiderfyOnMaxZoom: true, // Spiderfy: mengurai pin yang bertumpukan saat di-zoom maksimal
-                zoomToBoundsOnClick: true,
-                spiderLegPolylineOptions: { weight: 1.5, color: '#052c24', opacity: 0.6 },
-                iconCreateFunction: function (cluster) {
-                    const count = cluster.getChildCount();
-                    return L.divIcon({
-                        html: `
-                            <div class="yota-cluster-bubble">
-                                <span class="yota-cluster-count">${count}</span>
-                                <span class="yota-cluster-label">Aksi</span>
-                            </div>
-                        `,
-                        className: 'yota-cluster-pin',
-                        iconSize: L.point(44, 44),
-                        iconAnchor: [22, 22]
-                    });
-                }
-            });
-
-            mapInstance.addLayer(clusterGroup);
-
-            // Render Titik
-            renderMap();
-        }
-
-        // Render Marker Pin ke dalam Cluster Group
-        function renderMap() {
-            if (!mapInstance || !clusterGroup) return;
-
-            clusterGroup.clearLayers();
             const bounds = [];
 
-            locationsData.forEach(loc => {
-                // Filter Pilar
-                if (activeFilter !== 'ALL' && loc.pillar_code !== activeFilter) {
-                    return;
-                }
-                // Filter Provinsi
-                if (activeProvince !== 'ALL' && loc.province !== activeProvince) {
-                    return;
-                }
-                // Filter Kabupaten / Kota
-                if (activeCity !== 'ALL' && loc.city !== activeCity) {
-                    return;
-                }
-
-                // Custom Pin HTML Program & Kegiatan (Hijau YOTA Seragam)
-                const customIcon = L.divIcon({
-                    className: 'yota-map-pin',
-                    html: `
-                        <div class="relative flex items-center justify-center">
-                            <span class="yota-pulse-wave" style="background-color: #144D29"></span>
-                            <div class="yota-map-pin-inner" style="background-color: #144D29">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BEF264" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                            </div>
-                        </div>
-                    `,
-                    iconSize: [34, 34],
-                    iconAnchor: [17, 17],
-                    popupAnchor: [0, -18]
+            regenciesData.forEach(reg => {
+                const icon = L.divIcon({
+                    className: 'yota-regency-pin',
+                    html: `<div class="yota-regency-badge">
+                               <span>${reg.regency}</span>
+                               <span class="yota-regency-count">${reg.activities_count}</span>
+                           </div>`,
+                    iconSize: [140, 34],
+                    iconAnchor: [70, 17]
                 });
 
-                const marker = L.marker([loc.lat, loc.lng], { icon: customIcon });
+                const actsHtml = (reg.activities || []).slice(0, 5).map(a =>
+                    `<li class="flex items-start justify-between gap-2 py-1 border-b border-slate-100 last:border-0">
+                        <a href="${a.url}" class="text-[11px] font-semibold text-[#0D381E] hover:text-[#144D29] leading-snug">${a.title}</a>
+                        <span class="text-[10px] text-slate-400 shrink-0">${a.year}</span>
+                     </li>`
+                ).join('');
 
-                // Popup Detail Program & Kegiatan
-                const popupContent = `
-                    <div class="p-4 bg-white max-w-[270px] font-['Plus_Jakarta_Sans']">
-                        <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase text-white bg-[#144D29]">
-                                PROGRAM &amp; KEGIATAN
-                            </span>
-                            <span class="text-[8px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                                ${loc.status}
-                            </span>
+                const areasHtml = (reg.areas || []).slice(0, 3).map(ar =>
+                    `<span class="px-2 py-0.5 rounded bg-[#F2F5F0] text-[#144D29] text-[10px] font-semibold">${ar}</span>`
+                ).join(' ');
+
+                const popupHtml = `
+                    <div class="w-72 sm:w-80 bg-white font-['Plus_Jakarta_Sans']">
+                        <div class="bg-[#0D381E] text-white px-5 py-4">
+                            <p class="text-[10px] uppercase tracking-widest text-[#BEF264] font-semibold">${reg.province}</p>
+                            <h4 class="text-base font-bold mt-0.5">${reg.regency}</h4>
                         </div>
-                        <h5 class="text-xs font-black text-[#052c24] leading-snug uppercase mb-1">
-                            ${loc.title}
-                        </h5>
-                        <div class="text-[10px] text-emerald-800 font-bold mb-1">
-                            ${loc.city}, ${loc.province}
+                        <div class="p-4 space-y-3">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="p-2.5 rounded-xl bg-[#F6F8F5] border border-slate-100">
+                                    <span class="block text-[10px] text-slate-500">Total Kegiatan</span>
+                                    <span class="text-base font-bold text-[#0D381E]">${reg.activities_count} Aksi</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#F6F8F5] border border-slate-100">
+                                    <span class="block text-[10px] text-slate-500">Penerima Manfaat</span>
+                                    <span class="text-base font-bold text-[#144D29]">${Number(reg.beneficiaries_total).toLocaleString('id-ID')}+</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1">${areasHtml}</div>
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Kegiatan di Wilayah Ini</p>
+                                <ul class="max-h-36 overflow-y-auto">${actsHtml}</ul>
+                            </div>
                         </div>
-                        <p class="text-[10px] text-slate-500 font-medium mb-3 flex items-center gap-1">
-                            <svg class="w-3 h-3 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span>${loc.detail_address}</span>
-                        </p>
-                        <a href="${loc.url}" class="block w-full py-1.5 text-center rounded-xl bg-[#052c24] text-[#BEF264] text-[9px] font-black uppercase tracking-wider hover:bg-emerald-800 transition-all">
-                            Lihat Detail →
-                        </a>
                     </div>
                 `;
 
-                marker.bindPopup(popupContent);
-
-                marker.on('click', () => {
-                    updateActiveCard(loc);
-                });
-
-                clusterGroup.addLayer(marker);
-                markersMap[loc.id] = marker;
-                bounds.push([loc.lat, loc.lng]);
+                const marker = L.marker([reg.lat, reg.lng], { icon }).addTo(regencyMap);
+                marker.bindPopup(popupHtml, { maxWidth: 340 });
+                regencyMarkers[reg.regency] = { marker, reg };
+                bounds.push([reg.lat, reg.lng]);
             });
 
-            // Sesuaikan Zoom sesuai hasil filter
-            if (bounds.length > 0) {
-                if (activeCity !== 'ALL') {
-                    mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 12 });
-                } else if (activeProvince !== 'ALL') {
-                    mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 8 });
-                } else if (activeFilter !== 'ALL') {
-                    mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 7 });
-                }
-            }
-
-            updateSidebarList();
-        }
-
-        // Update Tampilan Card Informasi Aktif
-        function updateActiveCard(loc) {
-            const cardImage = document.getElementById('cardImage');
-            const cardPillar = document.getElementById('cardPillarBadge');
-            const cardStatus = document.getElementById('cardStatusBadge');
-            const cardTitle = document.getElementById('cardTitle');
-            const cardProvince = document.getElementById('cardProvinceBadge');
-            const cardCity = document.getElementById('cardCityBadge');
-            const cardLocation = document.getElementById('cardLocation');
-            const cardDesc = document.getElementById('cardDesc');
-            const cardBeneficiaries = document.getElementById('cardBeneficiaries');
-            const cardActionBtn = document.getElementById('cardActionBtn');
-
-            if (cardImage && loc.image) {
-                cardImage.src = loc.image;
-                cardImage.alt = loc.title;
-            }
-
-            if (cardPillar) {
-                cardPillar.innerText = 'PROGRAM & KEGIATAN';
-                cardPillar.style.backgroundColor = '#144D29';
-            }
-            if (cardStatus) {
-                cardStatus.innerText = loc.status;
-            }
-            if (cardTitle) {
-                cardTitle.innerText = loc.title;
-            }
-            if (cardProvince) {
-                cardProvince.innerText = loc.province;
-            }
-            if (cardCity) {
-                cardCity.innerText = loc.city;
-            }
-            if (cardLocation) {
-                cardLocation.innerText = loc.detail_address || loc.location_name;
-            }
-            if (cardDesc) {
-                cardDesc.innerText = loc.desc;
-            }
-            if (cardBeneficiaries) {
-                cardBeneficiaries.innerText = loc.beneficiaries;
-            }
-            if (cardActionBtn) {
-                cardActionBtn.href = loc.url;
-            }
-
-            // Highlight item di scroll list
-            document.querySelectorAll('.location-item-row').forEach(row => {
-                if (row.getAttribute('data-id') == loc.id) {
-                    row.classList.add('border-emerald-500', 'bg-emerald-50/40');
-                    row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                } else {
-                    row.classList.remove('border-emerald-500', 'bg-emerald-50/40');
-                }
-            });
-        }
-
-        // Update Daftar di Sidebar Kanan
-        function updateSidebarList() {
-            let count = 0;
-            let firstVisibleLoc = null;
-
-            document.querySelectorAll('.location-item-row').forEach(row => {
-                const rowId = row.getAttribute('data-id');
-                const rowPillar = row.getAttribute('data-pillar');
-                const rowProvince = row.getAttribute('data-province');
-                const rowCity = row.getAttribute('data-city');
-                const locObj = locationsData.find(l => l.id == rowId);
-
-                const matchPillar = (activeFilter === 'ALL' || rowPillar === activeFilter);
-                const matchProvince = (activeProvince === 'ALL' || rowProvince === activeProvince);
-                const matchCity = (activeCity === 'ALL' || rowCity === activeCity);
-
-                if (matchPillar && matchProvince && matchCity) {
-                    row.style.display = 'flex';
-                    count++;
-                    if (!firstVisibleLoc && locObj) firstVisibleLoc = locObj;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-
-            const countEl = document.getElementById('filteredCount');
-            if (countEl) countEl.innerText = count;
-
-            if (firstVisibleLoc) {
-                updateActiveCard(firstVisibleLoc);
+            if (bounds.length > 1) {
+                regencyMap.fitBounds(bounds, { padding: [60, 60], maxZoom: 10 });
+            } else if (bounds.length === 1) {
+                regencyMap.setView(bounds[0], 10);
             }
         }
 
-        // Handler Filter Provinsi
-        window.filterByProvince = function (provinceName) {
-            activeProvince = provinceName;
-            activeCity = 'ALL';
+        window.yotaFocusRegency = function (name) {
+            const entry = regencyMarkers[name];
+            if (!entry || !regencyMap) return;
+            regencyMap.flyTo([entry.reg.lat, entry.reg.lng], 11, { duration: 0.9 });
+            setTimeout(() => entry.marker.openPopup(), 450);
+        };
 
-            // Update Breadcrumb
-            const bcProv = document.getElementById('breadcrumbProvince');
-            const bcCity = document.getElementById('breadcrumbCity');
-            if (bcProv) bcProv.innerText = provinceName === 'ALL' ? 'Semua Provinsi' : provinceName;
-            if (bcCity) bcCity.innerText = 'Semua Kab/Kota';
-
-            // Populate Dropdown Kabupaten/Kota sesuai Provinsi terpilih
-            const citySelect = document.getElementById('cityFilterSelect');
-            if (citySelect) {
-                citySelect.innerHTML = '<option value="ALL">Semua Kab / Kota</option>';
-                if (provinceName !== 'ALL' && citiesByProvinceMap[provinceName]) {
-                    citiesByProvinceMap[provinceName].forEach(c => {
-                        const opt = document.createElement('option');
-                        opt.value = c;
-                        opt.innerText = c;
-                        citySelect.appendChild(opt);
-                    });
-                }
-                citySelect.value = 'ALL';
+        window.yotaFocusAllRegencies = function () {
+            if (!regencyMap) return;
+            const pts = regenciesData.map(r => [r.lat, r.lng]);
+            if (pts.length > 1) {
+                regencyMap.fitBounds(pts, { padding: [60, 60], maxZoom: 10 });
+            } else if (pts.length === 1) {
+                regencyMap.setView(pts[0], 10);
             }
-
-            renderMap();
+            regencyMap.closePopup();
         };
 
-        // Handler Filter Kabupaten/Kota
-        window.filterByCity = function (cityName) {
-            activeCity = cityName;
-
-            const bcCity = document.getElementById('breadcrumbCity');
-            if (bcCity) bcCity.innerText = cityName === 'ALL' ? 'Semua Kab/Kota' : cityName;
-
-            renderMap();
-        };
-
-        // Handler Reset Filter Wilayah
-        window.resetRegionFilters = function () {
-            activeProvince = 'ALL';
-            activeCity = 'ALL';
-
-            const provSelect = document.getElementById('provFilterSelect');
-            const citySelect = document.getElementById('cityFilterSelect');
-            if (provSelect) provSelect.value = 'ALL';
-            if (citySelect) {
-                citySelect.innerHTML = '<option value="ALL">Semua Kab / Kota</option>';
-                citySelect.value = 'ALL';
-            }
-
-            const bcProv = document.getElementById('breadcrumbProvince');
-            const bcCity = document.getElementById('breadcrumbCity');
-            if (bcProv) bcProv.innerText = 'Semua Provinsi';
-            if (bcCity) bcCity.innerText = 'Semua Kab/Kota';
-
-            renderMap();
-            resetMapView();
-        };
-
-        // Handler Filter Pilar
-        window.filterMapPillar = function (pillarCode, btnElement) {
-            activeFilter = pillarCode;
-
-            document.querySelectorAll('.pillar-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-[#052c24]', 'text-white', 'border-[#052c24]');
-                btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
-            });
-
-            btnElement.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
-            btnElement.classList.add('bg-[#052c24]', 'text-white', 'border-[#052c24]');
-
-            renderMap();
-        };
-
-        // Handler Klik Item dari Daftar Sidebar
-        window.selectLocationFromList = function (locationId) {
-            const loc = locationsData.find(l => l.id == locationId);
-            if (!loc) return;
-
-            updateActiveCard(loc);
-
-            if (mapInstance && clusterGroup) {
-                const marker = markersMap[locationId];
-                if (marker) {
-                    // Jika marker ada dalam klaster, zoom ke klaster dan buka spiderfy/popup
-                    clusterGroup.zoomToShowLayer(marker, () => {
-                        marker.openPopup();
-                    });
-                } else {
-                    mapInstance.flyTo([loc.lat, loc.lng], 13, { duration: 1.2 });
-                }
-            }
-        };
-
-        // Reset View Map ke Seluruh Indonesia
-        window.resetMapView = function () {
-            if (mapInstance) {
-                mapInstance.flyTo([-2.5, 118.0], 5, { duration: 1 });
-            }
-        };
-
-        // Inisialisasi Peta
-        if (locationsData.length > 0) {
-            initMap();
-        }
-    });
+        document.addEventListener('DOMContentLoaded', initYotaRegencyMap);
+    })();
 </script>
