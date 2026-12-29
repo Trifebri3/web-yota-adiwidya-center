@@ -5,7 +5,7 @@
     $pGoal = is_array($program->goal ?? null) ? ($program->goal[app()->getLocale()] ?? $program->goal['id']) : ($program->goal ?? '');
     $bannerSrc = str_starts_with($program->banner_image ?? '', 'pilar/') 
         ? asset($program->banner_image) 
-        : (str_starts_with($program->banner_image ?? '', 'http') ? $program->banner_image : asset('storage/' . ($program->banner_image ?: 'image/default-cover.jpg')));
+        : (str_starts_with($program->banner_image ?? '', 'http') ? $program->banner_image : ($program->banner_image ? asset('storage/' . $program->banner_image) : asset('noimage.svg')));
 @endphp
 
 @section('title', $pTitle . ' | Program Yayasan Yota Wujudkan Asa')

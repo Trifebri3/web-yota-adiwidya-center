@@ -19,12 +19,12 @@
     $scientific = ScientificArticle::latest()->first();
 
     $resolveImg = function (?string $path) {
-        if (!$path) return asset('image/default-cover.jpg');
+        if (!$path) return asset('noimage.svg');
         $raw = ltrim($path, '/');
         if (str_starts_with($raw, 'http')) return $raw;
         return \Illuminate\Support\Facades\Storage::disk('public')->exists($raw)
             ? asset('storage/' . $raw)
-            : asset('image/default-cover.jpg');
+            : asset('noimage.svg');
     };
 @endphp
 
@@ -67,7 +67,7 @@
                     <img src="{{ $featuredImage }}"
                          alt="{{ $featuredTitle }}"
                          loading="lazy"
-                         onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
+                         onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-3');"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </a>
                 <div class="p-7">
@@ -107,7 +107,7 @@
                         <img src="{{ $newsImage }}"
                              alt="{{ $newsTitle }}"
                              loading="lazy"
-                             onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
+                             onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-3');"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="min-w-0 flex-1">
@@ -140,7 +140,7 @@
                         <img src="{{ $scientificImage }}"
                              alt="{{ $sciTitle }}"
                              loading="lazy"
-                             onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
+                             onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-3');"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="min-w-0 flex-1">
@@ -167,7 +167,7 @@
                         <img src="{{ $opinionImage }}"
                              alt="{{ $opinion->title }}"
                              loading="lazy"
-                             onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
+                             onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-3');"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="min-w-0 flex-1">

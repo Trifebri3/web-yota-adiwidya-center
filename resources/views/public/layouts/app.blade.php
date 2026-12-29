@@ -176,6 +176,35 @@
     {{-- Cookie Consent & Visitor Metadata Collector --}}
     @include('public.components.cookie-consent')
 
+    {{-- Global Fallback: Gambar rusak/kosong otomatis tampilkan maskot YOTA noimage.svg dengan rapi --}}
+    <script>
+        (function () {
+            const fallbackUrl = @json(asset('noimage.svg'));
+            function applyFallback(img) {
+                if (!img || img.dataset.yotaFallbackApplied) return;
+                img.dataset.yotaFallbackApplied = '1';
+                img.src = fallbackUrl;
+                img.classList.remove('object-cover');
+                img.classList.add('object-contain', 'bg-[#F2F5F0]', 'p-4');
+            }
+            window.addEventListener('error', function (e) {
+                if (e.target && e.target.tagName === 'IMG') {
+                    applyFallback(e.target);
+                }
+            }, true);
+            document.addEventListener('DOMContentLoaded', function () {
+                document.querySelectorAll('img').forEach(function (img) {
+                    if (img.complete && img.naturalWidth === 0) {
+                        applyFallback(img);
+                    } else if (img.getAttribute('src') && img.getAttribute('src').endsWith('/noimage.svg')) {
+                        img.classList.remove('object-cover');
+                        img.classList.add('object-contain', 'bg-[#F2F5F0]', 'p-4');
+                    }
+                });
+            });
+        })();
+    </script>
+
     @stack('scripts')
 </body>
 </html>

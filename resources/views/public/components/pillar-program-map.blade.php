@@ -179,8 +179,8 @@
         // Kuota
         $pBen = $dbp->quota_total > 0 ? number_format($dbp->quota_total) . ' Kuota Peserta/Relawan' : 'Program Terdaftar';
 
-        // Foto Banner Program (dengan fallback aman)
-        $pImage = asset('image/default-cover.jpg');
+        // Foto Banner Program (dengan fallback maskot YOTA noimage.svg)
+        $pImage = asset('noimage.svg');
         if (!empty($dbp->banner_image)) {
             $rawBanner = ltrim((string) $dbp->banner_image, '/');
             if (str_starts_with($rawBanner, 'http://') || str_starts_with($rawBanner, 'https://')) {
@@ -481,10 +481,10 @@
                     <div id="activeLocationCard" class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm transition-all">
                         <div class="relative h-40 w-full bg-slate-100 overflow-hidden">
                             <img id="cardImage"
-                                 src="{{ $firstLoc['image'] ?? asset('image/default-cover.jpg') }}"
+                                 src="{{ $firstLoc['image'] ?? asset('noimage.svg') }}"
                                  alt="{{ $firstLoc['title'] ?? 'Program YOTA' }}"
-                                 onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
-                                 class="w-full h-full object-cover">
+                                 onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-4');"
+                                 class="w-full h-full {{ ($firstLoc['image'] ?? '') === asset('noimage.svg') ? 'object-contain bg-[#F2F5F0] p-4' : 'object-cover' }}">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                             <span id="cardPillarBadge" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm bg-[#144D29]">
                                 PROGRAM &amp; KEGIATAN

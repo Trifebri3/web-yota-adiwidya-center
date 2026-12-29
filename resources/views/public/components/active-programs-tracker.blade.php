@@ -79,7 +79,7 @@
                 }
                 $detailUrl = isset($prog->slug) ? route('public.programs.show', $prog->slug) : ($prog->url ?? route('public.programs.index'));
 
-                $img = asset('image/default-cover.jpg');
+                $img = asset('noimage.svg');
                 if (!empty($prog->image)) {
                     $img = $prog->image;
                 } elseif (!empty($prog->banner_image)) {
@@ -99,7 +99,7 @@
                          alt="{{ $title }}"
                          loading="lazy"
                          decoding="async"
-                         onerror="this.onerror=null;this.src='{{ asset('image/default-cover.jpg') }}';"
+                         onerror="this.onerror=null;this.src='{{ asset('noimage.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','bg-[#F2F5F0]','p-4');"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <span class="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-[#0D381E] shadow-sm">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>

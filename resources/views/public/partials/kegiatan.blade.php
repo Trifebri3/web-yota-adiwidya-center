@@ -46,7 +46,7 @@
                 <div>
                     {{-- Banner Image --}}
                     <div class="relative h-48 overflow-hidden bg-slate-200">
-                        <img src="{{ $move->banner_image ? asset('storage/' . $move->banner_image) : asset('image/default-cover.jpg') }}"
+                        <img src="{{ $move->banner_image ? asset('storage/' . $move->banner_image) : asset('noimage.svg') }}"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
 
                         <div class="absolute top-3 left-3 flex items-center gap-2">
