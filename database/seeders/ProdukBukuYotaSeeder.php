@@ -66,7 +66,7 @@ class ProdukBukuYotaSeeder extends Seeder
                 [
                     'slug' => 'aiot-pertanian-regeneratif',
                     'category' => 'Technology & Innovation',
-                    'banner_image' => 'kegiatan-yota/pertanian-regeneratif-aren-kopi-garut/4.jpg',
+                    'banner_image' => 'kegiatan-yota/pertanian-regeneratif-aren-kopi-garut/11.jpg',
                     'name' => [
                         'id' => 'AIoT Pertanian Regeneratif',
                         'en' => 'Regenerative Agriculture AIoT',
