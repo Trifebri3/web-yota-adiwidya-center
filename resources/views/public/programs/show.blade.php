@@ -15,31 +15,46 @@
 @section('og_image', $bannerSrc)
 
 @section('content')
-<div class="bg-[#FDFDFB] min-h-screen pb-32 font-['Plus_Jakarta_Sans']">
+<div class="bg-transparent min-h-screen pb-24 font-['Plus_Jakarta_Sans']">
 
-    {{-- 1. HERO BANNER --}}
-    <section class="relative h-[60vh] md:h-[70vh] w-full overflow-hidden bg-[#052c24]">
-        <img src="{{ $bannerSrc }}" alt="{{ $pTitle }}" class="w-full h-full object-cover opacity-60">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#FDFDFB] via-transparent to-transparent"></div>
+    {{-- 1. HIGH-CONTRAST EDITORIAL HERO BANNER --}}
+    <section class="relative min-h-[380px] sm:min-h-[440px] w-full overflow-hidden bg-[#0D381E] border-b-4 border-[#BEF264] flex items-end">
+        <img src="{{ $bannerSrc }}"
+             alt="{{ $pTitle }}"
+             data-no-mascot-fallback="1"
+             onerror="this.onerror=null;this.src='{{ asset('image/foto1.jpg') }}';"
+             class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-[#071E11]/55"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#071E11]/95 via-[#0B2C19]/75 to-transparent"></div>
 
-        <div class="absolute inset-0 flex items-end">
-            <div class="max-w-7xl mx-auto px-6 w-full pb-20">
-                <div class="flex flex-wrap gap-3 mb-8">
-                    <span class="{{ $program->status_label['color'] }} px-6 py-2 rounded-full text-[10px] font-black text-white uppercase tracking-widest shadow-xl">
-                        {{ app()->getLocale() == 'id' ? $program->status_label['id_text'] : $program->status_label['text'] }}
-                    </span>
-                    <span class="bg-white/20 backdrop-blur-md px-6 py-2 rounded-full text-[10px] font-black text-white uppercase tracking-widest border border-white/20">
-                        {{ $program->location_name }}
-                    </span>
-                </div>
-                <h1 class="text-4xl md:text-7xl font-black text-[#052c24] leading-[0.9] tracking-tighter uppercase max-w-4xl">
-                    {{ $pTitle }}
-                </h1>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full py-12 sm:py-16">
+            <nav class="flex items-center gap-2 text-xs text-slate-300/85 mb-5" aria-label="Breadcrumb">
+                <a href="{{ url('/') }}" class="hover:text-[#BEF264] transition-colors">Beranda</a>
+                <span>/</span>
+                <a href="{{ route('public.programs.index') }}" class="hover:text-[#BEF264] transition-colors">Our Initiatives</a>
+                <span>/</span>
+                <span class="text-[#BEF264] font-medium truncate max-w-[240px]">{{ $pTitle }}</span>
+            </nav>
+
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#BEF264] text-[#0D381E] text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#0D381E]"></span>
+                    <span>{{ app()->getLocale() == 'id' ? ($program->status_label['id_text'] ?? 'Aktif') : ($program->status_label['text'] ?? 'Active') }}</span>
+                </span>
+                @if($program->location_name)
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-medium border border-white/20">
+                    <span>{{ $program->location_name }}</span>
+                </span>
+                @endif
             </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.14] tracking-tight max-w-4xl">
+                {{ $pTitle }}
+            </h1>
         </div>
     </section>
 
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 mt-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mt-12">
 
         {{-- 2. LEFT SIDE: CONTENT & DETAILS (8 Columns) --}}
         <div class="lg:col-span-8 space-y-16">
@@ -134,18 +149,42 @@
                 </div>
             </section>
 
-            {{-- Map Location --}}
-            <section>
-                <h3 class="text-xs font-black uppercase tracking-[0.4em] text-lime-600 mb-6">Location Center</h3>
-                <div class="rounded-[3rem] overflow-hidden bg-slate-100 h-80 border border-slate-100 shadow-inner group">
-                    {{-- Embed Google Maps / Static Map Image --}}
-                    <div class="w-full h-full flex items-center justify-center relative">
-                         <div class="absolute z-10 bg-white px-8 py-4 rounded-2xl shadow-2xl text-[10px] font-black uppercase tracking-widest">
-                             <a href="{{ $program->location_link }}" target="_blank">Open in Google Maps —→</a>
-                         </div>
-                         <img src="https://maps.googleapis.com/maps/api/staticmap?center={{ $program->coordinates }}&zoom=13&size=800x400&key=YOUR_KEY" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+            {{-- Map Location (Bebas Google Static Map API Key Error) --}}
+            <section class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29]">Lokasi Pelaksanaan</p>
+                        <h3 class="text-lg font-bold text-[#0D381E] mt-1">{{ $program->location_name ?: 'Indonesia' }}</h3>
                     </div>
+                    @php
+                        $gmapsLink = !empty($program->location_link)
+                            ? $program->location_link
+                            : (!empty($program->coordinates) ? 'https://www.google.com/maps/search/?api=1&query=' . urlencode($program->coordinates) : 'https://www.google.com/maps/search/?api=1&query=' . urlencode($program->location_name ?: 'Bandung, Indonesia'));
+                    @endphp
+                    <a href="{{ $gmapsLink }}" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#144D29] hover:bg-[#0D381E] text-white text-xs font-semibold transition-colors shrink-0">
+                        <span>Buka di Google Maps</span>
+                        <span>↗</span>
+                    </a>
                 </div>
+                @if(!empty($program->coordinates) && str_contains($program->coordinates, ','))
+                    @php
+                        [$cLat, $cLng] = array_map('trim', explode(',', $program->coordinates, 2));
+                    @endphp
+                    @if(is_numeric($cLat) && is_numeric($cLng))
+                        <div class="rounded-xl overflow-hidden border border-slate-200 h-64">
+                            <iframe
+                                title="Peta Lokasi {{ $pTitle }}"
+                                width="100%"
+                                height="100%"
+                                style="border:0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q={{ $cLat }},{{ $cLng }}&t=k&z=13&output=embed">
+                            </iframe>
+                        </div>
+                    @endif
+                @endif
             </section>
         </div>
 
