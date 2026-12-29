@@ -258,6 +258,9 @@
     {{-- Main Navigation Header --}}
     @include('public.layouts.header')
 
+    {{-- Top Running Text / Info Ticker (Banner Promo + Quick Links) --}}
+    @include('public.components.top-running-ticker')
+
     {{-- Landmark Main Content --}}
     <main id="main-content" role="main" class="flex-grow">
         @yield('content')
