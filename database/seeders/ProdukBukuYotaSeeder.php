@@ -8,6 +8,7 @@ use App\Models\Publication;
 use App\Models\SocialProduct;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class ProdukBukuYotaSeeder extends Seeder
@@ -241,6 +242,14 @@ class ProdukBukuYotaSeeder extends Seeder
         // 2. 4 BUKU RESMI YOTA (/doc-center — kategori: buku)
         // =====================================================================
         if (Schema::hasTable('doc_publications')) {
+            if (DB::getDriverName() === 'mysql') {
+                try {
+                    DB::statement("ALTER TABLE `doc_publications` MODIFY `category` VARCHAR(50) NOT NULL DEFAULT 'buku'");
+                } catch (\Throwable $e) {
+                    // Ignore if already altered or restricted
+                }
+            }
+
             $books = [
                 [
                     'slug' => 'buku-hccd-human-centered-community-development',
