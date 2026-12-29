@@ -6,8 +6,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
     {{-- 1. TITLE & CANONICAL METADATA --}}
-    <title>@yield('title', 'Yayasan Yota Wujudkan Asa | SIYOTA.or.id — Inisiatif Berkelanjutan 6 Pilar')</title>
-    <meta name="description" content="@yield('seo_description', 'Yayasan Yota Wujudkan Asa (SIYOTA) adalah organisasi nirlaba yang berfokus pada 6 pilar strategis: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, serta Knowledge & Publication.')">
+    <title>@yield('title', 'Yayasan Yota Wujudkan Asa | SIYOTA.or.id — Building Resilience from the Ground Up')</title>
+    <meta name="description" content="@yield('seo_description', 'Yayasan Yota Wujudkan Asa (SIYOTA) adalah yayasan sosial yang menggerakkan 6 Program Areas: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, serta Knowledge, Publication & Advocacy.')">
     <link rel="canonical" href="@yield('canonical_url', url()->current())">
     <meta name="robots" content="@yield('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
 
@@ -23,7 +23,7 @@
             $ogImage = url($ogImage);
         }
         $ogTitle = trim($__env->yieldContent('og_title')) ?: (trim($__env->yieldContent('title')) ?: 'Yayasan Yota Wujudkan Asa | SIYOTA.or.id');
-        $ogDesc = trim($__env->yieldContent('seo_description')) ?: 'Yayasan Yota Wujudkan Asa (SIYOTA) — Inisiatif Berkelanjutan 6 Pilar: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, dan Knowledge & Publication.';
+        $ogDesc = trim($__env->yieldContent('seo_description')) ?: 'Yayasan Yota Wujudkan Asa (SIYOTA) — Building Resilience from the Ground Up melalui 6 Program Areas, inisiatif kolaboratif, riset terapan, dan solusi teknologi sosial.';
     @endphp
 
     {{-- 2. OPEN GRAPH & SOCIAL PROTOCOL (WHATSAPP, FACEBOOK, TELEGRAM, LINKEDIN) --}}

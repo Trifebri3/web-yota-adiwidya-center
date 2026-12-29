@@ -205,24 +205,24 @@
         <div class="grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6">
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2.5">
-                    Tentang Yayasan Yota Wujudkan Asa
+                    Building Resilience from the Ground Up
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-bold text-[#0D381E] leading-snug tracking-tight">
-                    Mendorong kolaborasi sains, komunitas, dan aksi sosial yang terukur di seluruh Indonesia.
+                    Mengembangkan manusia, memberdayakan masyarakat, menjaga ekosistem, dan memajukan inovasi nyata.
                 </h2>
             </div>
             <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-6 lg:border-l lg:border-slate-200 lg:pl-10">
                 <div>
                     <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">6</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Pilar Strategis Dampak</div>
+                    <div class="text-xs text-slate-600 mt-1 leading-snug">Bidang Program Utama</div>
                 </div>
                 <div>
                     <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">1.450+</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Pemuda & Relawan Aktif</div>
+                    <div class="text-xs text-slate-600 mt-1 leading-snug">Pemuda &amp; Relawan</div>
                 </div>
                 <div>
                     <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">142+</div>
-                    <div class="text-xs text-slate-600 mt-1 leading-snug">Publikasi & Kajian Ilmiah</div>
+                    <div class="text-xs text-slate-600 mt-1 leading-snug">Publikasi &amp; Riset</div>
                 </div>
                 <div>
                     <div class="text-2xl sm:text-3xl font-bold text-[#144D29] tracking-tight">100%</div>

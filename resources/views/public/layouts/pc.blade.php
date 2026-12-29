@@ -17,30 +17,30 @@
                     {{ __('header.home') ?? 'Beranda' }}
                 </a>
 
-                {{-- DROPDOWN: PROGRAM & AKSI --}}
+                {{-- DROPDOWN: WHAT WE DO / PROGRAM AREAS --}}
                 <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">
                     <button type="button"
                             class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('programs*') || request()->is('impact*') ? 'text-[#144D29] font-semibold' : '' }}"
                             :aria-expanded="open"
                             aria-haspopup="true">
-                        <span>{{ __('header.program_team') ?? 'Program & Aksi' }}</span>
+                        <span>Program Areas</span>
                         <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180 text-[#144D29]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                         </svg>
                     </button>
                     <div x-show="open" x-transition.opacity.duration.150ms class="absolute left-0 w-72 pt-2 z-50" style="display: none;">
                         <div class="bg-white shadow-xl rounded-2xl p-2.5 border border-slate-200/80">
-                            <a href="{{ route('public.programs.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-[#F2F5F0] transition-colors">
-                                <span class="block text-sm font-semibold text-slate-900">{{ __('header.program_sub.list') ?? 'Katalog Program' }}</span>
-                                <span class="block text-xs text-slate-500 mt-0.5">Inisiatif aktif & kegiatan lapangan</span>
-                            </a>
                             <a href="{{ route('public.impact-areas.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-[#F2F5F0] transition-colors">
-                                <span class="block text-sm font-semibold text-slate-900">6 Pilar Strategis</span>
-                                <span class="block text-xs text-slate-500 mt-0.5">Fokus dampak & peta sebaran</span>
+                                <span class="block text-sm font-semibold text-slate-900">6 Program Areas</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">Enam bidang utama pelaksanaan misi YOTA</span>
                             </a>
-                            <a href="{{ route('public.impact.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-[#F2F5F0] transition-colors">
-                                <span class="block text-sm font-semibold text-slate-900">{{ __('header.program_sub.impact') ?? 'Laporan Dampak' }}</span>
-                                <span class="block text-xs text-slate-500 mt-0.5">Capaian terukur & transparansi</span>
+                            <a href="{{ route('public.programs.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-[#F2F5F0] transition-colors">
+                                <span class="block text-sm font-semibold text-slate-900">Our Initiatives</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">Program &amp; proyek lapangan berjalan</span>
+                            </a>
+                            <a href="{{ route('public.transparansi.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-[#F2F5F0] transition-colors">
+                                <span class="block text-sm font-semibold text-slate-900">Transparansi &amp; Dampak</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">Progres proyek &amp; peta lokasi aksi</span>
                             </a>
                             <div class="my-1.5 border-t border-slate-100"></div>
                             <a href="https://hub.siyota.or.id" target="_blank" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
@@ -48,12 +48,17 @@
                                 <span class="text-xs">↗</span>
                             </a>
                             <a href="https://edu.siyota.or.id" target="_blank" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
-                                <span>YOTA EDU (Pembelajaran)</span>
+                                <span>YOTA EDU (Learning Platform)</span>
                                 <span class="text-xs">↗</span>
                             </a>
                         </div>
                     </div>
                 </div>
+
+                {{-- PRODUCTS & SOLUTIONS --}}
+                <a href="{{ route('public.products.index') }}" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('innovation*') ? 'text-[#144D29] font-semibold' : '' }}">
+                    Products &amp; Solutions
+                </a>
 
                 {{-- DROPDOWN: PUBLIKASI & RISET --}}
                 <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">

@@ -53,10 +53,10 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
-                    Program &amp; Aksi Berjalan
+                    Our Initiatives · Programs &amp; Projects
                 </p>
                 <h2 class="text-3xl sm:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
-                    Inisiatif yang sedang kami gerakkan
+                    Inisiatif dan proyek yang sedang kami jalankan
                 </h2>
             </div>
 

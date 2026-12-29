@@ -12,7 +12,7 @@
                     </div>
                 </a>
                 <p class="mt-5 text-slate-300/90 leading-relaxed text-sm font-normal max-w-md">
-                    Organisasi nirlaba nasional yang berfokus pada pengembangan pemuda, pemberdayaan komunitas, konservasi lingkungan, inovasi sains &amp; teknologi, ketahanan bencana, serta publikasi pengetahuan terbuka.
+                    Building Resilience from the Ground Up — Yayasan sosial yang menggerakkan pengembangan pemuda, pemberdayaan masyarakat, konservasi lingkungan, inovasi terapan, ketahanan bencana, serta publikasi &amp; advokasi pengetahuan.
                 </p>
             </div>
 
@@ -55,15 +55,15 @@
                 </ul>
             </div>
 
-            {{-- Kolom 2: Program & Ekosistem --}}
+            {{-- Kolom 2: Program Areas & Ekosistem --}}
             <div>
-                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Program &amp; Ekosistem</h4>
+                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Program Areas</h4>
                 <ul class="space-y-2.5 text-sm text-slate-300">
-                    <li><a href="{{ route('public.programs.index') }}" class="hover:text-white transition-colors">Katalog Program</a></li>
-                    <li><a href="{{ route('public.impact-areas.index') }}" class="hover:text-white transition-colors">6 Pilar Strategis</a></li>
-                    <li><a href="{{ route('public.impact-areas.index') }}#sebaran-pilar" class="hover:text-white transition-colors">Peta Sebaran Program</a></li>
+                    <li><a href="{{ route('public.impact-areas.index') }}" class="hover:text-white transition-colors">6 Program Areas</a></li>
+                    <li><a href="{{ route('public.programs.index') }}" class="hover:text-white transition-colors">Our Initiatives</a></li>
+                    <li><a href="{{ route('public.products.index') }}" class="hover:text-white transition-colors">Products &amp; Solutions</a></li>
+                    <li><a href="{{ route('public.transparansi.index') }}" class="hover:text-white transition-colors">Transparansi &amp; Peta Aksi</a></li>
                     <li><a href="https://hub.siyota.or.id" target="_blank" class="hover:text-white transition-colors">YOTA Hub (Relawan) ↗</a></li>
-                    <li><a href="https://edu.siyota.or.id" target="_blank" class="hover:text-white transition-colors">YOTA EDU (Belajar) ↗</a></li>
                 </ul>
             </div>
 

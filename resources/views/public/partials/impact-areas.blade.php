@@ -1,116 +1,127 @@
 @php
-    $pillars = collect();
-
+    $dbAreas = collect();
     try {
         if (\Illuminate\Support\Facades\Schema::hasTable('impact_areas')) {
-            $pillars = \App\Models\ImpactArea::where('is_active', true)->orderBy('order', 'asc')->orderBy('id', 'asc')->get();
+            $dbAreas = \App\Models\ImpactArea::where('is_active', true)->orderBy('order', 'asc')->orderBy('id', 'asc')->get()->keyBy('code');
         }
     } catch (\Throwable $e) {
-        $pillars = collect();
+        $dbAreas = collect();
     }
 
-    if ($pillars->isEmpty()) {
-        $pillars = \App\Models\ImpactArea::getDefaultPillars();
-    }
-
-    $pillarMetrics = [
-        '01' => ['stat' => '1.450+ Pemuda', 'label' => 'Kapasitas STEAM Terlatih', 'sdg' => 'SDG 4'],
-        '02' => ['stat' => '64+ Komunitas', 'label' => 'Jejaring Usaha & Desa Binaan', 'sdg' => 'SDG 8'],
-        '03' => ['stat' => '1.850 Ha', 'label' => 'Restorasi Habitat & Pohon', 'sdg' => 'SDG 13 & 15'],
-        '04' => ['stat' => '34 Riset', 'label' => 'Prototipe Tepat Guna & AI', 'sdg' => 'SDG 9'],
-        '05' => ['stat' => '24 Sekolah', 'label' => 'Kesiapsiagaan Bencana', 'sdg' => 'SDG 11'],
-        '06' => ['stat' => '142+ Naskah', 'label' => 'Kajian Ilmiah Terpublikasi', 'sdg' => 'SDG 17'],
+    // Standar Nomenklatur Resmi 6 Program Areas — Yayasan Yota Wujudkan Asa
+    $programAreas = [
+        [
+            'code' => '01',
+            'name' => 'Youth Development',
+            'slug' => $dbAreas['01']->slug ?? 'youth-development',
+            'summary' => 'Pengembangan kapasitas, kepemimpinan, dan kapabilitas generasi muda melalui pendidikan, pembelajaran digital, STEM, kerelawanan, serta pengembangan inisiatif sosial berkelanjutan.',
+            'scopes' => ['Youth Leadership', 'Education & E-Learning', 'Digital Literacy', 'STEM Learning', 'Volunteerism'],
+        ],
+        [
+            'code' => '02',
+            'name' => 'Community Empowerment',
+            'slug' => $dbAreas['02']->slug ?? 'community-empowerment',
+            'summary' => 'Pemberdayaan masyarakat melalui penguatan kapasitas lokal, pendampingan komunitas, transformasi digital, pengembangan pertanian berkelanjutan, serta penguatan ekonomi masyarakat.',
+            'scopes' => ['Community Development', 'Digital Transformation', 'Regenerative Agriculture', 'MSME Development'],
+        ],
+        [
+            'code' => '03',
+            'name' => 'Environmental Conservation',
+            'slug' => $dbAreas['03']->slug ?? 'environmental-conservation',
+            'summary' => 'Perlindungan keanekaragaman hayati dan pemulihan ekosistem melalui konservasi, restorasi lingkungan, rehabilitasi lahan, serta pengelolaan sumber daya alam berbasis masyarakat.',
+            'scopes' => ['Biodiversity Conservation', 'Ecosystem Restoration', 'Land Rehabilitation', 'Environmental Monitoring'],
+        ],
+        [
+            'code' => '04',
+            'name' => 'Innovation & Research',
+            'slug' => $dbAreas['04']->slug ?? 'innovation-research',
+            'summary' => 'Pengembangan riset terapan dan inovasi teknologi tepat guna untuk menjawab tantangan sosial dan lingkungan melalui STEM, AI, IoT, AIoT, eksperimen, dan pengembangan solusi berbasis kebutuhan masyarakat.',
+            'scopes' => ['Applied Research', 'AI & IoT', 'Appropriate Technology', 'Product Development', 'Field Experimentation'],
+        ],
+        [
+            'code' => '05',
+            'name' => 'Disaster Resilience',
+            'slug' => $dbAreas['05']->slug ?? 'disaster-resilience',
+            'summary' => 'Membangun ketangguhan masyarakat dalam menghadapi risiko bencana melalui mitigasi, sistem peringatan dini, edukasi kebencanaan, keselamatan anak dan keluarga, serta kesiapsiagaan dan simulasi kedaruratan.',
+            'scopes' => ['Disaster Mitigation', 'Early Warning Systems', 'Child & Family Safety', 'Emergency Preparedness'],
+        ],
+        [
+            'code' => '06',
+            'name' => 'Knowledge, Publication & Advocacy',
+            'slug' => $dbAreas['06']->slug ?? 'knowledge-publication',
+            'summary' => 'Pengembangan dan diseminasi pengetahuan melalui dokumentasi, pengelolaan data, publikasi ilmiah, penelitian, edukasi publik, serta advokasi berbasis bukti untuk mendorong perubahan sosial dan kebijakan.',
+            'scopes' => ['Knowledge Management', 'Research Publication', 'Data & Documentation', 'Policy Brief & Advocacy'],
+        ],
     ];
 @endphp
 
 {{-- ========================================================================= --}}
-{{-- 6 PILAR STRATEGIS YOTA (EDITORIAL GRID ALA CERAH + IDENTITAS YOTA)        --}}
+{{-- WHAT WE DO — SIX PROGRAM AREAS (ENAM BIDANG PROGRAM UTAMA YOTA)           --}}
 {{-- ========================================================================= --}}
-<section class="py-20 lg:py-24 bg-transparent font-['Plus_Jakarta_Sans']" id="impact-areas">
+<section class="py-20 lg:py-24 bg-transparent font-['Plus_Jakarta_Sans']" id="program-areas">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         {{-- Section Header --}}
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div class="max-w-2xl">
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
-                    Fokus Strategis YOTA
+                    What We Do · Program Areas
                 </p>
                 <h2 class="text-3xl sm:text-4xl font-bold text-[#0D381E] tracking-tight leading-tight">
-                    Enam pilar utama penggerak dampak berkelanjutan
+                    Enam bidang utama pelaksanaan misi YOTA
                 </h2>
                 <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-                    Seluruh program, riset terapan, dan pergerakan relawan Yayasan Yota Wujudkan Asa terstruktur dalam enam pilar dampak yang saling terhubung.
+                    We develop people, empower communities, protect ecosystems, and advance practical innovations for a more resilient future.
                 </p>
             </div>
 
             <a href="{{ route('public.impact-areas.index') }}"
                class="inline-flex items-center gap-2 text-sm font-semibold text-[#144D29] hover:text-[#0D381E] transition-colors group shrink-0">
-                <span>Pelajari semua pilar</span>
+                <span>Lihat semua bidang program</span>
                 <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
         </div>
 
-        {{-- Clean 3-Column Editorial Pillar Cards --}}
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            @foreach($pillars as $pilar)
-            @php
-                $metric = $pillarMetrics[$pilar->code] ?? null;
-            @endphp
-            <article class="group bg-white rounded-2xl border border-slate-200/80 hover:border-[#144D29]/40 hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                {{-- Subtle Top Visual Strip --}}
-                <div class="relative h-36 bg-[#0D381E] overflow-hidden">
-                    <img src="{{ $pilar->motif_url ?? asset('pilar/pilar6/Blue Mosaic Youth Development Icons.png') }}"
-                         alt="{{ $pilar->name }}"
-                         loading="lazy"
-                         decoding="async"
-                         class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent"></div>
-                    <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-md bg-white/95 text-[11px] font-semibold text-[#0D381E] shadow-sm">
-                        Pilar {{ $pilar->code }}
-                    </span>
-                    @if($metric)
-                    <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-md bg-[#0D381E]/85 text-[#BEF264] text-[11px] font-semibold backdrop-blur-sm">
-                        {{ $metric['sdg'] }}
-                    </span>
-                    @endif
+        {{-- Clean 3-Column Editorial Program Areas Grid --}}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($programAreas as $area)
+            <article class="group bg-white/90 backdrop-blur-sm rounded-2xl p-7 border border-slate-200/80 hover:border-[#144D29]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F2F5F0] text-[#144D29] font-mono text-xs font-bold group-hover:bg-[#144D29] group-hover:text-[#BEF264] transition-colors">
+                            {{ $area['code'] }}
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-400">Program Area</span>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors leading-snug mb-2.5">
+                        <a href="{{ route('public.impact-areas.show', $area['slug']) }}">{{ $area['name'] }}</a>
+                    </h3>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        {{ $area['summary'] }}
+                    </p>
+
+                    {{-- Cakupan Ringkas --}}
+                    <div class="flex flex-wrap gap-1.5 mb-6">
+                        @foreach(array_slice($area['scopes'], 0, 3) as $scope)
+                            <span class="px-2.5 py-1 rounded-md bg-[#F6F8F5] text-slate-600 text-[11px] font-medium border border-slate-200/60">
+                                {{ $scope }}
+                            </span>
+                        @endforeach
+                    </div>
                 </div>
 
-                {{-- Body --}}
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors leading-snug mb-2">
-                            <a href="{{ route('public.impact-areas.show', $pilar->slug) }}">{{ $pilar->name }}</a>
-                        </h3>
-                        <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-5">
-                            {{ $pilar->description }}
-                        </p>
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                        @if($metric)
-                        <div class="min-w-0">
-                            <span class="block text-sm font-bold text-[#144D29] leading-tight">{{ $metric['stat'] }}</span>
-                            <span class="block text-xs text-slate-500 truncate">{{ $metric['label'] }}</span>
-                        </div>
-                        @else
-                        <span class="text-xs text-slate-500 font-medium">{{ count($pilar->example_programs ?? []) }} Inisiatif</span>
-                        @endif
-
-                        <a href="{{ route('public.impact-areas.show', $pilar->slug) }}"
-                           class="inline-flex items-center gap-1 text-sm font-semibold text-[#144D29] hover:text-[#0D381E] shrink-0 group/link">
-                            <span>Detail</span>
-                            <svg class="w-4 h-4 group-hover/link:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                        </a>
-                    </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <a href="{{ route('public.impact-areas.show', $area['slug']) }}"
+                       class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#144D29] hover:text-[#0D381E] group/link">
+                        <span>Explore programs</span>
+                        <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
                 </div>
             </article>
             @endforeach
         </div>
-
-        {{-- ========================================================================= --}}
-        {{-- PETA PERSEBARAN PROGRAM & KEGIATAN (SATELIT REALISTIS)                    --}}
-        {{-- ========================================================================= --}}
-        @include('public.components.pillar-program-map')
 
     </div>
 </section>
