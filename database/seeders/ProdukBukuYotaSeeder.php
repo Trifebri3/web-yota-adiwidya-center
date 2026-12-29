@@ -1,0 +1,297 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\DocPublication;
+use App\Models\SocialProduct;
+use Carbon\Carbon;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Schema;
+
+class ProdukBukuYotaSeeder extends Seeder
+{
+    public function run(): void
+    {
+        // =====================================================================
+        // 1. 9 PRODUK & SOLUSI RESMI YOTA (/innovation)
+        // =====================================================================
+        if (Schema::hasTable('social_products')) {
+            $products = [
+                [
+                    'slug' => 'robot-edukasi-yota',
+                    'category' => 'Educational Products',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'Robot Edukasi YOTA',
+                        'en' => 'YOTA Educational Robot',
+                    ],
+                    'description' => [
+                        'id' => 'Perangkat robotik edukatif ramah pemula yang dirancang YOTA untuk mengenalkan logika pemrograman, elektronika dasar, dan kreativitas STEM kepada anak-anak, santri, dan pelajar sekolah.',
+                        'en' => 'Beginner-friendly educational robotics kit designed by YOTA to introduce programming logic, basic electronics, and STEM creativity to students and youth.',
+                    ],
+                    'features' => [
+                        'id' => 'Desain modular mudah dirakit, kompatibel dengan mikrokontroler edukasi, dilengkapi modul pembelajaran interaktif dan skenario tantangan kelas.',
+                        'en' => 'Modular easy-to-assemble kit, compatible with educational microcontrollers, paired with interactive learning modules and classroom challenges.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Meningkatkan literasi teknologi sejak dini di sekolah, pesantren, dan ruang belajar komunitas desa binaan.',
+                        'en' => 'Builds early technology literacy across schools, Islamic boarding schools, and rural community learning spaces.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'early-warning-system-yota',
+                    'category' => 'Technology & Innovation',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'Early Warning System (EWS) YOTA',
+                        'en' => 'YOTA Early Warning System (EWS)',
+                    ],
+                    'description' => [
+                        'id' => 'Sistem peringatan dini kebencanaan berbasis sensor IoT untuk memantau potensi banjir, pergerakan tanah, dan kondisi lingkungan kritis secara real-time di wilayah rawan bencana.',
+                        'en' => 'IoT sensor-based disaster early warning system providing real-time monitoring for floods, landslides, and critical environmental hazards in vulnerable communities.',
+                    ],
+                    'features' => [
+                        'id' => 'Sensor deteksi ketinggian air & lingkungan, transmisi data nirkabel jarak jauh (LoRa/WiFi), notifikasi alarm otomatis, dan integrasi dasbor pemantauan.',
+                        'en' => 'Water-level and environmental hazard sensors, long-range wireless telemetry (LoRa/WiFi), automated alert alarms, and monitoring dashboard integration.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Memberikan waktu respons evakuasi lebih cepat bagi masyarakat desa, sekolah, dan relawan tangguh bencana.',
+                        'en' => 'Provides crucial early evacuation lead time for rural communities, schools, and local disaster response teams.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'aiot-pertanian-regeneratif',
+                    'category' => 'Technology & Innovation',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'AIoT Pertanian Regeneratif',
+                        'en' => 'Regenerative Agriculture AIoT',
+                    ],
+                    'description' => [
+                        'id' => 'Integrasi kecerdasan buatan (AI) dan Internet of Things (IoT) untuk mendukung praktik pertanian regeneratif yang memulihkan kesuburan tanah, menghemat air, dan meningkatkan ketahanan hasil panen.',
+                        'en' => 'Integration of Artificial Intelligence (AI) and IoT to support regenerative farming practices that restore soil health, conserve water, and strengthen crop resilience.',
+                    ],
+                    'features' => [
+                        'id' => 'Pemantauan kesehatan tanah & mikroklimat real-time, analitik rekomendasi budidaya berbasis AI, dan pencatatan kondisi lahan berkelanjutan.',
+                        'en' => 'Real-time soil and microclimate sensing, AI-assisted cultivation recommendations, and sustainable land health tracking.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Membantu petani dan kelompok tani mengambil keputusan budidaya presisi sekaligus menjaga kelestarian ekosistem lahan.',
+                        'en' => 'Empowers farmers and cooperatives with precision insights while regenerating local agricultural ecosystems.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'chatbot-yota',
+                    'category' => 'Digital Platforms',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'Chatbot YOTA',
+                        'en' => 'YOTA AI Chatbot',
+                    ],
+                    'description' => [
+                        'id' => 'Asisten percakapan cerdas berbasis AI yang dikembangkan YOTA untuk membantu akses cepat informasi program, edukasi kebencanaan, pendampingan belajar, dan layanan komunitas 24/7.',
+                        'en' => 'AI-powered conversational assistant developed by YOTA for 24/7 access to program information, disaster preparedness guidance, learning support, and community services.',
+                    ],
+                    'features' => [
+                        'id' => 'Respons interaktif bahasa Indonesia, basis pengetahuan terkurasi YOTA, dapat diintegrasikan ke website dan kanal pesan komunitas.',
+                        'en' => 'Interactive Indonesian/English responses, curated YOTA knowledge base, and seamless integration across web and community messaging channels.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Mempercepat layanan informasi publik, edukasi mandiri, dan pendampingan masyarakat tanpa batas waktu.',
+                        'en' => 'Accelerates public information access, self-guided learning, and continuous community assistance.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'alat-peraga-mitigasi-bencana',
+                    'category' => 'Educational Products',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'Alat Peraga Mitigasi Bencana',
+                        'en' => 'Disaster Mitigation Simulation Kit',
+                    ],
+                    'description' => [
+                        'id' => 'Perangkat peraga fisik dan media simulasi interaktif untuk memvisualisasikan mekanisme terjadinya bencana serta langkah penyelamatan diri yang aman bagi anak-anak dan masyarakat.',
+                        'en' => 'Physical demonstration models and interactive simulation props designed to visualize disaster mechanisms and safe evacuation practices for children and communities.',
+                    ],
+                    'features' => [
+                        'id' => 'Model peraga visual interaktif, aman digunakan di ruang kelas, dilengkapi skenario simulasi gempa, banjir, dan kebakaran.',
+                        'en' => 'Interactive classroom-safe visual models complete with earthquake, flood, and fire preparedness simulation scenarios.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Membuat pembelajaran mitigasi bencana lebih konkret, mudah dipahami anak usia dini hingga remaja, dan aplikatif saat darurat.',
+                        'en' => 'Makes disaster preparedness tangible, engaging for children and youth, and practical during real emergencies.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'aplikasi-edukasi-kebencanaan',
+                    'category' => 'Digital Platforms',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'Aplikasi Edukasi Kebencanaan',
+                        'en' => 'Disaster Education Mobile & Web App',
+                    ],
+                    'description' => [
+                        'id' => 'Aplikasi digital interaktif berisi modul kesiapsiagaan bencana, kuis tanggap darurat, panduan tas siaga, dan simulasi keselamatan untuk anak, keluarga, dan sekolah.',
+                        'en' => 'Interactive digital application featuring disaster preparedness modules, emergency quizzes, go-bag checklists, and family/school safety simulations.',
+                    ],
+                    'features' => [
+                        'id' => 'Materi visual ramah anak, latihan skenario darurat interaktif, daftar periksa kesiapsiagaan keluarga, dan akses ringan di perangkat seluler.',
+                        'en' => 'Child-friendly visual modules, interactive emergency drills, family readiness checklists, and lightweight mobile-first access.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Memperluas jangkauan literasi kebencanaan secara digital bagi sekolah, guru, orang tua, dan relawan di seluruh Indonesia.',
+                        'en' => 'Scales digital disaster literacy across schools, teachers, families, and volunteers nationwide.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'yota-e-learning',
+                    'category' => 'Digital Platforms',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'E-Learning YOTA (YOTA EDU)',
+                        'en' => 'YOTA E-Learning Platform (YOTA EDU)',
+                    ],
+                    'description' => [
+                        'id' => 'Platform pembelajaran digital terpadu ekosistem YOTA yang menyediakan Short Course, Self Learning, Course terstruktur, dan Learning Class bersertifikat untuk pemuda, relawan, dan masyarakat umum.',
+                        'en' => 'Integrated digital learning platform of the YOTA ecosystem offering Short Courses, Self Learning, structured Courses, and certified Learning Classes for youth, volunteers, and the public.',
+                    ],
+                    'features' => [
+                        'id' => 'Learning Path modular, evaluasi & tugas terpadu, pendampingan fasilitator, sertifikat digital terverifikasi, dan Single Sign-On YOTA ID.',
+                        'en' => 'Modular Learning Paths, integrated assessments, facilitator mentoring, verifiable digital certificates, and YOTA ID Single Sign-On.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Membuka akses pembelajaran berkualitas lintas wilayah serta menghubungkan peningkatan kompetensi dengan kontribusi aksi nyata.',
+                        'en' => 'Expands equitable access to quality learning across regions while linking competencies to real-world community impact.',
+                    ],
+                    'external_link' => 'https://edu.siyota.or.id',
+                ],
+                [
+                    'slug' => 'biotag',
+                    'category' => 'Technology & Innovation',
+                    'banner_image' => 'kegiatan-yota/biotag/1.jpg',
+                    'name' => [
+                        'id' => 'BioTag — Penanda & Monitoring Pohon Digital',
+                        'en' => 'BioTag — Digital Tree Tagging & Monitoring',
+                    ],
+                    'description' => [
+                        'id' => 'BioTag adalah solusi penandaan pohon berbasis identitas digital (QR/ID unik) yang dikembangkan YOTA untuk memantau pertumbuhan, kesehatan, dan keberlangsungan hidup pohon pasca-penanaman secara transparan.',
+                        'en' => 'BioTag is a digital tree-tagging and conservation monitoring solution developed by YOTA to transparently track tree species, survival, and growth after planting.',
+                    ],
+                    'features' => [
+                        'id' => 'Penanda fisik tahan cuaca dengan kode unik, pencatatan spesies & tanggal tanam, pelacakan riwayat perawatan, serta integrasi pelaporan konservasi YOTA.',
+                        'en' => 'Weather-resistant physical tree tags with unique IDs, species & planting logs, maintenance tracking, and YOTA conservation reporting integration.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Meningkatkan akuntabilitas program reboisasi, memudahkan pemantauan kelompok tani hutan & relawan, serta menjadi media edukasi keanekaragaman hayati bagi masyarakat.',
+                        'en' => 'Improves reforestation accountability, simplifies monitoring for forest farmer groups and volunteers, and serves as an interactive biodiversity education tool.',
+                    ],
+                    'external_link' => null,
+                ],
+                [
+                    'slug' => 'smart-farming-yota',
+                    'category' => 'Technology & Innovation',
+                    'banner_image' => '',
+                    'name' => [
+                        'id' => 'Smart Farming YOTA',
+                        'en' => 'YOTA Smart Farming System',
+                    ],
+                    'description' => [
+                        'id' => 'Solusi pertanian cerdas berbasis sensor (SoilSense, WaterSense, dan otomasi irigasi) untuk membantu petani memantau kelembapan tanah, kualitas air, dan efisiensi pengelolaan lahan secara praktis.',
+                        'en' => 'Sensor-driven smart agriculture suite (SoilSense, WaterSense, and automated irrigation) helping farmers monitor soil moisture, water quality, and field efficiency.',
+                    ],
+                    'features' => [
+                        'id' => 'Sensor kelembapan tanah & pH, pemantauan ketersediaan air, otomasi penyiraman terjadwal, serta antarmuka monitoring ramah petani.',
+                        'en' => 'Soil moisture & pH sensing, water monitoring, scheduled irrigation automation, and farmer-friendly monitoring dashboards.',
+                    ],
+                    'benefits' => [
+                        'id' => 'Menghemat penggunaan air dan tenaga, menekan risiko gagal panen, serta mendorong modernisasi pertanian desa.',
+                        'en' => 'Reduces water and labor waste, mitigates crop failure risks, and accelerates rural agricultural modernization.',
+                    ],
+                    'external_link' => null,
+                ],
+            ];
+
+            foreach ($products as $p) {
+                SocialProduct::updateOrCreate(
+                    ['slug' => $p['slug']],
+                    [
+                        'category' => $p['category'],
+                        'banner_image' => $p['banner_image'],
+                        'name' => $p['name'],
+                        'description' => $p['description'],
+                        'features' => $p['features'],
+                        'benefits' => $p['benefits'],
+                        'external_link' => $p['external_link'],
+                        'is_active' => true,
+                        'published_by' => 'Yota Adiwidya Center · Products & Solutions',
+                    ]
+                );
+            }
+        }
+
+        // =====================================================================
+        // 2. 4 BUKU RESMI YOTA (/doc-center — kategori: buku)
+        // =====================================================================
+        if (Schema::hasTable('doc_publications')) {
+            $books = [
+                [
+                    'slug' => 'buku-hccd-human-centered-community-development',
+                    'title' => [
+                        'id' => 'HCCD (Human-Centered Community Development)',
+                        'en' => 'HCCD (Human-Centered Community Development)',
+                    ],
+                    'description' => 'Panduan metodologi pengembangan komunitas berpusat pada manusia (Human-Centered Community Development) yang menjadi landasan perancangan program partisipatif Yayasan Yota Wujudkan Asa.',
+                    'published_at' => Carbon::parse('2026-01-15'),
+                ],
+                [
+                    'slug' => 'buku-generasi-resilience',
+                    'title' => [
+                        'id' => 'Buku Generasi Resilience',
+                        'en' => 'Resilient Generation Book',
+                    ],
+                    'description' => 'Buku penguatan kapasitas dan kepemimpinan generasi muda dalam membangun ketangguhan sosial, ekologis, dan inovasi berkelanjutan dari akar rumput.',
+                    'published_at' => Carbon::parse('2025-11-10'),
+                ],
+                [
+                    'slug' => 'buku-anak-menanam-tanpa-tanah',
+                    'title' => [
+                        'id' => 'Buku Anak: Menanam Tanpa Tanah',
+                        'en' => 'Children’s Book: Growing Plants Without Soil',
+                    ],
+                    'description' => 'Buku bacaan edukatif ramah anak yang memperkenalkan teknik bercocok tanam modern tanpa tanah (hidroponik & media alternatif) dengan ilustrasi dan bahasa yang mudah dipahami.',
+                    'published_at' => Carbon::parse('2025-07-01'),
+                ],
+                [
+                    'slug' => 'buku-anak-yota-siaga-bencana',
+                    'title' => [
+                        'id' => 'Buku Anak: YOTA Siaga Bencana',
+                        'en' => 'Children’s Book: YOTA Disaster Preparedness',
+                    ],
+                    'description' => 'Buku edukasi keselamatan dan kesiapsiagaan bencana untuk anak usia sekolah dasar yang mengajarkan langkah perlindungan diri saat menghadapi gempa, banjir, dan situasi darurat secara ceria.',
+                    'published_at' => Carbon::parse('2026-02-01'),
+                ],
+            ];
+
+            foreach ($books as $b) {
+                DocPublication::updateOrCreate(
+                    ['slug' => $b['slug']],
+                    [
+                        'title' => $b['title'],
+                        'category' => 'buku',
+                        'description' => $b['description'],
+                        'cover_image' => '',
+                        'pdf_path' => '#',
+                        'published_at' => $b['published_at'],
+                        'is_verified' => true,
+                    ]
+                );
+            }
+        }
+    }
+}
