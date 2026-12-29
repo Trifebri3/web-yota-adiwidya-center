@@ -30,16 +30,25 @@
         $fallbackImg = asset('image/foto1.jpg');
         $imgUrl = $fallbackImg;
 
-        if (!empty($slide->image_url)) {
-            $imgUrl = $slide->image_url;
-        } elseif (!empty($slide->image)) {
-            $raw = ltrim((string) $slide->image, '/');
-            if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
-                $imgUrl = $raw;
-            } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($raw)) {
-                $imgUrl = asset('storage/' . $raw);
-            } elseif (file_exists(public_path($raw))) {
-                $imgUrl = asset($raw);
+        $rawPath = !empty($slide->image) ? ltrim((string) $slide->image, '/') : '';
+
+        if ($rawPath !== '') {
+            if (str_starts_with($rawPath, 'http://') || str_starts_with($rawPath, 'https://')) {
+                $imgUrl = $rawPath;
+            } elseif (\Illuminate\Support\Facades\Storage::disk('public')->exists($rawPath)) {
+                $imgUrl = asset('storage/' . $rawPath);
+            } elseif (file_exists(public_path($rawPath))) {
+                $imgUrl = asset($rawPath);
+            }
+        } elseif (!empty($slide->image_url)) {
+            $candidate = (string) $slide->image_url;
+            if (str_contains($candidate, '/storage/')) {
+                $rel = ltrim(explode('/storage/', $candidate, 2)[1] ?? '', '/');
+                if ($rel !== '' && \Illuminate\Support\Facades\Storage::disk('public')->exists($rel)) {
+                    $imgUrl = $candidate;
+                }
+            } else {
+                $imgUrl = $candidate;
             }
         }
 
@@ -112,23 +121,25 @@
                 :class="active === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'"
             >
                 {{-- Full-bleed Photo --}}
-                <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute inset-0 overflow-hidden bg-[#082414]">
                     <img
                         :src="slide.image"
                         :alt="slide.title"
                         :fetchpriority="index === 0 ? 'high' : 'auto'"
                         :loading="index === 0 ? 'eager' : 'lazy'"
                         decoding="async"
-                        onerror="this.onerror=null;this.src='{{ asset('image/bg.jpg') }}';"
+                        data-no-mascot-fallback="1"
+                        onerror="this.onerror=null;this.src='{{ asset('image/foto1.jpg') }}';"
                         class="w-full h-full object-cover object-center"
                         width="1920"
                         height="800"
                     />
                 </div>
 
-                {{-- Deep Forest Green Editorial Scrim --}}
-                <div class="absolute inset-0 bg-gradient-to-r from-[#082414]/92 via-[#0D381E]/72 to-[#0D381E]/25"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-[#082414]/80 via-transparent to-transparent"></div>
+                {{-- High-Contrast Adaptive Forest Green Scrim (Teks putih selalu tajam di atas foto terang maupun gelap) --}}
+                <div class="absolute inset-0 bg-[#071E11]/45"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#071E11]/95 via-[#0B2C19]/85 to-[#0D381E]/35"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#071E11]/90 via-transparent to-[#071E11]/30"></div>
 
                 {{-- Content --}}
                 <div class="relative h-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col justify-center py-20 z-20">

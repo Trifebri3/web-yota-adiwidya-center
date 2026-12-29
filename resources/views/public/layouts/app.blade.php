@@ -181,7 +181,7 @@
         (function () {
             const fallbackUrl = @json(asset('noimage.svg'));
             function applyFallback(img) {
-                if (!img || img.dataset.yotaFallbackApplied) return;
+                if (!img || img.dataset.yotaFallbackApplied || img.dataset.noMascotFallback) return;
                 img.dataset.yotaFallbackApplied = '1';
                 img.src = fallbackUrl;
                 img.classList.remove('object-cover');
