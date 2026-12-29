@@ -27,7 +27,7 @@
     }
 
     $slidesArray = $heroSlidesList->map(function($slide) {
-        $fallbackImg = asset('image/foto1.jpg');
+        $fallbackImg = asset('image/hero-cap-2026.jpg');
         $imgUrl = $fallbackImg;
 
         $rawPath = !empty($slide->image) ? ltrim((string) $slide->image, '/') : '';
@@ -129,7 +129,7 @@
                         :loading="index === 0 ? 'eager' : 'lazy'"
                         decoding="async"
                         data-no-mascot-fallback="1"
-                        onerror="this.onerror=null;this.src='{{ asset('image/foto1.jpg') }}';"
+                        onerror="this.onerror=null;this.src='{{ asset('image/hero-cap-2026.jpg') }}';"
                         class="w-full h-full object-cover object-center"
                         width="1920"
                         height="800"

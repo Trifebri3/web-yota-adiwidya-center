@@ -21,6 +21,33 @@ class KegiatanYotaSeeder extends Seeder
 
         $activities = [
             [
+                'slug' => 'collaborative-action-program-2026',
+                'title_id' => 'Collaborative Action Program 2026: Menjaga yang Sudah Tumbuh di Desa Purbayani',
+                'title_en' => 'Collaborative Action Program 2026: Sustaining Growth in Purbayani Village',
+                'area_codes' => ['01', '02', '03'],
+                'area_label' => 'Youth Development',
+                'pub_type' => 'berita_resmi',
+                'status' => 'ongoing',
+                'date' => '2026-04-12',
+                'end_date' => '2026-12-31',
+                'location_name' => 'Desa Purbayani, Kec. Caringin, Kab. Garut, Jawa Barat',
+                'province' => 'Jawa Barat',
+                'city' => 'Kab. Garut',
+                'detail_address' => 'Desa Purbayani, Kecamatan Caringin, Kabupaten Garut, Jawa Barat',
+                'coordinates' => '-7.5150, 107.4795',
+                'quota_total' => 100,
+                'quota_used' => 65,
+                'photos' => 3,
+                'target_id' => 'Pemerintah Desa Purbayani, pemuda lokal, kelompok pengelola sampah, dan relawan CAP 2026',
+                'target_en' => 'Purbayani Village Government, local youth, waste management groups, and CAP 2026 volunteers',
+                'method_id' => 'Serah terima program kolaboratif, peningkatan kapasitas pengelolaan sampah desa, pendampingan masyarakat pesisir, dan inkubasi relawan muda.',
+                'method_en' => 'Collaborative program handover, village waste management capacity building, coastal community mentoring, and youth volunteer incubation.',
+                'goal_id' => 'Menguatkan keberlanjutan pengelolaan sampah dan pemberdayaan masyarakat Desa Purbayani, Kecamatan Caringin, Kabupaten Garut melalui serah terima program dan peningkatan kapasitas kolaboratif bertema Menjaga yang Sudah Tumbuh.',
+                'goal_en' => 'Strengthening sustainable village waste management and community empowerment in Purbayani, Caringin, Garut through program handover and capacity building under the theme Sustaining What Has Grown.',
+                'article_id' => '<p>Yayasan Yota Wujudkan Asa bersama <strong>PT Yota Inovasi Nusantara</strong> dan <strong>Pemerintah Desa Purbayani</strong> resmi menggelar rangkaian <strong>Collaborative Action Program (CAP) 2026</strong> bertema <strong><em>"Menjaga yang Sudah Tumbuh"</em></strong> di Desa Purbayani, Kecamatan Caringin, Kabupaten Garut, Jawa Barat.</p><p>Kegiatan ini mencakup <strong>serah terima dokumen program</strong> secara resmi bersama Pemerintah Desa Purbayani dan unsur Babinsa TNI AD setempat, dilanjutkan dengan sesi <strong>peningkatan kapasitas pengelolaan sampah desa</strong> yang melibatkan perangkat desa, tokoh masyarakat, kelompok pengelola sampah lokal, serta relawan muda YOTA.</p><p>Melalui pendekatan kolaboratif yang memadukan semangat pemuda, kearifan warga pesisir Garut selatan, dan tata kelola program berkelanjutan, CAP 2026 dirancang agar inisiatif lingkungan yang telah dirintis terus bertumbuh dan dikelola secara mandiri oleh masyarakat Desa Purbayani.</p>',
+                'article_en' => '<p>Yayasan Yota Wujudkan Asa together with <strong>PT Yota Inovasi Nusantara</strong> and the <strong>Purbayani Village Government</strong> officially carried out <strong>Collaborative Action Program (CAP) 2026</strong> themed <strong><em>"Menjaga yang Sudah Tumbuh"</em></strong> in Purbayani Village, Caringin, Garut Regency, West Java.</p><p>The milestone featured the formal program handover with village leadership and local Babinsa representatives, alongside a community waste management capacity-building workshop uniting local residents and young YOTA fellows.</p>',
+            ],
+            [
                 'slug' => 'green-journey-edu-adventure-2024',
                 'title_id' => 'Green Journey Edu Adventure 2024: Aksi Konservasi & Edukasi di Cisewu',
                 'title_en' => 'Green Journey Edu Adventure 2024: Conservation & Education in Cisewu',
@@ -498,6 +525,13 @@ class KegiatanYotaSeeder extends Seeder
                             'order' => $galleryOrder++,
                         ]
                     );
+                }
+        // Update HeroSlide lama jika file gambarnya tidak ada di storage agar memakai foto resmi CAP 2026
+        if (Schema::hasTable('hero_slides')) {
+            foreach (\App\Models\HeroSlide::all() as $slide) {
+                $raw = ltrim((string) ($slide->image ?? ''), '/');
+                if ($raw === '' || !\Illuminate\Support\Facades\Storage::disk('public')->exists($raw)) {
+                    $slide->update(['image' => 'kegiatan-yota/collaborative-action-program-2026/1.jpg']);
                 }
             }
         }
