@@ -10,6 +10,9 @@
 {{-- 1. HERO EDITORIAL + BUILDING RESILIENCE FROM THE GROUND UP --}}
 @include('public.components.hero-pertamina-slider')
 
+{{-- 1B. PROMO KEGIATAN: YOTA JAGA BENCANA ANAK 2026 (SEGERA OPEN RECRUITMENT) --}}
+@include('public.components.yota-jaga-bencana-banner')
+
 {{-- 2. WHAT WE DO — SIX PROGRAM AREAS (ENAM BIDANG PROGRAM UTAMA) --}}
 @include('public.partials.impact-areas')
 

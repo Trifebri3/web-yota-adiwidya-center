@@ -491,6 +491,45 @@ class ProdukBukuYotaSeeder extends Seeder
                     'comments_count' => 0,
                 ]
             );
+
+            Publication::updateOrCreate(
+                ['slug' => 'yota-jaga-bencana-anak-2026-hadir-segera-open-recruitment-yuk-ikuti'],
+                [
+                    'type' => 'bencana',
+                    'title' => [
+                        'id' => 'YOTA Jaga Bencana Anak 2026 Hadir! Segera Open Recruitment Relawan & Kolaborator — Yuk Ikuti!',
+                        'en' => 'YOTA Jaga Bencana Anak 2026 Is Here! Volunteer & Collaborator Open Recruitment Coming Soon — Join Us!',
+                    ],
+                    'description' => [
+                        'id' => 'Program unggulan YOTA Jaga Bencana Anak 2026 resmi hadir membawa edukasi kesiapsiagaan bencana ramah anak, board game SAVIORA, robot edukasi, alat peraga mitigasi, dan simulasi sekolah. Segera Open Recruitment relawan muda — yuk ikuti melalui YOTA Hub!',
+                        'en' => 'YOTA Jaga Bencana Anak 2026 launches child-friendly disaster preparedness education featuring the SAVIORA board game, educational robotics, mitigation kits, and school emergency drills. Open recruitment for youth volunteers opens soon via YOTA Hub!',
+                    ],
+                    'content' => [
+                        'id' => '<p><strong>Bandung, 2026</strong> — Kabar gembira bagi seluruh generasi muda, pendidik, dan pegiat kemanusiaan di Indonesia! <strong>Yayasan Yota Wujudkan Asa (Yota Adiwidya Center)</strong> secara resmi menghadirkan program unggulan <strong>YOTA Jaga Bencana Anak 2026</strong> di bawah bidang strategis <strong>Disaster Resilience</strong>.</p>'
+                            . '<p>Berangkat dari kenyataan bahwa anak-anak merupakan salah satu kelompok paling rentan saat terjadi bencana alam seperti banjir, gempa bumi, dan cuaca ekstrem, <strong>YOTA Jaga Bencana Anak 2026</strong> dirancang khusus agar edukasi keselamatan bencana menjadi <strong>menyenangkan, mudah dipahami, dan aplikatif</strong> di lingkungan sekolah maupun keluarga.</p>'
+                            . '<h3>Apa Saja yang Hadir di YOTA Jaga Bencana Anak 2026?</h3>'
+                            . '<ul>'
+                            . '<li><strong>Edukasi Interaktif &amp; Buku Anak YOTA Siaga Bencana:</strong> Pembelajaran langkah perlindungan diri saat darurat dengan bahasa ramah anak.</li>'
+                            . '<li><strong>Permainan Edukatif &amp; Board Game SAVIORA:</strong> Bermain sambil belajar strategi evakuasi, pemetaan risiko, dan kerja sama tim menghadapi bencana.</li>'
+                            . '<li><strong>Robot Edukasi, Alat Peraga Mitigasi &amp; Early Warning System (EWS):</strong> Pengenalan teknologi peringatan dini dan simulasi tanggap darurat secara langsung bersama siswa dan guru.</li>'
+                            . '<li><strong>Simulasi Evakuasi Sekolah &amp; Komunitas:</strong> Latihan terpadu bersama relawan, guru, orang tua, dan pemangku kepentingan daerah.</li>'
+                            . '</ul>'
+                            . '<h3>Segera Open Recruitment — Yuk Ikuti!</h3>'
+                            . '<p>Dalam waktu dekat, YOTA akan segera membuka <strong>Open Recruitment Relawan &amp; Kolaborator YOTA Jaga Bencana Anak 2026</strong> untuk mahasiswa, pemuda, fasilitator edukasi anak, tim kreatif &amp; dokumentasi, serta relawan teknologi kebencanaan.</p>'
+                            . '<p>Jangan sampai terlewat! Segera siapkan akun Anda di <strong><a href="https://hub.siyota.or.id" target="_blank" rel="noopener">YOTA Hub (hub.siyota.or.id)</a></strong> dan pantau terus pembaruan resmi di <strong>siyota.or.id</strong> untuk jadwal pendaftaran, persyaratan, serta rangkaian pembekalan relawan. Mari bergerak bersama melindungi masa depan anak-anak Indonesia!</p>',
+                        'en' => '<p><strong>Bandung, 2026</strong> — <strong>Yayasan Yota Wujudkan Asa (Yota Adiwidya Center)</strong> proudly presents <strong>YOTA Jaga Bencana Anak 2026</strong> under our <strong>Disaster Resilience</strong> program area—bringing joyful, hands-on disaster preparedness to elementary schools and families.</p>'
+                            . '<p>Combining the <strong>SAVIORA disaster-education board game</strong>, illustrated children’s books, educational robotics, early warning prototypes, and school evacuation drills, the initiative equips children with lifelong safety skills.</p>'
+                            . '<p><strong>Open Recruitment Coming Soon!</strong> Youth volunteers, child-education facilitators, creative storytellers, and tech mentors are invited to pre-register via <strong><a href="https://hub.siyota.or.id" target="_blank" rel="noopener">YOTA Hub (hub.siyota.or.id)</a></strong>.</p>',
+                    ],
+                    'banner' => 'products/boardgames/saviora.jpg',
+                    'author' => 'Tim Redaksi & Program YOTA',
+                    'published_at' => Carbon::now()->addMinutes(5),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
         }
 
         if (Schema::hasTable('galleries')) {
