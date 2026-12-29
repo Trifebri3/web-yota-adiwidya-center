@@ -92,7 +92,7 @@ class KegiatanYotaSeeder extends Seeder
                 'coordinates' => '-7.2278, 107.9087',
                 'quota_total' => 40,
                 'quota_used' => 25,
-                'photos' => 4,
+                'photos' => 9,
                 'target_id' => 'Petani lokal, kelompok tani aren dan kopi, serta tim riset lapangan di Kabupaten Garut',
                 'target_en' => 'Local farmers, aren and coffee farming groups, and field researchers in Garut Regency',
                 'method_id' => 'Pemetaan lahan agroforestri aren-kopi, pengukuran parameter tanah real-time dengan sensor IoT portabel YOTA, dan pendampingan budidaya regeneratif.',
