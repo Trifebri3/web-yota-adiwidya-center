@@ -1,32 +1,28 @@
-<footer class="bg-[#052c24] text-slate-300 pt-16 pb-12 font-['Plus_Jakarta_Sans'] border-t-4 border-[#BEF264] relative overflow-hidden" role="contentinfo">
+<footer class="bg-[#0D381E] text-slate-300 pt-16 pb-12 font-['Plus_Jakarta_Sans'] border-t-4 border-[#BEF264] relative overflow-hidden" role="contentinfo">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
 
-        {{-- Baris Atas: Logo, Deskripsi Organisasi & Newsletter --}}
+        {{-- Baris Atas: Logo Putih Resmi YOTA, Deskripsi & Buletin --}}
         <div class="grid lg:grid-cols-12 gap-10 items-center mb-12 pb-12 border-b border-white/10">
             <div class="lg:col-span-5">
-                <a href="/" class="text-2xl font-black tracking-tight text-white uppercase inline-block">
-                    SIYOTA<span class="text-[#BEF264]">.</span>ORG
+                <a href="/" class="inline-flex items-center gap-3.5 group">
+                    <img src="{{ asset('image/logo.png') }}" alt="Yota Adiwidya Center" class="h-10 w-auto brightness-0 invert" width="145" height="40">
+                    <div class="border-l border-white/20 pl-3.5">
+                        <span class="block text-sm font-bold tracking-wide text-white">SIYOTA.OR.ID</span>
+                        <span class="block text-[11px] text-[#BEF264] font-medium">Yayasan Yota Wujudkan Asa</span>
+                    </div>
                 </a>
-                <div class="mt-2 flex items-center gap-2">
-                    <span class="px-2.5 py-0.5 bg-white/10 rounded-full text-[9px] font-black text-[#BEF264] uppercase tracking-wider border border-white/10">
-                        NGO / Yayasan Resmi
-                    </span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                        Yayasan Yota Wujudkan Asa
-                    </span>
-                </div>
-                <p class="mt-4 text-slate-300 leading-relaxed text-xs md:text-sm font-normal max-w-md">
-                    Lembaga sosial nasional nirlaba yang berfokus pada 6 pilar strategis: pemberdayaan pemuda, ketahanan komunitas, konservasi lingkungan, inovasi sains & teknologi, mitigasi bencana, serta diseminasi pengetahuan terbuka di Indonesia.
+                <p class="mt-5 text-slate-300/90 leading-relaxed text-sm font-normal max-w-md">
+                    Organisasi nirlaba nasional yang berfokus pada pengembangan pemuda, pemberdayaan komunitas, konservasi lingkungan, inovasi sains &amp; teknologi, ketahanan bencana, serta publikasi pengetahuan terbuka.
                 </p>
             </div>
 
             <div class="lg:col-span-7">
-                <div class="bg-white/5 p-6 md:p-8 rounded-3xl border border-white/10 backdrop-blur-sm flex flex-col md:flex-row items-center gap-6">
+                <div class="bg-white/5 p-6 md:p-7 rounded-2xl border border-white/10 flex flex-col md:flex-row items-center gap-5">
                     <div class="flex-shrink-0 text-left w-full md:w-auto">
-                        <h3 class="text-sm font-black text-white uppercase tracking-wider mb-1">Kabar Dampak & Buletin</h3>
-                        <p class="text-xs text-slate-400">Dapatkan rilis program, riset, dan peluang kerelawanan berkala.</p>
+                        <h3 class="text-base font-semibold text-white mb-1">Kabar Dampak &amp; Buletin</h3>
+                        <p class="text-xs text-slate-300/80">Dapatkan rilis program, riset, dan peluang kolaborasi berkala.</p>
                     </div>
-                    <form action="#" method="POST" class="flex w-full gap-2" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan buletin kabar dampak SIYOTA!');">
+                    <form action="#" method="POST" class="flex w-full gap-2.5" onsubmit="event.preventDefault(); alert('Terima kasih telah berlangganan buletin kabar dampak SIYOTA!');">
                         @csrf
                         <input type="email"
                                name="subscriber_email"
@@ -34,9 +30,9 @@
                                autocomplete="email"
                                placeholder="Alamat email Anda..."
                                aria-label="Alamat email untuk berlangganan buletin"
-                               class="flex-1 bg-black/30 border border-white/15 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#BEF264] transition-all">
+                               class="flex-1 bg-black/25 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#BEF264] transition-all">
                         <button type="submit"
-                                class="bg-[#BEF264] hover:bg-white text-[#052c24] font-black px-6 py-3 rounded-xl transition-all duration-300 uppercase tracking-wider text-[11px] shrink-0">
+                                class="bg-[#BEF264] hover:bg-white text-[#0D381E] font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 text-sm shrink-0">
                             Langganan
                         </button>
                     </form>
@@ -44,70 +40,70 @@
             </div>
         </div>
 
-        {{-- Baris Tengah: Link Navigasi Lengkap & Rapi (Tanpa Dead Links) --}}
+        {{-- Baris Tengah: Link Navigasi Rapi --}}
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
 
-            {{-- Kolom 1: Profil Organisasi --}}
+            {{-- Kolom 1: Tentang Kami --}}
             <div>
-                <h4 class="text-white font-black mb-4 uppercase tracking-wider text-[10px] text-[#BEF264]">Tentang Kami</h4>
-                <ul class="space-y-2.5 text-xs font-semibold">
-                    <li><a href="{{ route('public.tentangkami.profil') }}" class="hover:text-[#BEF264] transition-colors">Profil Lembaga</a></li>
-                    <li><a href="{{ route('public.tentangkami.visi') }}" class="hover:text-[#BEF264] transition-colors">Visi & Misi</a></li>
-                    <li><a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-[#BEF264] transition-colors">Legalitas & Akreditasi</a></li>
-                    <li><a href="{{ route('public.tentangkami.sejarah') }}" class="hover:text-[#BEF264] transition-colors">Jejak Langkah</a></li>
-                    <li><a href="{{ route('public.team') }}" class="hover:text-[#BEF264] transition-colors">Struktur Tim</a></li>
+                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Tentang Kami</h4>
+                <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li><a href="{{ route('public.tentangkami.profil') }}" class="hover:text-white transition-colors">Profil Lembaga</a></li>
+                    <li><a href="{{ route('public.tentangkami.visi') }}" class="hover:text-white transition-colors">Visi &amp; Misi</a></li>
+                    <li><a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Legalitas &amp; Tata Kelola</a></li>
+                    <li><a href="{{ route('public.tentangkami.sejarah') }}" class="hover:text-white transition-colors">Jejak Langkah</a></li>
+                    <li><a href="{{ route('public.team') }}" class="hover:text-white transition-colors">Struktur Tim</a></li>
                 </ul>
             </div>
 
-            {{-- Kolom 2: 6 Pilar & Aksi --}}
+            {{-- Kolom 2: Program & Ekosistem --}}
             <div>
-                <h4 class="text-white font-black mb-4 uppercase tracking-wider text-[10px] text-[#BEF264]">Pilar & Aksi</h4>
-                <ul class="space-y-2.5 text-xs font-semibold">
-                    <li><a href="{{ route('public.impact-areas.index') }}" class="hover:text-[#BEF264] transition-colors">6 Pilar Strategis</a></li>
-                    <li><a href="{{ route('public.programs.index') }}" class="hover:text-[#BEF264] transition-colors">Katalog Program</a></li>
-                    <li><a href="{{ route('public.impact-areas.index') }}#sebaran-pilar" class="hover:text-[#BEF264] transition-colors">Peta Sebaran Geospasial</a></li>
-                    <li><a href="{{ route('public.impact.index') }}" class="hover:text-[#BEF264] transition-colors">Laporan Capaian Dampak</a></li>
-                    <li><a href="https://hub.siyota.or.id" target="_blank" class="hover:text-[#BEF264] transition-colors">YOTA Hub (Relawan) ↗</a></li>
+                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Program &amp; Ekosistem</h4>
+                <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li><a href="{{ route('public.programs.index') }}" class="hover:text-white transition-colors">Katalog Program</a></li>
+                    <li><a href="{{ route('public.impact-areas.index') }}" class="hover:text-white transition-colors">6 Pilar Strategis</a></li>
+                    <li><a href="{{ route('public.impact-areas.index') }}#sebaran-pilar" class="hover:text-white transition-colors">Peta Sebaran Program</a></li>
+                    <li><a href="https://hub.siyota.or.id" target="_blank" class="hover:text-white transition-colors">YOTA Hub (Relawan) ↗</a></li>
+                    <li><a href="https://edu.siyota.or.id" target="_blank" class="hover:text-white transition-colors">YOTA EDU (Belajar) ↗</a></li>
                 </ul>
             </div>
 
             {{-- Kolom 3: Publikasi & Riset --}}
             <div>
-                <h4 class="text-white font-black mb-4 uppercase tracking-wider text-[10px] text-[#BEF264]">Publikasi & Riset</h4>
-                <ul class="space-y-2.5 text-xs font-semibold">
-                    <li><a href="{{ route('public.docs.index') }}" class="hover:text-[#BEF264] transition-colors">Buku & Monograf</a></li>
-                    <li><a href="{{ route('public.kajianilmiah.index') }}" class="hover:text-[#BEF264] transition-colors">Kajian Ilmiah Terapan</a></li>
-                    <li><a href="{{ route('public.publications.index') }}" class="hover:text-[#BEF264] transition-colors">Berita & Pengumuman</a></li>
-                    <li><a href="{{ route('public.products.index') }}" class="hover:text-[#BEF264] transition-colors">Inovasi Produk Sosial</a></li>
-                    <li><a href="{{ route('public.gallery.index') }}" class="hover:text-[#BEF264] transition-colors">Dokumentasi Galeri</a></li>
+                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Publikasi &amp; Riset</h4>
+                <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li><a href="{{ route('public.publications.index') }}" class="hover:text-white transition-colors">Berita &amp; Pengumuman</a></li>
+                    <li><a href="{{ route('public.kajianilmiah.index') }}" class="hover:text-white transition-colors">Kajian Ilmiah Terapan</a></li>
+                    <li><a href="{{ route('public.docs.index') }}" class="hover:text-white transition-colors">Buku &amp; Monograf</a></li>
+                    <li><a href="{{ route('public.products.index') }}" class="hover:text-white transition-colors">Inovasi Produk Sosial</a></li>
+                    <li><a href="{{ route('public.gallery.index') }}" class="hover:text-white transition-colors">Galeri Dokumentasi</a></li>
                 </ul>
             </div>
 
-            {{-- Kolom 4: Kemitraan & Partisipasi --}}
+            {{-- Kolom 4: Kolaborasi --}}
             <div>
-                <h4 class="text-white font-black mb-4 uppercase tracking-wider text-[10px] text-[#BEF264]">Kolaborasi</h4>
-                <ul class="space-y-2.5 text-xs font-semibold">
-                    <li><a href="{{ route('public.campaign.index') }}" class="hover:text-[#BEF264] transition-colors">Dukungan & Donasi</a></li>
-                    <li><a href="{{ route('public.partners.index') }}" class="hover:text-[#BEF264] transition-colors">Mitra Lembaga & Kampus</a></li>
-                    <li><a href="{{ route('public.tentangkami.kontak') }}" class="hover:text-[#BEF264] transition-colors">Ajukan Kerja Sama</a></li>
-                    <li><a href="{{ route('public.reviews.index') }}" class="hover:text-[#BEF264] transition-colors">Testimoni & Suara Mitra</a></li>
+                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Kolaborasi</h4>
+                <ul class="space-y-2.5 text-sm text-slate-300">
+                    <li><a href="{{ route('public.campaign.index') }}" class="hover:text-white transition-colors">Dukungan &amp; Donasi</a></li>
+                    <li><a href="{{ route('public.partners.index') }}" class="hover:text-white transition-colors">Mitra Strategis</a></li>
+                    <li><a href="{{ route('public.tentangkami.kontak') }}" class="hover:text-white transition-colors">Ajukan Kerja Sama</a></li>
+                    <li><a href="{{ route('public.reviews.index') }}" class="hover:text-white transition-colors">Testimoni Mitra</a></li>
                 </ul>
             </div>
 
-            {{-- Kolom 5: Kontak Resmi Organisasi --}}
+            {{-- Kolom 5: Sekretariat --}}
             <div class="col-span-2 md:col-span-4 lg:col-span-1">
-                <h4 class="text-white font-black mb-4 uppercase tracking-wider text-[10px] text-[#BEF264]">Sekretariat</h4>
-                <div class="text-xs space-y-2.5 leading-relaxed text-slate-300">
-                    <p class="font-normal">
-                        <strong class="text-white block font-bold">Kantor Pusat:</strong>
+                <h4 class="font-semibold mb-4 text-xs uppercase tracking-[0.15em] text-[#BEF264]">Sekretariat</h4>
+                <div class="text-sm space-y-2.5 leading-relaxed text-slate-300">
+                    <p>
+                        <strong class="text-white block font-semibold">Kantor Pusat</strong>
                         Bandung, Jawa Barat, Indonesia
                     </p>
                     <p>
-                        <strong class="text-white block font-bold">Email:</strong>
+                        <strong class="text-white block font-semibold">Email</strong>
                         <a href="mailto:hello@siyota.or.id" class="hover:text-[#BEF264] transition-colors">hello@siyota.or.id</a>
                     </p>
                     <p>
-                        <strong class="text-white block font-bold">Telepon/WA:</strong>
+                        <strong class="text-white block font-semibold">Telepon / WA</strong>
                         <a href="https://wa.me/6285117713303" target="_blank" class="hover:text-[#BEF264] transition-colors">+62 851-1771-3303</a>
                     </p>
                 </div>
@@ -115,36 +111,34 @@
 
         </div>
 
-        {{-- Baris Bawah: Copyright & Jejaring Media Sosial Resmi --}}
+        {{-- Baris Bawah: Copyright & Media Sosial --}}
         <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
             <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                <p class="text-xs text-slate-400 font-medium">
+                <p class="text-xs text-slate-400">
                     &copy; {{ date('Y') }} Yayasan Yota Wujudkan Asa. Seluruh Hak Cipta Dilindungi.
                 </p>
-                <div class="flex items-center gap-4 text-xs font-semibold text-slate-400">
+                <div class="flex items-center gap-3 text-xs text-slate-400">
                     <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Kebijakan Privasi</a>
                     <span>•</span>
-                    <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                    <a href="{{ route('public.tentangkami.legalitas') }}" class="hover:text-white transition-colors">Syarat &amp; Ketentuan</a>
                 </div>
             </div>
 
-            {{-- Social Media Icons --}}
-            <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-slate-400">Ikuti Kami:</span>
+            <div class="flex items-center gap-2.5">
                 <a href="https://www.linkedin.com/company/yota-adiwidya-center" target="_blank" rel="noopener noreferrer"
                    aria-label="LinkedIn Yayasan Yota Wujudkan Asa"
-                   class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-slate-300 hover:bg-[#BEF264] hover:text-[#052c24] transition-all border border-white/10">
-                    <span class="text-xs font-black">in</span>
+                   class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#BEF264] hover:text-[#0D381E] transition-all text-xs font-bold">
+                    in
                 </a>
                 <a href="https://www.instagram.com/yota.center" target="_blank" rel="noopener noreferrer"
                    aria-label="Instagram Yayasan Yota Wujudkan Asa"
-                   class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-slate-300 hover:bg-[#BEF264] hover:text-[#052c24] transition-all border border-white/10">
-                    <span class="text-xs font-black">ig</span>
+                   class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#BEF264] hover:text-[#0D381E] transition-all text-xs font-bold">
+                    ig
                 </a>
                 <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer"
                    aria-label="YOTA Hub Platform"
-                   class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-slate-300 hover:bg-[#BEF264] hover:text-[#052c24] transition-all border border-white/10">
-                    <span class="text-xs font-black">hub</span>
+                   class="px-3.5 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#BEF264] hover:text-[#0D381E] transition-all text-xs font-semibold">
+                    YOTA Hub ↗
                 </a>
             </div>
         </div>

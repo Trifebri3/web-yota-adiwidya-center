@@ -333,15 +333,14 @@
         {{-- Section Header --}}
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
             <div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[#064e3b] text-[10px] font-black uppercase tracking-[0.25em] mb-2.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span>HIERARKI GEOSPASIAL & AKSI NASIONAL</span>
-                </div>
-                <h3 class="text-2xl md:text-4xl font-black text-[#052c24] tracking-tight uppercase leading-none">
-                    Peta Persebaran Program <span class="text-slate-400 font-serif italic lowercase">provinsi, kab/kota & titik aksi.</span>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#144D29] mb-2">
+                    Peta Aksi Lapangan
+                </p>
+                <h3 class="text-2xl md:text-3xl font-bold text-[#0D381E] tracking-tight leading-tight">
+                    Persebaran Program &amp; Kegiatan YOTA
                 </h3>
-                <p class="text-xs md:text-sm text-slate-500 max-w-2xl mt-2 font-normal">
-                    Jelajahi sebaran titik program berdasarkan klaster Provinsi, Kabupaten/Kota, hingga detail lokasi aksi. Dilengkapi sistem anti-tabrakan otomatis.
+                <p class="text-sm text-slate-600 max-w-2xl mt-2 font-normal">
+                    Klik titik lokasi atau pilih program di bawah untuk melihat detail kegiatan dan wilayah pelaksanaannya.
                 </p>
             </div>
 

@@ -1,6 +1,6 @@
 @extends('public.layouts.app')
 
-@section('title', 'Yayasan Yota Wujudkan Asa | SIYOTA.org — Inisiatif Berkelanjutan 6 Pilar')
+@section('title', 'Yayasan Yota Wujudkan Asa | SIYOTA.or.id — Inisiatif Berkelanjutan 6 Pilar')
 @section('seo_title', 'Yayasan Yota Wujudkan Asa (SIYOTA) — Ketahanan Peradaban & 6 Pilar Aksi')
 @section('seo_description', 'Yayasan Yota Wujudkan Asa adalah organisasi nirlaba nasional yang berfokus pada 6 pilar strategis: Youth Development, Community Empowerment, Environmental Conservation, Innovation & Research, Disaster Resilience, dan Knowledge & Publication.')
 @section('og_image', asset('image/og-share.jpg'))
