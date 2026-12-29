@@ -58,26 +58,93 @@
             </div>
         </div>
 
-        <!-- Program & Dokumentasi Lapangan: Horizontal di HP, Grid di Tablet/Desktop -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 md:gap-6">
-            @foreach($osProjects as $project)
-                @foreach($project['programs'] ?? [] as $program)
-                    <article class="rounded-2xl bg-white border border-slate-200/70 overflow-hidden shadow-xs flex flex-row sm:flex-col justify-between">
-                        <div class="flex flex-row sm:flex-col flex-1 min-w-0">
-                            <div class="relative w-24 sm:w-full sm:h-44 shrink-0 bg-emerald-950/10">
+        <!-- Program & Dokumentasi Lapangan: Maksimal 3 per Slide (Slideshow) + Tombol Lihat Selengkapnya -->
+        @php
+            $flatOsPrograms = [];
+            foreach ($osProjects as $proj) {
+                foreach (($proj['programs'] ?? []) as $prog) {
+                    $flatOsPrograms[] = [
+                        'project_code' => $proj['code'] ?? '',
+                        'code' => $prog['code'] ?? '',
+                        'name' => $prog['name'] ?? '',
+                        'description' => $prog['description'] ?? '',
+                        'status' => $prog['status'] ?? 'Aktif',
+                        'progress_percent' => (float) ($prog['progress_percent'] ?? 0),
+                        'photo_url' => $prog['photo_url'] ?? null,
+                        'date_label' => $prog['end_date'] ?? ($prog['start_date'] ?? ''),
+                    ];
+                }
+            }
+            $totalOsPrograms = count($flatOsPrograms);
+            $osSlides = array_chunk($flatOsPrograms, 3);
+            $totalSlides = count($osSlides);
+        @endphp
+
+        @if($totalOsPrograms > 0)
+        <div x-data="{
+                slide: 0,
+                total: {{ $totalSlides }},
+                timer: null,
+                next() { this.slide = (this.slide + 1) % this.total; },
+                prev() { this.slide = (this.slide - 1 + this.total) % this.total; },
+                start() { if (this.total > 1) { this.timer = setInterval(() => this.next(), 6500); } },
+                stop() { if (this.timer) { clearInterval(this.timer); this.timer = null; } }
+             }"
+             x-init="start()"
+             @mouseenter="stop()"
+             @mouseleave="start()"
+             class="space-y-4">
+
+            {{-- Controls Bar --}}
+            <div class="flex items-center justify-between gap-3">
+                <p class="text-xs font-semibold text-slate-600">
+                    Menampilkan <span class="text-[#144D29] font-bold">3</span> dari <span class="text-[#0D381E] font-bold">{{ $totalOsPrograms }}</span> program aktif
+                </p>
+                @if($totalSlides > 1)
+                <div class="flex items-center gap-2">
+                    <button type="button" @click="prev()" aria-label="Slide sebelumnya"
+                            class="w-8 h-8 rounded-full bg-white border border-slate-200 hover:border-[#144D29] text-[#0D381E] flex items-center justify-center shadow-xs transition">
+                        ←
+                    </button>
+                    <div class="flex items-center gap-1.5">
+                        @for($i = 0; $i < $totalSlides; $i++)
+                            <button type="button" @click="slide = {{ $i }}"
+                                    :class="slide === {{ $i }} ? 'w-5 bg-[#144D29]' : 'w-2 bg-slate-300'"
+                                    class="h-2 rounded-full transition-all"
+                                    aria-label="Slide {{ $i + 1 }}"></button>
+                        @endfor
+                    </div>
+                    <button type="button" @click="next()" aria-label="Slide berikutnya"
+                            class="w-8 h-8 rounded-full bg-white border border-slate-200 hover:border-[#144D29] text-[#0D381E] flex items-center justify-center shadow-xs transition">
+                        →
+                    </button>
+                </div>
+                @endif
+            </div>
+
+            {{-- Slides (Max 3 Cards per Slide) --}}
+            @foreach($osSlides as $slideIdx => $slideItems)
+            <div x-show="slide === {{ $slideIdx }}"
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0 translate-y-1"
+                 x-transition:enter-end="opacity-100 translate-y-0"
+                 @if($slideIdx > 0) style="display: none;" @endif
+                 class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
+                @foreach($slideItems as $program)
+                    <article class="rounded-2xl bg-white border border-slate-200/70 overflow-hidden shadow-xs flex flex-row md:flex-col justify-between">
+                        <div class="flex flex-row md:flex-col flex-1 min-w-0">
+                            <div class="relative w-24 sm:w-28 md:w-full md:h-40 shrink-0 bg-[#F2F5F0]">
                                 @if(!empty($program['photo_url']))
                                     <img src="{{ $program['photo_url'] }}" alt="{{ $program['name'] }}" class="w-full h-full object-cover" loading="lazy">
                                 @else
-                                    <div class="w-full h-full flex items-center justify-center text-[#144D29]/40 text-[10px] sm:text-xs font-semibold p-2 text-center">
-                                        {{ $project['code'] }}
-                                    </div>
+                                    <img src="{{ asset('noimage.svg') }}" alt="{{ $program['name'] }}" class="w-full h-full object-contain p-3" loading="lazy">
                                 @endif
-                                <span class="hidden sm:inline-block absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#144D29] text-white text-[11px] font-semibold">
+                                <span class="hidden md:inline-block absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#144D29] text-white text-[10px] font-semibold">
                                     {{ $program['code'] }}
                                 </span>
                             </div>
 
-                            <div class="p-3 sm:p-5 space-y-1.5 sm:space-y-2.5 flex-1 min-w-0">
+                            <div class="p-3 md:p-4 space-y-1.5 flex-1 min-w-0">
                                 <div class="flex items-center justify-between gap-2 text-[10px] sm:text-xs">
                                     <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-[#144D29] font-semibold truncate">
                                         {{ $program['status'] }}
@@ -86,29 +153,40 @@
                                         {{ $program['progress_percent'] }}%
                                     </span>
                                 </div>
-                                <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug line-clamp-2">{{ $program['name'] }}</h3>
-                                <p class="text-xs sm:text-sm text-slate-600 line-clamp-2 sm:line-clamp-3">{{ $program['description'] }}</p>
-                                <div class="sm:hidden pt-1">
+                                <h3 class="font-bold text-slate-900 text-xs sm:text-sm md:text-base leading-snug line-clamp-2">{{ $program['name'] }}</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-600 line-clamp-2">{{ $program['description'] }}</p>
+                                <div class="md:hidden pt-1">
                                     <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                                        <div class="h-full bg-[#144D29]" style="width: {{ min(100, (float) $program['progress_percent']) }}%"></div>
+                                        <div class="h-full bg-[#144D29]" style="width: {{ min(100, $program['progress_percent']) }}%"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="hidden sm:block px-5 pb-5 space-y-2">
-                            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                                <div class="h-full bg-[#144D29]" style="width: {{ min(100, (float) $program['progress_percent']) }}%"></div>
+                        <div class="hidden md:block px-4 pb-4 space-y-1.5">
+                            <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                                <div class="h-full bg-[#144D29]" style="width: {{ min(100, $program['progress_percent']) }}%"></div>
                             </div>
-                            <div class="flex items-center justify-between text-xs text-slate-500">
-                                <span>{{ $project['code'] }}</span>
-                                <span>{{ $program['end_date'] ?? $program['start_date'] ?? '' }}</span>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>{{ $program['project_code'] }}</span>
+                                <span>{{ $program['date_label'] }}</span>
                             </div>
                         </div>
                     </article>
                 @endforeach
+            </div>
             @endforeach
+
+            {{-- Footer CTA: Lihat Selengkapnya --}}
+            <div class="pt-1 flex justify-center">
+                <a href="{{ route('public.transparansi.index') }}"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#144D29] text-[#144D29] hover:text-white border border-[#144D29]/25 text-xs sm:text-sm font-semibold shadow-xs transition-all">
+                    <span>Lihat Selengkapnya ({{ $totalOsPrograms }} Program &amp; Dampak)</span>
+                    <span>→</span>
+                </a>
+            </div>
         </div>
+        @endif
 
         @if(!empty($osImpacts))
             <div class="rounded-2xl bg-white p-6 border border-slate-200/70 space-y-3">
