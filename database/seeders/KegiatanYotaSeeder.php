@@ -526,6 +526,9 @@ class KegiatanYotaSeeder extends Seeder
                         ]
                     );
                 }
+            }
+        }
+
         // Update HeroSlide lama jika file gambarnya tidak ada di storage agar memakai foto resmi CAP 2026
         if (Schema::hasTable('hero_slides')) {
             foreach (\App\Models\HeroSlide::all() as $slide) {
