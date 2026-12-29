@@ -354,9 +354,68 @@ class ProdukBukuYotaSeeder extends Seeder
                     'comments_count' => 0,
                 ]
             );
+
+            Publication::updateOrCreate(
+                ['slug' => 'tim-pemuda-collaborative-action-2026-juara-2-expo-kkn-uin-bandung-2026'],
+                [
+                    'type' => 'berita_resmi',
+                    'title' => [
+                        'id' => 'Tim Pemuda Collaborative Action Program 2026 Raih Juara 2 pada Ekspose Hasil KKN UIN Bandung 2026',
+                        'en' => 'Collaborative Action Program 2026 Youth Team Wins 2nd Place at UIN Bandung KKN Expo 2026',
+                    ],
+                    'description' => [
+                        'id' => 'Kelompok pemuda pelaksana Collaborative Action Program (CAP) Desa Purbayani 2026 bersama YOTA Adiwidya Center berhasil meraih Juara 2 pada ajang Ekspose Hasil KKN 2026 LP2M UIN Sunan Gunung Djati Bandung.',
+                        'en' => 'The Collaborative Action Program (CAP) Desa Purbayani 2026 youth team supported by YOTA Adiwidya Center won 2nd Place at the 2026 KKN Results Expo hosted by LP2M UIN Sunan Gunung Djati Bandung.',
+                    ],
+                    'content' => [
+                        'id' => '<p>Prestasi membanggakan diraih oleh kelompok pemuda pelaksana <strong>Collaborative Action Program (CAP) Desa Purbayani 2026</strong> binaan <strong>Yayasan Yota Wujudkan Asa (YOTA Adiwidya Center)</strong>. Tim berhasil menyabet penghargaan <strong>Juara 2</strong> dalam ajang <strong>Ekspose Hasil KKN 2026</strong> bertema <em>“Mengekspose Hasil KKN Inovatif Berbasis Ekoteologi Menebar Rahmatan Lil Alamin”</em> yang diselenggarakan oleh <strong>LP2M Universitas Islam Negeri Sunan Gunung Djati Bandung</strong> di Aula Anwar Musaddad, Kampus 1 UIN SGD Bandung.</p><p>Di stan pameran Ekspose Hasil KKN 2026, tim memamerkan beragam luaran nyata hasil kolaborasi mahasiswa, masyarakat Desa Purbayani, dan ekosistem YOTA—mulai dari panduan metodologi <strong>HCCD (<em>Human-Centered Community Development</em>)</strong>, inisiatif <strong><em>Digital Village, Stronger Local Economy</em></strong>, prototipe <strong>pengolahan sampah organik berbasis budidaya maggot & ekonomi sirkular</strong>, maket desa, hingga <strong>portal digital interaktif Desa Purbayani</strong>.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6"><figure class="overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/cap-2026-juara2-expo-kkn-2.jpg" alt="Stan pameran Collaborative Action Program 2026 menampilkan buku HCCD, Digital Village, dan budidaya maggot" class="w-full h-72 object-cover" loading="lazy"></figure><figure class="overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/cap-2026-juara2-expo-kkn-3.jpg" alt="Presentasi karya inovasi dan platform digital Collaborative Action Program 2026 di Expo KKN UIN Bandung" class="w-full h-72 object-cover" loading="lazy"></figure></div><p>Capaian Juara 2 ini menjadi pengakuan atas kuatnya kolaborasi lintas elemen antara generasi muda, kampus, dan masyarakat desa dalam menghadirkan program pengabdian yang berdampak nyata, terukur, dan berkelanjutan.</p>',
+                        'en' => '<p>A proud milestone was achieved by the youth delegation of the <strong>Collaborative Action Program (CAP) Desa Purbayani 2026</strong>, supported by <strong>Yayasan Yota Wujudkan Asa (YOTA Adiwidya Center)</strong>, winning <strong>2nd Place</strong> at the <strong>2026 KKN Results Expo</strong> hosted by <strong>LP2M UIN Sunan Gunung Djati Bandung</strong> at Aula Anwar Musaddad.</p><p>At the exhibition booth, the team showcased concrete grassroots outcomes—including the <strong>HCCD (Human-Centered Community Development)</strong> handbook, the <strong>Digital Village, Stronger Local Economy</strong> initiative, a <strong>circular organic waste & maggot bioconversion</strong> showcase, village models, and the Desa Purbayani digital platform.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6"><figure class="overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/cap-2026-juara2-expo-kkn-2.jpg" alt="CAP 2026 exhibition booth displaying HCCD handbook, Digital Village, and maggot bioconversion" class="w-full h-72 object-cover" loading="lazy"></figure><figure class="overflow-hidden rounded-2xl border border-slate-200"><img src="/storage/omc/banners/cap-2026-juara2-expo-kkn-3.jpg" alt="CAP 2026 booth presentation at UIN Bandung KKN Expo 2026" class="w-full h-72 object-cover" loading="lazy"></figure></div>',
+                    ],
+                    'banner' => 'omc/banners/cap-2026-juara2-expo-kkn-1.jpg',
+                    'author' => 'Tim Redaksi YOTA',
+                    'published_at' => Carbon::now()->addMinute(),
+                    'is_verified' => true,
+                    'views' => 0,
+                    'shares' => 0,
+                    'comments_count' => 0,
+                ]
+            );
         }
 
         if (Schema::hasTable('galleries')) {
+            Gallery::updateOrCreate(
+                ['slug' => 'cap-2026-juara-2-expo-kkn-uin-bandung-1'],
+                [
+                    'title' => 'Juara 2 Ekspose Hasil KKN UIN Bandung 2026 — Tim Pemuda Collaborative Action Program 2026',
+                    'image' => 'omc/banners/cap-2026-juara2-expo-kkn-1.jpg',
+                    'category' => 'Youth Development',
+                    'description' => 'Kelompok pemuda Collaborative Action Program Desa Purbayani 2026 meraih Juara 2 di Ekspose Hasil KKN 2026 LP2M UIN Sunan Gunung Djati Bandung.',
+                    'is_active' => true,
+                    'order' => 1,
+                ]
+            );
+            Gallery::updateOrCreate(
+                ['slug' => 'cap-2026-juara-2-expo-kkn-uin-bandung-2'],
+                [
+                    'title' => 'Booth Pameran Collaborative Action Program 2026 — HCCD, Digital Village & Maggot',
+                    'image' => 'omc/banners/cap-2026-juara2-expo-kkn-2.jpg',
+                    'category' => 'Youth Development',
+                    'description' => 'Tampilan karya buku HCCD, infografis Digital Village, maket desa, dan budidaya maggot tim CAP 2026 di Expo KKN UIN Bandung.',
+                    'is_active' => true,
+                    'order' => 2,
+                ]
+            );
+            Gallery::updateOrCreate(
+                ['slug' => 'cap-2026-juara-2-expo-kkn-uin-bandung-3'],
+                [
+                    'title' => 'Showcase Platform Digital & Inovasi Desa Purbayani di Ekspose KKN UIN Bandung 2026',
+                    'image' => 'omc/banners/cap-2026-juara2-expo-kkn-3.jpg',
+                    'category' => 'Youth Development',
+                    'description' => 'Tim Collaborative Action Program 2026 mempresentasikan ekosistem digital desa dan publikasi HCCD kepada pengunjung Expo KKN UIN Bandung.',
+                    'is_active' => true,
+                    'order' => 3,
+                ]
+            );
             Gallery::updateOrCreate(
                 ['slug' => 'tri-febriansah-finalis-generaz-berbakti-bca-2026'],
                 [
