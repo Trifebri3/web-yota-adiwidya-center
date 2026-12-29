@@ -198,7 +198,7 @@ class ProdukBukuYotaSeeder extends Seeder
                 [
                     'slug' => 'smart-farming-yota',
                     'category' => 'Technology & Innovation',
-                    'banner_image' => '',
+                    'banner_image' => 'kegiatan-yota/smart-hidroponik-pesantren/2.jpg',
                     'name' => [
                         'id' => 'Smart Farming YOTA',
                         'en' => 'YOTA Smart Farming System',
