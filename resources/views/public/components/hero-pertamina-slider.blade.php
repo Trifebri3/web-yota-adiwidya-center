@@ -200,7 +200,7 @@
 {{-- ========================================================================= --}}
 {{-- INSTITUTIONAL MISSION & IMPACT SNAPSHOT (GAYA CERAH + IDENTITAS YOTA)     --}}
 {{-- ========================================================================= --}}
-<section class="bg-[#F6F8F5] border-b border-slate-200/80 py-14 lg:py-16 font-['Plus_Jakarta_Sans']">
+<section class="bg-white/75 backdrop-blur-sm border-b border-slate-200/60 py-14 lg:py-16 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6">

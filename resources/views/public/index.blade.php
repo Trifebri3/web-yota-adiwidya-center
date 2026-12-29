@@ -7,59 +7,25 @@
 
 @section('content')
 
-{{-- ========================================================================= --}}
-{{-- 1. HERO SLIDER BERGAYA PERTAMINA FOUNDATION (ARTIKEL & INISIATIF UTAMA)    --}}
-{{-- ========================================================================= --}}
+{{-- 1. HERO EDITORIAL + RINGKASAN IDENTITAS & DAMPAK --}}
 @include('public.components.hero-pertamina-slider')
 
-{{-- ========================================================================= --}}
-{{-- 2. LIVE PROGRAM ACTIVE TRACKER (SUPER SIMPEL: GAMBAR, STATUS FASE, TOMBOL) --}}
-{{-- ========================================================================= --}}
+{{-- 2. PROGRAM & AKSI AKTIF BERJALAN --}}
 @include('public.components.active-programs-tracker')
 
-{{-- ========================================================================= --}}
-{{-- 2B. SINKRONISASI LIVE PROYEK, PROGRES & DAMPAK DARI os.siyota.or.id         --}}
-{{-- ========================================================================= --}}
+{{-- 3. SINKRONISASI LIVE PROYEK, PROGRES & DAMPAK DARI os.siyota.or.id --}}
 @include('public.components.yota-os-transparency-sync')
 
-{{-- ========================================================================= --}}
-{{-- 3. 6 PILAR STRATEGIS + PETA SEBARAN GEOSPASIAL + KILASAN ISU & SDGS METRIK --}}
-{{-- ========================================================================= --}}
+{{-- 4. 6 PILAR STRATEGIS + PETA SATELIT PERSEBARAN PROGRAM & KEGIATAN --}}
 @include('public.partials.impact-areas')
 
-{{-- ========================================================================= --}}
-{{-- 4. JALUR KOLABORASI STAKEHOLDER (HUMAN-CENTERED DESIGN / HCD USER PATHS)  --}}
-{{-- ========================================================================= --}}
-@include('public.components.stakeholder-journeys')
-
-{{-- ========================================================================= --}}
-{{-- 5. PUBLIKASI, BUKU & KAJIAN ILMIAH TERBUKA                                --}}
-{{-- ========================================================================= --}}
+{{-- 5. PUBLIKASI, KABAR TERBARU & KAJIAN ILMIAH --}}
 @include('public.partials.publikasi')
 
-{{-- ========================================================================= --}}
-{{-- 7. INOVASI SOSIAL TEPAT GUNA (COMPACT PORTFOLIO)                          --}}
-{{-- ========================================================================= --}}
-@include('public.partials.product')
+{{-- 6. JALUR KOLABORASI & PARTISIPASI STAKEHOLDER --}}
+@include('public.components.stakeholder-journeys')
 
-{{-- ========================================================================= --}}
-{{-- 8. INFORMASI FAKTUAL RESMI & FAQ (GENERATIVE ENGINE OPTIMIZATION / GEO)    --}}
-{{-- ========================================================================= --}}
-@include('public.components.geo-faq')
-
-{{-- ========================================================================= --}}
-{{-- 9. DUKUNGAN AKSI & KAMPANYE SOSIAL                                        --}}
-{{-- ========================================================================= --}}
-@include('public.partials.crowdfunding')
-
-{{-- ========================================================================= --}}
-{{-- 10. SUARA MITRA & TESTIMONI LAPANGAN                                      --}}
-{{-- ========================================================================= --}}
-@include('public.partials.review')
-
-{{-- ========================================================================= --}}
-{{-- 11. JEJARING MITRA STRATEGIS                                              --}}
-{{-- ========================================================================= --}}
+{{-- 7. JEJARING MITRA STRATEGIS --}}
 @include('public.partials.mitra')
 
 @endsection

@@ -26,7 +26,7 @@
 {{-- ========================================================================= --}}
 {{-- 6 PILAR STRATEGIS YOTA (EDITORIAL GRID ALA CERAH + IDENTITAS YOTA)        --}}
 {{-- ========================================================================= --}}
-<section class="py-20 lg:py-24 bg-[#F6F8F5] font-['Plus_Jakarta_Sans']" id="impact-areas">
+<section class="py-20 lg:py-24 bg-transparent font-['Plus_Jakarta_Sans']" id="impact-areas">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         {{-- Section Header --}}

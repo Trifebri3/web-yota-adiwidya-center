@@ -31,7 +31,7 @@
 {{-- ========================================================================= --}}
 {{-- PUBLIKASI, KABAR & KAJIAN ILMIAH (EDITORIAL MAGAZINE LAYOUT ALA CERAH)    --}}
 {{-- ========================================================================= --}}
-<section class="py-20 lg:py-24 bg-white border-y border-slate-200/80 font-['Plus_Jakarta_Sans']">
+<section class="py-20 lg:py-24 bg-white/75 backdrop-blur-sm border-y border-slate-200/60 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         {{-- Header --}}

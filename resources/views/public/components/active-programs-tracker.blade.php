@@ -46,7 +46,7 @@
 {{-- ========================================================================= --}}
 {{-- PROGRAM & AKSI AKTIF (EDITORIAL CARDS — BERSIH & TERBACA)                 --}}
 {{-- ========================================================================= --}}
-<section class="bg-white py-20 lg:py-24 border-b border-slate-200/80 font-['Plus_Jakarta_Sans']">
+<section class="bg-transparent py-20 lg:py-24 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
 
         {{-- Section Header --}}

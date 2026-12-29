@@ -8,7 +8,7 @@
 @endphp
 
 @if(!empty($osProjects))
-<section id="transparansi-yota-os" class="py-16 bg-[#F2F5F0]">
+<section id="transparansi-yota-os" class="py-20 bg-[#EFF4EE]/70 backdrop-blur-[2px]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <!-- Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">

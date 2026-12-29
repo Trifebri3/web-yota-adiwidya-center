@@ -152,7 +152,10 @@
     @stack('styles')
 </head>
 
-<body class="bg-[#FDFDFB] text-slate-900 flex flex-col min-h-screen antialiased selection:bg-lime-200 selection:text-green-950">
+<body class="bg-transparent text-slate-900 flex flex-col min-h-screen antialiased selection:bg-lime-200 selection:text-green-950 relative">
+
+    {{-- YOTA Animated Ambient Topographic & Botanical Backdrop --}}
+    @include('public.components.yota-ambient-graphics')
 
     {{-- Accessibility: Skip to Content Link --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-6 focus:py-3 focus:bg-[#052c24] focus:text-[#BEF264] focus:rounded-full focus:font-black focus:text-xs focus:uppercase focus:shadow-2xl focus:border-2 focus:border-lime-400">

@@ -10,7 +10,7 @@
     $lang = app()->getLocale();
 @endphp
 
-<section class="bg-[#FDFDFB] py-20 border-y border-slate-100 overflow-hidden font-['Plus_Jakarta_Sans']">
+<section class="bg-white/70 backdrop-blur-sm py-16 border-t border-slate-200/60 overflow-hidden font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12 text-center">
         <h2 class="text-[10px] font-black tracking-[0.5em] text-slate-400 uppercase">
             {{ $lang == 'id' ? 'Dipercaya oleh Institusi Global & Lokal' : 'Trusted by Global & Local Institutions' }}
