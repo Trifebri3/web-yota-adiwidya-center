@@ -84,28 +84,28 @@
         </div>
         @endif
 
-        {{-- Mobile: 2 Kolom Ringkas | Tablet: 2 Kolom | Desktop: 3 Kolom --}}
-        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+        {{-- Mobile: 2 Kolom Super Ringkas | Tablet: 2 Kolom | Desktop: 3 Kolom --}}
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 md:gap-6">
             @foreach($programAreas as $area)
-            <article class="group bg-white/90 backdrop-blur-sm rounded-2xl p-3.5 md:p-7 border border-slate-200/80 hover:border-[#144D29]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+            <article class="group bg-white/90 backdrop-blur-sm rounded-xl md:rounded-2xl p-3 md:p-7 border border-slate-200/80 hover:border-[#144D29]/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-2.5 md:mb-4">
-                        <span class="inline-flex items-center justify-center w-7 h-7 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-[#F2F5F0] text-[#144D29] font-mono text-[11px] md:text-xs font-bold group-hover:bg-[#144D29] group-hover:text-[#BEF264] transition-colors">
+                    <div class="flex items-center justify-between mb-2 md:mb-4">
+                        <span class="inline-flex items-center justify-center w-6 h-6 md:w-9 md:h-9 rounded-lg md:rounded-xl bg-[#F2F5F0] text-[#144D29] font-mono text-[10px] md:text-xs font-bold group-hover:bg-[#144D29] group-hover:text-[#BEF264] transition-colors">
                             {{ $area['code'] }}
                         </span>
-                        <span class="hidden sm:inline text-[11px] font-medium text-slate-400">Program Area</span>
+                        <span class="hidden md:inline text-[11px] font-medium text-slate-400">Program Area</span>
                     </div>
 
-                    <h3 class="text-sm sm:text-base md:text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors leading-snug mb-1.5 md:mb-2.5">
+                    <h3 class="text-[13px] sm:text-base md:text-lg font-bold text-[#0D381E] group-hover:text-[#144D29] transition-colors leading-snug mb-1 md:mb-2.5">
                         <a href="{{ route('public.impact-areas.show', $area['slug']) }}">{{ $area['name'] }}</a>
                     </h3>
 
-                    <p class="text-[11px] sm:text-xs md:text-sm text-slate-600 leading-relaxed line-clamp-3 md:line-clamp-none mb-3 md:mb-5">
+                    <p class="text-[11px] sm:text-xs md:text-sm text-slate-600 leading-snug md:leading-relaxed line-clamp-2 md:line-clamp-none mb-2.5 md:mb-5">
                         {{ $area['summary'] }}
                     </p>
 
-                    {{-- Cakupan Ringkas (Hidden di layar sangat kecil agar hemat ruang) --}}
-                    <div class="hidden sm:flex flex-wrap gap-1.5 mb-5">
+                    {{-- Cakupan Ringkas (Tampil di Tablet & Desktop) --}}
+                    <div class="hidden md:flex flex-wrap gap-1.5 mb-5">
                         @foreach(array_slice($area['scopes'], 0, 3) as $scope)
                             <span class="px-2.5 py-1 rounded-md bg-[#F6F8F5] text-slate-600 text-[11px] font-medium border border-slate-200/60">
                                 {{ $scope }}
@@ -114,9 +114,9 @@
                     </div>
                 </div>
 
-                <div class="pt-2.5 md:pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="pt-2 md:pt-4 border-t border-slate-100 flex items-center justify-between">
                     <a href="{{ route('public.impact-areas.show', $area['slug']) }}"
-                       class="inline-flex items-center gap-1 text-xs md:text-sm font-semibold text-[#144D29] hover:text-[#0D381E] group/link">
+                       class="inline-flex items-center gap-1 text-[11px] md:text-sm font-semibold text-[#144D29] hover:text-[#0D381E] group/link">
                         <span>Explore</span>
                         <svg class="w-4 h-4 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
