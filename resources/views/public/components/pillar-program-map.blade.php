@@ -403,23 +403,25 @@
 
             </div>
 
-            {{-- Baris 2: Filter Tombol Pilar (Horizontal Scroll) --}}
+            {{-- Baris 2: Daftar Cepat Program & Kegiatan (Klik untuk langsung fokus titik) --}}
+            @if($totalTitik > 0)
             <div class="pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto scrollbar-none select-none">
-                @foreach($pillarsMeta as $meta)
                 <button type="button"
-                        onclick="filterMapPillar('{{ $meta['code'] }}', this)"
-                        data-pillar="{{ $meta['code'] }}"
-                        class="pillar-filter-btn px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm border {{ $meta['code'] == 'ALL' ? 'bg-[#052c24] text-white border-[#052c24]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50' }}"
-                        data-color="{{ $meta['color'] }}">
-                    @if($meta['code'] != 'ALL')
-                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: {{ $meta['color'] }}"></span>
-                    @else
-                        <span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>
-                    @endif
-                    <span>{{ $meta['code'] == 'ALL' ? 'Semua Pilar' : 'Pilar ' . $meta['code'] . ' • ' . $meta['name'] }}</span>
+                        onclick="resetRegionFilters()"
+                        class="px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm border bg-[#052c24] text-white border-[#052c24]">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>
+                    <span>Semua Program &amp; Kegiatan ({{ $totalTitik }})</span>
+                </button>
+                @foreach($mapLocations as $loc)
+                <button type="button"
+                        onclick="selectLocationFromList({{ $loc['id'] }})"
+                        class="px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-all duration-200 flex items-center gap-2 whitespace-nowrap shadow-sm border bg-white text-slate-700 border-slate-200 hover:border-[#144D29] hover:text-[#144D29]">
+                    <span class="w-2 h-2 rounded-full bg-[#144D29] shrink-0"></span>
+                    <span class="max-w-[220px] truncate">{{ $loc['title'] }}</span>
                 </button>
                 @endforeach
             </div>
+            @endif
 
         </div>
 
@@ -453,17 +455,10 @@
                         </button>
                     </div>
 
-                    {{-- Map Legend & Cluster Hint (Bottom Left) --}}
-                    <div class="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2.5 rounded-2xl shadow-lg border border-slate-200 hidden sm:flex items-center gap-3">
-                        <span class="text-[9px] font-black uppercase tracking-wider text-slate-400">Pilar:</span>
-                        <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#0361a4]"><span class="w-2 h-2 rounded-full bg-[#0361a4]"></span> 01</span>
-                            <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#b8984b]"><span class="w-2 h-2 rounded-full bg-[#b8984b]"></span> 02</span>
-                            <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#34763d]"><span class="w-2 h-2 rounded-full bg-[#34763d]"></span> 03</span>
-                            <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#04717f]"><span class="w-2 h-2 rounded-full bg-[#04717f]"></span> 04</span>
-                            <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#8f2c2d]"><span class="w-2 h-2 rounded-full bg-[#8f2c2d]"></span> 05</span>
-                            <span class="inline-flex items-center gap-1 text-[9px] font-black text-[#55307f]"><span class="w-2 h-2 rounded-full bg-[#55307f]"></span> 06</span>
-                        </div>
+                    {{-- Map Legend Sederhana (Bottom Left) --}}
+                    <div class="absolute bottom-4 left-4 z-20 bg-white/95 backdrop-blur-md px-3.5 py-2 rounded-2xl shadow-lg border border-slate-200 hidden sm:flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#144D29] ring-2 ring-lime-400"></span>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#052c24]">Titik Program &amp; Kegiatan YOTA</span>
                     </div>
 
                 </div>
@@ -474,8 +469,8 @@
                     {{-- Active Highlight Card dengan Hierarki Wilayah --}}
                     <div id="activeLocationCard" class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm transition-all">
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span id="cardPillarBadge" class="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm" style="background-color: {{ $firstLoc['pillar_color'] ?? '#0361a4' }}">
-                                PILAR {{ $firstLoc['pillar_code'] ?? '01' }} • {{ $firstLoc['pillar_name'] ?? 'Youth Development' }}
+                            <span id="cardPillarBadge" class="px-2.5 py-1 rounded-lg text-[9px] font-black uppercase text-white shadow-sm bg-[#144D29]">
+                                PROGRAM &amp; KEGIATAN
                             </span>
                             <span id="cardStatusBadge" class="text-[9px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                                 {{ $firstLoc['status'] ?? 'Sedang Berjalan' }}
@@ -536,13 +531,13 @@
                                  data-city="{{ $loc['city'] }}"
                                  onclick="selectLocationFromList({{ $loc['id'] }})">
                                 <div class="flex items-center gap-2.5 min-w-0">
-                                    <span class="w-3 h-3 rounded-full shrink-0" style="background-color: {{ $loc['pillar_color'] }}"></span>
+                                    <span class="w-3 h-3 rounded-full shrink-0 bg-[#144D29] ring-2 ring-lime-300"></span>
                                     <div class="min-w-0">
                                         <div class="text-xs font-black text-[#052c24] truncate uppercase tracking-tight">
                                             {{ $loc['title'] }}
                                         </div>
                                         <div class="text-[10px] text-slate-400 font-medium truncate">
-                                            <span class="text-emerald-700 font-bold">{{ $loc['city'] }}</span>, {{ $loc['province'] }} • <span class="font-mono text-slate-500">Pilar {{ $loc['pillar_code'] }}</span>
+                                            <span class="text-emerald-700 font-bold">{{ $loc['city'] }}</span>, {{ $loc['province'] }}
                                         </div>
                                     </div>
                                 </div>
@@ -730,14 +725,14 @@
                     return;
                 }
 
-                // Custom Pin HTML dengan Label Pilar
+                // Custom Pin HTML Program & Kegiatan (Hijau YOTA Seragam)
                 const customIcon = L.divIcon({
                     className: 'yota-map-pin',
                     html: `
                         <div class="relative flex items-center justify-center">
-                            <span class="yota-pulse-wave" style="background-color: ${loc.pillar_color}"></span>
-                            <div class="yota-map-pin-inner" style="background-color: ${loc.pillar_color}">
-                                ${loc.pillar_code}
+                            <span class="yota-pulse-wave" style="background-color: #144D29"></span>
+                            <div class="yota-map-pin-inner" style="background-color: #144D29">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#BEF264" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                             </div>
                         </div>
                     `,
@@ -748,12 +743,12 @@
 
                 const marker = L.marker([loc.lat, loc.lng], { icon: customIcon });
 
-                // Popup Detail
+                // Popup Detail Program & Kegiatan
                 const popupContent = `
                     <div class="p-4 bg-white max-w-[270px] font-['Plus_Jakarta_Sans']">
                         <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase text-white" style="background-color: ${loc.pillar_color}">
-                                PILAR ${loc.pillar_code}
+                            <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase text-white bg-[#144D29]">
+                                PROGRAM &amp; KEGIATAN
                             </span>
                             <span class="text-[8px] font-black uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                                 ${loc.status}
@@ -813,8 +808,8 @@
             const cardActionBtn = document.getElementById('cardActionBtn');
 
             if (cardPillar) {
-                cardPillar.innerText = `PILAR ${loc.pillar_code} • ${loc.pillar_name}`;
-                cardPillar.style.backgroundColor = loc.pillar_color;
+                cardPillar.innerText = 'PROGRAM & KEGIATAN';
+                cardPillar.style.backgroundColor = '#144D29';
             }
             if (cardStatus) {
                 cardStatus.innerText = loc.status;
