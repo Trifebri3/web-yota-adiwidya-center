@@ -11,13 +11,13 @@ class YotaOsTransparencySyncTest extends TestCase
     public function test_siyota_fetches_and_renders_synced_projects_from_yota_os(): void
     {
         Cache::flush();
-        config()->set('yota_os.api_base_url', 'https://os.siyota.org');
+        config()->set('yota_os.api_base_url', 'https://os.siyota.or.id');
         config()->set('yota_os.api_key', 'sync-key-test');
 
         Http::fake([
-            'https://os.siyota.org/api/v1/public/transparency' => Http::response([
+            'https://os.siyota.or.id/api/v1/public/transparency' => Http::response([
                 'success' => true,
-                'source' => 'os.siyota.org',
+                'source' => 'os.siyota.or.id',
                 'data' => [
                     'summary' => [
                         'projects_count' => 1,

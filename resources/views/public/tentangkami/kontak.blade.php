@@ -12,7 +12,7 @@
           senderMessage: '',
           copied: false,
           copyEmail() {
-              navigator.clipboard.writeText('hello@siyota.org');
+              navigator.clipboard.writeText('hello@siyota.or.id');
               this.copied = true;
               setTimeout(() => this.copied = false, 2500);
           },
@@ -26,7 +26,7 @@
               const catTitle = categoryMap[this.selectedKemitraan] || 'Kemitraan Umum';
               const subject = encodeURIComponent(`[Inquiry Kemitraan] ${catTitle} - ${this.senderOrg || this.senderName || 'Mitra'}`);
               const body = encodeURIComponent(`Halo Tim Yayasan Yota Wujudkan Asa (SIYOTA.org),\n\nSaya ingin mengajukan inisiatif kolaborasi / pertanyaan kemitraan:\n\n- Kategori Kemitraan: ${catTitle}\n- Nama: ${this.senderName}\n- Lembaga / Komunitas: ${this.senderOrg}\n- Kontak Pengirim: ${this.senderEmail}\n\nPesan / Kebutuhan Kolaborasi:\n${this.senderMessage}\n\nTerima kasih.`);
-              window.location.href = `mailto:hello@siyota.org?subject=${subject}&body=${body}`;
+              window.location.href = `mailto:hello@siyota.or.id?subject=${subject}&body=${body}`;
           }
       }">
 
@@ -52,7 +52,7 @@
             {{-- LEFT COLUMN: DIRECT CONTACT DETAILS (5 Cols) --}}
             <div class="lg:col-span-5 space-y-4">
 
-                {{-- Primary Email Box (hello@siyota.org) --}}
+                {{-- Primary Email Box (hello@siyota.or.id) --}}
                 <div class="bg-[#052c24] text-white rounded-3xl p-6 sm:p-7 shadow-lg relative overflow-hidden">
                     <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-700/30 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -67,7 +67,7 @@
                         Surel Kemitraan & Informasi Umum
                     </h3>
                     <div class="text-xl sm:text-2xl font-black text-[#BEF264] font-mono tracking-tight mb-4 select-all">
-                        hello@siyota.org
+                        hello@siyota.or.id
                     </div>
 
                     <p class="text-xs text-slate-300 leading-relaxed font-normal mb-5">
@@ -75,7 +75,7 @@
                     </p>
 
                     <div class="flex flex-wrap gap-2">
-                        <a href="mailto:hello@siyota.org"
+                        <a href="mailto:hello@siyota.or.id"
                            class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-[#BEF264] hover:bg-white text-[#052c24] text-xs font-black uppercase tracking-wider text-center transition-all shadow-sm">
                             Kirim Email Sekarang →
                         </a>
@@ -132,7 +132,7 @@
                         <span class="block text-[10px] text-slate-400 font-black">LI</span>
                         <span class="text-[9px] font-black">LinkedIn</span>
                     </a>
-                    <a href="https://hub.siyota.org" target="_blank" class="py-2.5 px-2 bg-white rounded-2xl border border-slate-200/90 text-center hover:bg-slate-50 transition-all text-xs font-bold text-slate-700">
+                    <a href="https://hub.siyota.or.id" target="_blank" class="py-2.5 px-2 bg-white rounded-2xl border border-slate-200/90 text-center hover:bg-slate-50 transition-all text-xs font-bold text-slate-700">
                         <span class="block text-[10px] text-slate-400 font-black">HUB</span>
                         <span class="text-[9px] font-black">YOTA Hub</span>
                     </a>
@@ -237,7 +237,7 @@
                     <div class="pt-2">
                         <button type="submit"
                                 class="w-full py-3.5 px-6 rounded-2xl bg-[#052c24] text-[#BEF264] hover:bg-emerald-800 text-xs font-black uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 hover:scale-[1.01]">
-                            <span>Kirim Pengajuan Langsung ke hello@siyota.org</span>
+                            <span>Kirim Pengajuan Langsung ke hello@siyota.or.id</span>
                             <span>→</span>
                         </button>
                         <p class="text-[10px] text-slate-400 text-center mt-2 font-normal">

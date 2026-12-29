@@ -37,7 +37,7 @@
                         <div class="bg-white shadow-2xl border border-slate-100 rounded-[2rem] py-6">
                             <p class="px-8 py-2 text-[9px] font-black text-lime-600 tracking-[0.2em]">ORGANISASI</p>
                             <a href="#" class="block px-8 py-3 text-slate-600 hover:bg-slate-50 transition-colors">{{ __('header.program_sub.team') }}</a>
-                            <a href="https://hub.siyota.org" class="block px-8 py-3 text-slate-600 hover:bg-slate-50 transition-colors">{{ __('header.program_sub.volunteer') }}</a>
+                            <a href="https://hub.siyota.or.id" class="block px-8 py-3 text-slate-600 hover:bg-slate-50 transition-colors">{{ __('header.program_sub.volunteer') }}</a>
                             <div class="my-4 border-t border-slate-100"></div>
                             <p class="px-8 py-2 text-[9px] font-black text-lime-600 tracking-[0.2em]">AKSI NYATA</p>
                             <a href="{{ route('public.programs.index') }}" class="block px-8 py-3 text-slate-600 hover:bg-slate-50 transition-colors">{{ __('header.program_sub.list') }}</a>
@@ -125,7 +125,7 @@
                             <p class="text-[10px] font-black text-lime-600 uppercase tracking-widest mb-3">Organisasi</p>
                             <div class="space-y-4">
                                 <a href="#" class="block">{{ __('header.program_sub.team') }}</a>
-                                <a href="https://hub.siyota.org" class="block">{{ __('header.program_sub.volunteer') }}</a>
+                                <a href="https://hub.siyota.or.id" class="block">{{ __('header.program_sub.volunteer') }}</a>
                             </div>
                         </div>
                         <div>
@@ -167,7 +167,7 @@
 
                 <div class="bg-lime-50 p-8 rounded-[2.5rem] text-center">
                     <p class="text-xs font-black text-lime-700 uppercase tracking-[0.2em] mb-4">Mari Bergabung</p>
-                    <a href="https://hub.siyota.org" class="text-[#064e3b] font-black text-2xl underline underline-offset-8 decoration-lime-400 decoration-4 italic">Join Volunteer Hub</a>
+                    <a href="https://hub.siyota.or.id" class="text-[#064e3b] font-black text-2xl underline underline-offset-8 decoration-lime-400 decoration-4 italic">Join Volunteer Hub</a>
                 </div>
             </div>
         </div>

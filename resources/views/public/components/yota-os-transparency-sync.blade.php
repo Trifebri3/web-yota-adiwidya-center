@@ -14,7 +14,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#144D29] text-xs font-semibold uppercase tracking-wider">
-                    Sinkronisasi Langsung · os.siyota.org
+                    Sinkronisasi Langsung · os.siyota.or.id
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
                     Transparansi Proyek, Progres &amp; Dampak Lapangan
@@ -28,7 +28,7 @@
             </a>
         </div>
 
-        <!-- 3 KPI Cards (Matching os.siyota.org Portal Transparansi Publik) -->
+        <!-- 3 KPI Cards (Matching os.siyota.or.id Portal Transparansi Publik) -->
         <div class="grid sm:grid-cols-3 gap-4">
             <div class="rounded-2xl bg-white p-6 border border-slate-200/70 shadow-xs">
                 <p class="text-xs font-medium text-slate-500">Proyek &amp; Program Publik</p>

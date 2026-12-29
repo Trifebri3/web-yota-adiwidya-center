@@ -12,7 +12,7 @@ class YotaOsTransparencyClient
 
     /**
      * Fetch live whitelisted projects, programs, progress, GIS sites, carbon & verified impacts
-     * from os.siyota.org with resilient caching and safe fallback.
+     * from os.siyota.or.id with resilient caching and safe fallback.
      *
      * @return array<string, mixed>
      */
@@ -38,7 +38,7 @@ class YotaOsTransparencyClient
                     return $response->json('data') + ['connected' => true];
                 }
             } catch (Throwable) {
-                // Graceful fallback so siyota.org public website never breaks
+                // Graceful fallback so siyota.or.id public website never breaks
             }
 
             return $this->emptyFallback();

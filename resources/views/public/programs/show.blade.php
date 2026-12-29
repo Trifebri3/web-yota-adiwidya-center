@@ -180,7 +180,7 @@
                     <div class="space-y-4">
                         @if($program->status !== 'history')
                             @php
-                                $regLink = !empty($program->registration_link) ? $program->registration_link : 'https://hub.siyota.org';
+                                $regLink = !empty($program->registration_link) ? $program->registration_link : 'https://hub.siyota.or.id';
                             @endphp
                             <a href="{{ $regLink }}" target="_blank" class="w-full bg-[#052c24] text-[#BEF264] py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.25em] hover:bg-lime-500 hover:text-[#052c24] transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#052c24]/20 group">
                                 <span>{{ $program->has_donation ? 'Donasi Sekarang' : 'Daftar & Ikut Program' }}</span>

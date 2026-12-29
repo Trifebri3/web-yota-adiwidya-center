@@ -134,9 +134,9 @@
                 <span>← Kembali ke Warta Gerakan</span>
             </a>
 
-            <a href="mailto:hello@siyota.org?subject=[Tanggapan Warta] {{ urlencode($articleTitle) }}"
+            <a href="mailto:hello@siyota.or.id?subject=[Tanggapan Warta] {{ urlencode($articleTitle) }}"
                class="text-xs text-slate-500 hover:text-[#052c24] font-medium transition-colors">
-                Kirim tanggapan via <span class="font-bold underline text-emerald-700">hello@siyota.org</span>
+                Kirim tanggapan via <span class="font-bold underline text-emerald-700">hello@siyota.or.id</span>
             </a>
         </div>
 

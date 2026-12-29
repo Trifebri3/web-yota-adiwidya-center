@@ -138,7 +138,7 @@
                             : asset('image/default-cover.jpg');
                     @endphp
 
-                    <a href="https://siyota.org/cerita"
+                    <a href="https://siyota.or.id/cerita"
                        class="group rounded-[1.8rem] bg-gradient-to-br from-lime-50 to-white border border-lime-100 p-5 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden">
 
                         <div class="flex gap-4">

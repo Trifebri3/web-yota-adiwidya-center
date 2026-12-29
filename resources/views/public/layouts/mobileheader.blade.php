@@ -79,7 +79,7 @@
                     <a href="{{ route('public.programs.index') }}" class="block py-1.5 hover:text-emerald-700">Katalog Program Organisasi</a>
                     <a href="{{ route('public.impact-areas.index') }}#sebaran-pilar" class="block py-1.5 hover:text-emerald-700">Peta Sebaran Geospasial</a>
                     <a href="{{ route('public.impact.index') }}" class="block py-1.5 hover:text-emerald-700">Laporan Capaian Dampak</a>
-                    <a href="https://hub.siyota.org" target="_blank" class="block py-1.5 text-emerald-700">YOTA Hub (Portal Relawan) ↗</a>
+                    <a href="https://hub.siyota.or.id" target="_blank" class="block py-1.5 text-emerald-700">YOTA Hub (Portal Relawan) ↗</a>
                     <a href="{{ route('public.team') }}" class="block py-1.5 hover:text-emerald-700">Struktur Tim & Dewan</a>
                 </div>
             </div>

@@ -254,9 +254,9 @@
                     Kirimkan materi siaran pers, dokumentasi kegiatan lapangan, atau artikel opini Anda untuk dipublikasikan di kanal resmi Yayasan Yota Wujudkan Asa.
                 </p>
             </div>
-            <a href="mailto:hello@siyota.org?subject=[Rilis Pers/Cerita Lapangan] Pengajuan Publikasi YOTA"
+            <a href="mailto:hello@siyota.or.id?subject=[Rilis Pers/Cerita Lapangan] Pengajuan Publikasi YOTA"
                class="relative z-10 py-3 px-6 rounded-2xl bg-[#BEF264] hover:bg-white text-[#052c24] text-xs font-black uppercase tracking-wider transition-all shadow shrink-0">
-                Kirim via hello@siyota.org →
+                Kirim via hello@siyota.or.id →
             </a>
         </div>
 

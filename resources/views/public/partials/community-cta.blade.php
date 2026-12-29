@@ -218,7 +218,7 @@
             </p>
 
             <div class="cs-cta-btns">
-                <a href="https://community.siyota.org" target="_blank" class="cs-btn-main">
+                <a href="https://community.siyota.or.id" target="_blank" class="cs-btn-main">
                     Gabung Sekarang
                     <i class="fas fa-arrow-right"></i>
                 </a>

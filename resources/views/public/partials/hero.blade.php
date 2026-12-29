@@ -33,11 +33,11 @@
                 </p>
 
                 <div class="flex flex-wrap gap-6">
-                    <a href="https://siyota.org/impact" class="group relative overflow-hidden bg-green-900 text-white px-12 py-6 rounded-full font-bold text-lg transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+                    <a href="https://siyota.or.id/impact" class="group relative overflow-hidden bg-green-900 text-white px-12 py-6 rounded-full font-bold text-lg transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
                         <span class="relative z-10">{{ __('homepage.hero.cta_primary') }}</span>
                         <div class="absolute inset-0 bg-lime-500 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                     </a>
-                    <a href="https://siyota.org/donasi" class="flex items-center gap-3 text-green-900 px-8 py-6 rounded-full font-bold text-lg hover:text-lime-600 transition-colors group">
+                    <a href="https://siyota.or.id/donasi" class="flex items-center gap-3 text-green-900 px-8 py-6 rounded-full font-bold text-lg hover:text-lime-600 transition-colors group">
                         {{ __('homepage.hero.cta_secondary') }}
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 group-hover:translate-x-2 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />

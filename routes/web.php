@@ -77,7 +77,7 @@ Route::prefix('impact-areas')->name('public.impact-areas.')->group(function () {
 
 use App\Http\Controllers\Public\PublicOsTransparencyController;
 
-// Live Sync Transparansi Proyek, Progres & Dampak dari os.siyota.org
+// Live Sync Transparansi Proyek, Progres & Dampak dari os.siyota.or.id
 Route::get('/transparansi-dampak', [PublicOsTransparencyController::class, 'index'])
     ->name('public.transparansi.index');
 Route::post('/api/sync/yota-os', [PublicOsTransparencyController::class, 'webhookSync'])

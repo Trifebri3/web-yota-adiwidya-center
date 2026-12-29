@@ -53,7 +53,7 @@
 
                     {{-- Action Area --}}
                     <div class="flex flex-col sm:flex-row items-center gap-8">
-                        <a href="https://hub.siyota.org" class="w-full sm:w-auto bg-lime-400 text-[#052c24] px-10 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:bg-white transition-all shadow-xl shadow-lime-400/20 active:scale-95 text-center">
+                        <a href="https://hub.siyota.or.id" class="w-full sm:w-auto bg-lime-400 text-[#052c24] px-10 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:bg-white transition-all shadow-xl shadow-lime-400/20 active:scale-95 text-center">
                             {{ __('hub.cta') }}
                         </a>
                         <div class="flex items-center gap-3">

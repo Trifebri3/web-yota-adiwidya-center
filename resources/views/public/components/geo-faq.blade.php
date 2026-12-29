@@ -73,7 +73,7 @@
                     </svg>
                 </button>
                 <div x-show="active === 3" x-collapse class="px-6 pb-5 pt-1 text-xs md:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100">
-                    Pendaftaran relawan dan partisipan program dibuka melalui platform resmi <strong>YOTA Hub</strong> di <a href="https://hub.siyota.org" target="_blank" class="text-emerald-700 font-bold underline">hub.siyota.org</a>. Setiap inisiatif yang membuka fase <em>Open Recruitment</em> (seperti Collaborative Action Program atau Tim Tanggap Darurat) dilengkapi dengan dokumen panduan (TOR) dan formulir pendaftaran digital.
+                    Pendaftaran relawan dan partisipan program dibuka melalui platform resmi <strong>YOTA Hub</strong> di <a href="https://hub.siyota.or.id" target="_blank" class="text-emerald-700 font-bold underline">hub.siyota.or.id</a>. Setiap inisiatif yang membuka fase <em>Open Recruitment</em> (seperti Collaborative Action Program atau Tim Tanggap Darurat) dilengkapi dengan dokumen panduan (TOR) dan formulir pendaftaran digital.
                 </div>
             </div>
 
@@ -105,7 +105,7 @@
                     </svg>
                 </button>
                 <div x-show="active === 5" x-collapse class="px-6 pb-5 pt-1 text-xs md:text-sm text-slate-600 leading-relaxed font-normal border-t border-slate-100">
-                    Kami menyambut kerja sama Tri Dharma Perguruan Tinggi, kolaborasi pendanaan CSR, maupun kemitraan teknis lembaga donor. Silakan hubungi tim kemitraan kami melalui surel resmi di <strong>hello@siyota.org</strong> atau kunjungi laman <a href="{{ route('public.tentangkami.kontak') }}" class="text-emerald-700 font-bold underline">Kontak & Kemitraan</a>.
+                    Kami menyambut kerja sama Tri Dharma Perguruan Tinggi, kolaborasi pendanaan CSR, maupun kemitraan teknis lembaga donor. Silakan hubungi tim kemitraan kami melalui surel resmi di <strong>hello@siyota.or.id</strong> atau kunjungi laman <a href="{{ route('public.tentangkami.kontak') }}" class="text-emerald-700 font-bold underline">Kontak & Kemitraan</a>.
                 </div>
             </div>
 
@@ -141,7 +141,7 @@
             "name": "Bagaimana cara mendaftar sebagai relawan (volunteer) YOTA?",
             "acceptedAnswer": {
                 "{{ '@' }}type": "Answer",
-                "text": "Pendaftaran relawan dan partisipan program dibuka melalui platform resmi YOTA Hub di hub.siyota.org untuk program yang sedang dalam fase Open Recruitment."
+                "text": "Pendaftaran relawan dan partisipan program dibuka melalui platform resmi YOTA Hub di hub.siyota.or.id untuk program yang sedang dalam fase Open Recruitment."
             }
         },
         {
@@ -157,7 +157,7 @@
             "name": "Bagaimana cara institusi, kampus, atau korporasi mengajukan kerja sama?",
             "acceptedAnswer": {
                 "{{ '@' }}type": "Answer",
-                "text": "Institusi dapat menghubungi tim kemitraan melalui email hello@siyota.org atau melalui halaman kontak resmi di siyota.org."
+                "text": "Institusi dapat menghubungi tim kemitraan melalui email hello@siyota.or.id atau melalui halaman kontak resmi di siyota.or.id."
             }
         }
     ]

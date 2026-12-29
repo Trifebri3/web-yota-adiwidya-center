@@ -54,7 +54,7 @@
                             <div class="my-2 border-t border-slate-100"></div>
 
                             <p class="px-3 py-1 text-[9px] font-black text-slate-400 tracking-[0.2em] uppercase">PARTISIPASI & EKOSISTEM</p>
-                            <a href="https://hub.siyota.org" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-[#064e3b] transition-colors font-bold text-xs">
+                            <a href="https://hub.siyota.or.id" target="_blank" class="flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-[#064e3b] transition-colors font-bold text-xs">
                                 <span>{{ __('header.program_sub.volunteer') ?? 'YOTA Hub (Portal Relawan)' }}</span>
                                 <span class="text-xs">↗</span>
                             </a>

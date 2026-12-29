@@ -35,7 +35,7 @@
     "@type": "ContactPoint",
     "telephone": "+62-851-1771-3303",
     "contactType": "customer service",
-    "email": "hello@siyota.org"
+    "email": "hello@siyota.or.id"
   }
 }
 </script>

@@ -18,7 +18,7 @@
 @include('public.components.active-programs-tracker')
 
 {{-- ========================================================================= --}}
-{{-- 2B. SINKRONISASI LIVE PROYEK, PROGRES & DAMPAK DARI os.siyota.org         --}}
+{{-- 2B. SINKRONISASI LIVE PROYEK, PROGRES & DAMPAK DARI os.siyota.or.id         --}}
 {{-- ========================================================================= --}}
 @include('public.components.yota-os-transparency-sync')
 

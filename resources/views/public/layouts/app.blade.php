@@ -96,13 +96,13 @@
         "@graph": [
             {
                 "{{ '@' }}type": ["NGO", "Organization"],
-                "@id": "https://siyota.org/#organization",
+                "@id": "https://siyota.or.id/#organization",
                 "name": "Yayasan Yota Wujudkan Asa",
                 "alternateName": ["YOTA", "SIYOTA", "Yota Adiwidya Center", "YAC Foundation"],
-                "url": "https://siyota.org",
+                "url": "https://siyota.or.id",
                 "logo": {
                     "@type": "ImageObject",
-                    "@id": "https://siyota.org/#logo",
+                    "@id": "https://siyota.or.id/#logo",
                     "url": "{{ asset('image/logo.png') }}",
                     "caption": "Yayasan Yota Wujudkan Asa Logo"
                 },
@@ -117,13 +117,13 @@
                     "@type": "ContactPoint",
                     "telephone": "+6285117713303",
                     "contactType": "customer service",
-                    "email": "hello@siyota.org",
+                    "email": "hello@siyota.or.id",
                     "availableLanguage": ["Indonesian", "English"]
                 },
                 "sameAs": [
                     "https://www.linkedin.com/company/yota-adiwidya-center",
                     "https://www.instagram.com/yota.center",
-                    "https://hub.siyota.org"
+                    "https://hub.siyota.or.id"
                 ],
                 "knowsAbout": [
                     "Youth Development & Leadership",
@@ -137,11 +137,11 @@
             },
             {
                 "@type": "WebSite",
-                "@id": "https://siyota.org/#website",
-                "url": "https://siyota.org",
+                "@id": "https://siyota.or.id/#website",
+                "url": "https://siyota.or.id",
                 "name": "SIYOTA.org — Yayasan Yota Wujudkan Asa",
                 "publisher": {
-                    "@id": "https://siyota.org/#organization"
+                    "@id": "https://siyota.or.id/#organization"
                 },
                 "inLanguage": "id-ID"
             }

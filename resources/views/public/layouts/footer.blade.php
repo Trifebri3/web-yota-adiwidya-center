@@ -67,7 +67,7 @@
                     <li><a href="{{ route('public.programs.index') }}" class="hover:text-[#BEF264] transition-colors">Katalog Program</a></li>
                     <li><a href="{{ route('public.impact-areas.index') }}#sebaran-pilar" class="hover:text-[#BEF264] transition-colors">Peta Sebaran Geospasial</a></li>
                     <li><a href="{{ route('public.impact.index') }}" class="hover:text-[#BEF264] transition-colors">Laporan Capaian Dampak</a></li>
-                    <li><a href="https://hub.siyota.org" target="_blank" class="hover:text-[#BEF264] transition-colors">YOTA Hub (Relawan) ↗</a></li>
+                    <li><a href="https://hub.siyota.or.id" target="_blank" class="hover:text-[#BEF264] transition-colors">YOTA Hub (Relawan) ↗</a></li>
                 </ul>
             </div>
 
@@ -104,7 +104,7 @@
                     </p>
                     <p>
                         <strong class="text-white block font-bold">Email:</strong>
-                        <a href="mailto:hello@siyota.org" class="hover:text-[#BEF264] transition-colors">hello@siyota.org</a>
+                        <a href="mailto:hello@siyota.or.id" class="hover:text-[#BEF264] transition-colors">hello@siyota.or.id</a>
                     </p>
                     <p>
                         <strong class="text-white block font-bold">Telepon/WA:</strong>
@@ -141,7 +141,7 @@
                    class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-slate-300 hover:bg-[#BEF264] hover:text-[#052c24] transition-all border border-white/10">
                     <span class="text-xs font-black">ig</span>
                 </a>
-                <a href="https://hub.siyota.org" target="_blank" rel="noopener noreferrer"
+                <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer"
                    aria-label="YOTA Hub Platform"
                    class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-slate-300 hover:bg-[#BEF264] hover:text-[#052c24] transition-all border border-white/10">
                     <span class="text-xs font-black">hub</span>

@@ -72,7 +72,7 @@
                     ['value' => '35+', 'label' => 'Kampus Mitra'],
                     ['value' => '14', 'label' => 'Prototipe Tepat Guna']
                 ],
-                'url' => 'https://hub.siyota.org'
+                'url' => 'https://hub.siyota.or.id'
             ]
         ],
         'community-empowerment' => [
