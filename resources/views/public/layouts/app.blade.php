@@ -243,6 +243,10 @@
     @stack('jsonld')
 
     @stack('styles')
+
+    {{-- Google AdSense --}}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8045511714287374"
+            crossorigin="anonymous"></script>
 </head>
 
 <body class="bg-transparent text-slate-900 flex flex-col min-h-screen antialiased selection:bg-lime-200 selection:text-green-950 relative">
