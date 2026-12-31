@@ -59,7 +59,7 @@
                     <a href="{{ route('public.impact-areas.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">6 Program Areas</a>
                     <a href="{{ route('public.programs.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Our Initiatives</a>
                     <a href="{{ route('public.transparansi.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Transparansi &amp; Dampak</a>
-                    <a href="{{ route('public.hub.index') }}" class="block py-1.5 font-medium text-[#144D29]">YOTA Hub (Relawan &amp; Aksi)</a>
+                    <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer" class="block py-1.5 font-medium text-[#144D29]">YOTA Hub (Relawan &amp; Aksi) ↗</a>
                     <a href="https://edu.siyota.or.id" target="_blank" class="block py-1.5 font-medium text-[#144D29]">YOTA EDU (Belajar) ↗</a>
                 </div>
             </div>
