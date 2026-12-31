@@ -231,6 +231,8 @@
             'trackUrl' => route('public.publications.track-share', $publication->id),
         ])
 
+        @include('public.partials.related-recommendations', ['excludePubId' => $publication->id])
+
         {{-- 7. COMMUNITY DISCOURSE / REFLEKSI (CLEAN & COMPACT) --}}
         <section class="mt-14 pt-10 border-t border-slate-200/80">
             <div class="flex items-center justify-between mb-6">

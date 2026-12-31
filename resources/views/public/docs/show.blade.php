@@ -94,6 +94,8 @@
             'shareUrl' => url()->current(),
             'shareSlug' => \Illuminate\Support\Str::slug($docTitle),
         ])
+
+        @include('public.partials.related-recommendations', ['excludeDocId' => $doc->id])
     </div>
 </article>
 @endsection

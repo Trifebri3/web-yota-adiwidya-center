@@ -124,6 +124,8 @@
             'shareUrl' => url()->current(),
             'shareSlug' => \Illuminate\Support\Str::slug($prodName),
         ])
+
+        @include('public.partials.related-recommendations', ['excludeProdId' => $product->id])
     </div>
 </div>
 @endsection

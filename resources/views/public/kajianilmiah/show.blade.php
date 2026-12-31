@@ -172,6 +172,8 @@
                     'shareSlug' => $article->slug ?? 'kajian-ilmiah',
                 ])
 
+                @include('public.partials.related-recommendations')
+
                 {{-- Trust Footer --}}
                 <footer class="mt-14 p-10 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col md:flex-row items-center gap-8">
                     <img src="{{ asset('image/haran-mascot-read.png') }}" class="w-32 h-32 grayscale brightness-110">
