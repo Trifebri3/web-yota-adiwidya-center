@@ -1,26 +1,26 @@
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all font-['Plus_Jakarta_Sans']" role="banner">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="flex justify-between items-center h-20">
+    <div class="max-w-7xl mx-auto px-4 lg:px-6">
+        <div class="flex justify-between items-center h-20 gap-3">
 
             {{-- 1. LOGO & BRANDING --}}
             <div class="flex-shrink-0 flex items-center gap-3">
                 <a href="/" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#144D29] rounded-lg" aria-label="Beranda Yayasan Yota Wujudkan Asa">
-                    <img src="{{ asset('image/logo.png') }}" alt="Logo Yayasan Yota Wujudkan Asa" class="h-10 w-auto transition-opacity group-hover:opacity-90" width="150" height="40" />
+                    <img src="{{ asset('image/logo.png') }}" alt="Logo Yayasan Yota Wujudkan Asa" class="h-9 xl:h-10 w-auto transition-opacity group-hover:opacity-90" width="150" height="40" />
                 </a>
             </div>
 
             {{-- 2. DESKTOP NAVIGATION MENU (Editorial CERAH-inspired, clean sentence-case) --}}
-            <nav class="flex items-center space-x-1 lg:space-x-2 text-[14px] font-medium text-slate-700" role="navigation" aria-label="Navigasi Utama">
+            <nav class="flex items-center gap-0.5 xl:gap-1.5 text-[13px] xl:text-[14px] font-medium text-slate-700 whitespace-nowrap" role="navigation" aria-label="Navigasi Utama">
 
                 {{-- Beranda --}}
-                <a href="/" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('/') ? 'text-[#144D29] font-semibold' : '' }}">
+                <a href="/" class="whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('/') ? 'text-[#144D29] font-semibold' : '' }}">
                     {{ __('header.home') ?? 'Beranda' }}
                 </a>
 
                 {{-- DROPDOWN: WHAT WE DO / PROGRAM AREAS --}}
                 <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">
                     <button type="button"
-                            class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('programs*') || request()->is('impact*') ? 'text-[#144D29] font-semibold' : '' }}"
+                            class="whitespace-nowrap flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('programs*') || request()->is('impact*') ? 'text-[#144D29] font-semibold' : '' }}"
                             :aria-expanded="open"
                             aria-haspopup="true">
                         <span>Program Areas</span>
@@ -56,20 +56,20 @@
                 </div>
 
                 {{-- PRODUCTS & SOLUTIONS --}}
-                <a href="{{ route('public.products.index') }}" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('innovation*') ? 'text-[#144D29] font-semibold' : '' }}">
+                <a href="{{ route('public.products.index') }}" class="whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('innovation*') ? 'text-[#144D29] font-semibold' : '' }}">
                     Products &amp; Solutions
                 </a>
 
                 {{-- YOTA HUB --}}
-                <a href="{{ route('public.hub.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('hub*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}">
-                    <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-4 h-4 object-contain" />
+                <a href="{{ route('public.hub.index') }}" class="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('hub*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}">
+                    <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-4 h-4 object-contain shrink-0" />
                     <span>YOTA Hub</span>
                 </a>
 
                 {{-- DROPDOWN: PUBLIKASI & RISET --}}
                 <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">
                     <button type="button"
-                            class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('publications*') || request()->is('kajian-ilmiah*') || request()->is('doc-center*') ? 'text-[#144D29] font-semibold' : '' }}"
+                            class="whitespace-nowrap flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('publications*') || request()->is('kajian-ilmiah*') || request()->is('doc-center*') ? 'text-[#144D29] font-semibold' : '' }}"
                             :aria-expanded="open"
                             aria-haspopup="true">
                         <span>{{ __('header.publication') ?? 'Publikasi' }}</span>
@@ -106,7 +106,7 @@
                 {{-- DROPDOWN: TENTANG KAMI --}}
                 <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">
                     <button type="button"
-                            class="flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('tentang-kami*') || request()->is('our-team*') ? 'text-[#144D29] font-semibold' : '' }}"
+                            class="whitespace-nowrap flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('tentang-kami*') || request()->is('our-team*') ? 'text-[#144D29] font-semibold' : '' }}"
                             :aria-expanded="open"
                             aria-haspopup="true">
                         <span>{{ __('header.about') ?? 'Tentang Kami' }}</span>
@@ -136,27 +136,27 @@
                 </div>
 
                 {{-- KONTAK --}}
-                <a href="{{ route('public.tentangkami.kontak') }}" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('tentang-kami/kontak') ? 'text-[#144D29] font-semibold' : '' }}">
+                <a href="{{ route('public.tentangkami.kontak') }}" class="whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('tentang-kami/kontak') ? 'text-[#144D29] font-semibold' : '' }}">
                     {{ __('header.contact') ?? 'Kontak' }}
                 </a>
 
             </nav>
 
             {{-- 3. LANGUAGE SWITCHER & PRIMARY CTA --}}
-            <div class="flex items-center gap-4">
-                <div class="flex items-center gap-1 text-xs font-semibold border border-slate-200 rounded-full p-0.5 bg-slate-50 select-none">
+            <div class="flex items-center gap-2.5 xl:gap-3 shrink-0">
+                <div class="flex items-center gap-0.5 text-xs font-semibold border border-slate-200 rounded-full p-0.5 bg-slate-50 select-none shrink-0">
                     <a href="{{ route('lang.switch', 'id') }}"
-                       class="px-2.5 py-1 rounded-full transition-colors {{ app()->getLocale() == 'id' ? 'bg-[#144D29] text-white' : 'text-slate-500 hover:text-slate-900' }}"
+                       class="px-2 py-1 rounded-full transition-colors {{ app()->getLocale() == 'id' ? 'bg-[#144D29] text-white' : 'text-slate-500 hover:text-slate-900' }}"
                        aria-label="Ganti Bahasa ke Indonesia">ID</a>
                     <a href="{{ route('lang.switch', 'en') }}"
-                       class="px-2.5 py-1 rounded-full transition-colors {{ app()->getLocale() == 'en' ? 'bg-[#144D29] text-white' : 'text-slate-500 hover:text-slate-900' }}"
+                       class="px-2 py-1 rounded-full transition-colors {{ app()->getLocale() == 'en' ? 'bg-[#144D29] text-white' : 'text-slate-500 hover:text-slate-900' }}"
                        aria-label="Switch Language to English">EN</a>
                 </div>
 
                 <a href="{{ route('public.campaign.index') }}"
-                   class="inline-flex items-center gap-2 bg-[#144D29] text-white hover:bg-[#0D381E] px-5 py-2.5 rounded-full font-semibold text-sm transition-all shadow-sm">
+                   class="whitespace-nowrap inline-flex items-center gap-2 bg-[#144D29] text-white hover:bg-[#0D381E] px-4 py-2 rounded-full font-semibold text-xs xl:text-sm transition-all shadow-sm shrink-0">
                     <span>{{ __('header.donate') ?? 'Dukung Aksi' }}</span>
-                    <svg class="w-4 h-4 text-[#BEF264]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    <svg class="w-4 h-4 text-[#BEF264] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
             </div>
 
