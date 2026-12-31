@@ -24,6 +24,7 @@ class SocialProductController extends Controller
     {
         $request->validate([
             'banner_image' => 'required|image|max:2048',
+            'gallery_images.*' => 'nullable|image|max:3072',
             'name_id' => 'required', // Nama Bahasa Indonesia
             'name_en' => 'required', // Nama Bahasa Inggris
             'category' => 'required',
@@ -44,6 +45,14 @@ class SocialProductController extends Controller
 
         if ($request->hasFile('banner_image')) {
             $data['banner_image'] = $request->file('banner_image')->store('products/banners', 'public');
+        }
+
+        if ($request->hasFile('gallery_images')) {
+            $gallery = [];
+            foreach ($request->file('gallery_images') as $img) {
+                $gallery[] = $img->store('products/gallery', 'public');
+            }
+            $data['gallery_images'] = $gallery;
         }
 
         SocialProduct::create($data);
@@ -72,8 +81,31 @@ class SocialProductController extends Controller
         ];
 
         if ($request->hasFile('banner_image')) {
-            Storage::disk('public')->delete($product->banner_image);
+            if ($product->banner_image) {
+                Storage::disk('public')->delete($product->banner_image);
+            }
             $data['banner_image'] = $request->file('banner_image')->store('products/banners', 'public');
+        }
+
+        $request->validate([
+            'gallery_images.*' => 'nullable|image|max:3072',
+        ]);
+
+        $existingGallery = is_array($product->gallery_images) ? $product->gallery_images : [];
+        if ($request->boolean('replace_gallery')) {
+            foreach ($existingGallery as $oldImg) {
+                Storage::disk('public')->delete($oldImg);
+            }
+            $existingGallery = [];
+        }
+
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $img) {
+                $existingGallery[] = $img->store('products/gallery', 'public');
+            }
+            $data['gallery_images'] = $existingGallery;
+        } elseif ($request->boolean('replace_gallery')) {
+            $data['gallery_images'] = [];
         }
 
         $product->update($data);

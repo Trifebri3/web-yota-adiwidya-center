@@ -61,6 +61,30 @@
                         <p class="text-slate-600 text-sm leading-relaxed">{{ $product->translation('benefits') ?: '-' }}</p>
                     </div>
                 </div>
+
+                @php
+                    $galleryPaths = is_array($product->gallery_images ?? null) ? array_values(array_filter($product->gallery_images)) : [];
+                    $galleryUrls = array_map(fn($p) => asset('storage/' . $p), $galleryPaths);
+                    $shareImages = array_values(array_unique(array_merge([$prodBanner], $galleryUrls)));
+                @endphp
+
+                @if(count($galleryUrls) > 0)
+                    <div class="bg-white/95 backdrop-blur-sm p-7 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <h2 class="text-sm font-bold text-[#0D381E]">Dokumentasi & Galeri Foto</h2>
+                            <span class="text-xs font-medium text-slate-500">{{ count($galleryUrls) }} foto</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                            @foreach($galleryUrls as $idx => $gUrl)
+                                <a href="{{ $gUrl }}" target="_blank" rel="noopener noreferrer"
+                                   class="group relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 block">
+                                    <img src="{{ $gUrl }}" alt="{{ $prodName }} - Foto {{ $idx + 1 }}"
+                                         class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy">
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <aside class="lg:col-span-4">
@@ -121,6 +145,7 @@
             'shareDesc' => \Illuminate\Support\Str::limit(strip_tags((string) $product->translation('description')), 150),
             'shareCategory' => strtoupper((string) ($product->category ?? 'INOVASI YOTA')),
             'shareImage' => $prodBanner,
+            'shareImages' => $shareImages,
             'shareUrl' => url()->current(),
             'shareSlug' => \Illuminate\Support\Str::slug($prodName),
         ])

@@ -111,6 +111,12 @@
                         </div>
                     </div>
 
+                    <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 space-y-3">
+                        <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Galeri Foto Inovasi (Multi-Foto)</label>
+                        <p class="text-[10px] text-center text-slate-500">Pilih beberapa foto sekaligus (untuk kolase 3 gambar saat dibagikan).</p>
+                        <input type="file" name="gallery_images[]" multiple accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-[#052c24] file:px-3 file:py-2 file:text-[10px] file:font-bold file:text-white">
+                    </div>
+
                     <div class="bg-[#052c24] p-8 rounded-[2.5rem] shadow-xl">
                         <div class="space-y-6">
                             <div>

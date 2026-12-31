@@ -8,12 +8,13 @@ use Illuminate\Support\Str;
 class SocialProduct extends Model
 {
     protected $fillable = [
-        'category', 'banner_image', 'name', 'description',
+        'category', 'banner_image', 'gallery_images', 'name', 'description',
         'features', 'benefits', 'video_url', 'pdf_url',
         'external_link', 'slug', 'is_active', 'published_by'
     ];
 
     protected $casts = [
+        'gallery_images' => 'array',
         'name' => 'array',
         'description' => 'array',
         'features' => 'array',

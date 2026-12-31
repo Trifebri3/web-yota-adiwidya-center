@@ -3,6 +3,9 @@
     $shareDesc = strip_tags((string) ($shareDesc ?? ''));
     $shareCategory = strtoupper((string) ($shareCategory ?? 'WARTA YOTA'));
     $shareImage = $shareImage ?? asset('image/og-share.jpg');
+    $shareImages = isset($shareImages) && is_array($shareImages) && count($shareImages) > 0
+        ? array_values(array_unique(array_filter($shareImages)))
+        : [$shareImage];
     $shareUrl = $shareUrl ?? url()->current();
     $shareSlug = $shareSlug ?? \Illuminate\Support\Str::slug($shareTitle);
     $trackUrl = $trackUrl ?? null;
@@ -109,6 +112,7 @@
         desc: @json(\Illuminate\Support\Str::limit($shareDesc, 420)),
         category: @json($shareCategory),
         imageUrl: @json($shareImage),
+        images: @json(array_slice($shareImages, 0, 3)),
         logoUrl: @json($logoUrl),
         articleUrl: @json($shareUrl),
         slug: @json($shareSlug),
@@ -203,11 +207,13 @@
         ctx.arc(W - 80, 140, 260, 0, Math.PI * 2);
         ctx.fill();
 
-        const [coverImg, logoImg, qrCanvas] = await Promise.all([
-            loadImg(cfg.imageUrl),
+        const imageList = (Array.isArray(cfg.images) && cfg.images.length > 0 ? cfg.images : [cfg.imageUrl]).slice(0, 3);
+        const [loadedImgs, logoImg, qrCanvas] = await Promise.all([
+            Promise.all(imageList.map(url => loadImg(url))),
             loadImg(cfg.logoUrl),
             generateQrCanvas(cfg.articleUrl, isStory ? 210 : 170),
         ]);
+        const validImgs = loadedImgs.filter(Boolean);
 
         const pad = 72;
         let y = isStory ? 84 : 60;
@@ -235,22 +241,43 @@
 
         y += isStory ? 124 : 96;
 
-        // Cover Image Card (larger & bolder)
+        // Cover Image Card / Multi-Image Collage
         const imgW = W - pad * 2;
         const imgH = isStory ? 680 : 450;
-        ctx.save();
-        roundRect(ctx, pad, y, imgW, imgH, 36);
-        ctx.clip();
-        if (coverImg) {
-            const scale = Math.max(imgW / coverImg.width, imgH / coverImg.height);
-            const dw = coverImg.width * scale;
-            const dh = coverImg.height * scale;
-            ctx.drawImage(coverImg, pad + (imgW - dw) / 2, y + (imgH - dh) / 2, dw, dh);
+        const drawTile = (img, rx, ry, rw, rh, radius) => {
+            ctx.save();
+            roundRect(ctx, rx, ry, rw, rh, radius);
+            ctx.clip();
+            const scale = Math.max(rw / img.width, rh / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            ctx.drawImage(img, rx + (rw - dw) / 2, ry + (rh - dh) / 2, dw, dh);
+            ctx.restore();
+        };
+
+        if (validImgs.length >= 3) {
+            const gap = 14;
+            const leftW = Math.round((imgW - gap) * 0.6);
+            const rightW = imgW - gap - leftW;
+            const rightH = Math.round((imgH - gap) / 2);
+            drawTile(validImgs[0], pad, y, leftW, imgH, 32);
+            drawTile(validImgs[1], pad + leftW + gap, y, rightW, rightH, 26);
+            drawTile(validImgs[2], pad + leftW + gap, y + rightH + gap, rightW, imgH - rightH - gap, 26);
+        } else if (validImgs.length === 2) {
+            const gap = 14;
+            const halfW = Math.round((imgW - gap) / 2);
+            drawTile(validImgs[0], pad, y, halfW, imgH, 32);
+            drawTile(validImgs[1], pad + halfW + gap, y, imgW - halfW - gap, imgH, 32);
+        } else if (validImgs.length === 1) {
+            drawTile(validImgs[0], pad, y, imgW, imgH, 36);
         } else {
+            ctx.save();
+            roundRect(ctx, pad, y, imgW, imgH, 36);
+            ctx.clip();
             ctx.fillStyle = '#0f4734';
             ctx.fillRect(pad, y, imgW, imgH);
+            ctx.restore();
         }
-        ctx.restore();
 
         y += imgH + (isStory ? 62 : 44);
 

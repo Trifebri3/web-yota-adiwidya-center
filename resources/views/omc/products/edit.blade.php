@@ -115,6 +115,23 @@
                         <p class="text-[9px] text-center text-slate-400 mt-3 italic font-medium">Klik gambar untuk mengganti banner</p>
                     </div>
 
+                    <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 space-y-3">
+                        <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 text-center">Galeri Foto Inovasi (Multi-Foto)</label>
+                        <p class="text-[10px] text-center text-slate-500">Unggah 2+ foto tambahan agar saat dibagikan otomatis membentuk kolase 3 gambar yang unik.</p>
+                        @if(is_array($product->gallery_images) && count($product->gallery_images) > 0)
+                            <div class="grid grid-cols-3 gap-2">
+                                @foreach($product->gallery_images as $gImg)
+                                    <img src="{{ asset('storage/' . $gImg) }}" class="aspect-square w-full object-cover rounded-xl border border-slate-200">
+                                @endforeach
+                            </div>
+                            <label class="flex items-center gap-2 text-[10px] font-semibold text-rose-600 cursor-pointer">
+                                <input type="checkbox" name="replace_gallery" value="1" class="rounded border-slate-300">
+                                <span>Ganti semua foto galeri lama</span>
+                            </label>
+                        @endif
+                        <input type="file" name="gallery_images[]" multiple accept="image/*" class="block w-full text-xs text-slate-600 file:mr-3 file:rounded-xl file:border-0 file:bg-[#052c24] file:px-3 file:py-2 file:text-[10px] file:font-bold file:text-white">
+                    </div>
+
                     <div class="bg-[#052c24] p-8 rounded-[2.5rem] shadow-xl">
                         <div class="space-y-6">
                             <div>
