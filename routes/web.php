@@ -113,8 +113,10 @@ use App\Http\Controllers\Public\PublicSocialProductController;
 // Rute untuk publik (Tanpa middleware auth)
 Route::get('/innovation', [PublicSocialProductController::class, 'index'])->name('public.products.index');
 Route::get('/innovation/{product:slug}', [PublicSocialProductController::class, 'show'])->name('public.products.show');
+use App\Http\Controllers\Public\PublicHubController;
 use App\Http\Controllers\Public\PublicPartnerController;
 
+Route::get('/hub', [PublicHubController::class, 'index'])->name('public.hub.index');
 Route::get('/partners', [PublicPartnerController::class, 'index'])->name('public.partners.index');
 
 
