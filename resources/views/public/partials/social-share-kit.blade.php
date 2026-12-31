@@ -106,7 +106,7 @@
 (function () {
     const cfg = {
         title: @json($shareTitle),
-        desc: @json(\Illuminate\Support\Str::limit($shareDesc, 150)),
+        desc: @json(\Illuminate\Support\Str::limit($shareDesc, 420)),
         category: @json($shareCategory),
         imageUrl: @json($shareImage),
         logoUrl: @json($logoUrl),
@@ -214,7 +214,7 @@
 
         // Header: YOTA Logo + Brand
         if (logoImg) {
-            const logoH = 62;
+            const logoH = isStory ? 78 : 66;
             const logoW = (logoImg.width / Math.max(1, logoImg.height)) * logoH;
             ctx.drawImage(logoImg, pad, y, logoW, logoH);
         } else {
@@ -226,18 +226,18 @@
         // Category pill on right
         ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
         const catText = cfg.category || 'WARTA YOTA';
-        const catW = Math.min(420, ctx.measureText(catText).width + 48);
-        roundRect(ctx, W - pad - catW, y + 6, catW, 48, 24);
-        ctx.fillStyle = 'rgba(163, 230, 53, 0.2)';
+        const catW = Math.min(460, ctx.measureText(catText).width + 48);
+        roundRect(ctx, W - pad - catW, y + 12, catW, 50, 25);
+        ctx.fillStyle = 'rgba(163, 230, 53, 0.22)';
         ctx.fill();
         ctx.fillStyle = '#d9f99d';
-        ctx.fillText(catText, W - pad - catW + 24, y + 38);
+        ctx.fillText(catText, W - pad - catW + 24, y + 44);
 
-        y += isStory ? 110 : 88;
+        y += isStory ? 124 : 96;
 
-        // Cover Image Card
+        // Cover Image Card (larger & bolder)
         const imgW = W - pad * 2;
-        const imgH = isStory ? 560 : 420;
+        const imgH = isStory ? 680 : 450;
         ctx.save();
         roundRect(ctx, pad, y, imgW, imgH, 36);
         ctx.clip();
@@ -252,33 +252,54 @@
         }
         ctx.restore();
 
-        y += imgH + (isStory ? 64 : 44);
+        y += imgH + (isStory ? 62 : 44);
 
         // Title
         ctx.fillStyle = '#ffffff';
-        ctx.font = isStory ? '800 54px "Plus Jakarta Sans", sans-serif' : '800 44px "Plus Jakarta Sans", sans-serif';
+        ctx.font = isStory ? '800 56px "Plus Jakarta Sans", sans-serif' : '800 44px "Plus Jakarta Sans", sans-serif';
         const titleLines = wrapLines(ctx, cfg.title, imgW, isStory ? 4 : 3);
-        const lineHeight = isStory ? 70 : 58;
+        const lineHeight = isStory ? 72 : 58;
         titleLines.forEach((ln) => {
             ctx.fillText(ln, pad, y);
             y += lineHeight;
         });
 
-        // Excerpt
+        // Excerpt (fuller, up to 8 lines on Story, 4 on Feed)
         if (cfg.desc) {
-            y += 12;
-            ctx.fillStyle = 'rgba(226, 244, 233, 0.85)';
-            ctx.font = '500 28px "Plus Jakarta Sans", sans-serif';
-            const descLines = wrapLines(ctx, cfg.desc, imgW, isStory ? 4 : 2);
+            y += 14;
+            ctx.fillStyle = 'rgba(226, 244, 233, 0.92)';
+            ctx.font = isStory ? '500 31px "Plus Jakarta Sans", sans-serif' : '500 26px "Plus Jakarta Sans", sans-serif';
+            const descLines = wrapLines(ctx, cfg.desc, imgW, isStory ? 8 : 4);
+            const descLineH = isStory ? 45 : 37;
             descLines.forEach((ln) => {
                 ctx.fillText(ln, pad, y);
-                y += 40;
+                y += descLineH;
             });
         }
 
         // Bottom White QR Card
-        const cardH = isStory ? 270 : 220;
+        const cardH = isStory ? 270 : 210;
         const cardY = H - pad - cardH;
+
+        // Dynamic Glass Highlight Strip above QR Card when space permits
+        if (isStory && y + 150 < cardY) {
+            const stripH = 112;
+            const stripY = cardY - stripH - 28;
+            roundRect(ctx, pad, stripY, imgW, stripH, 26);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(217, 249, 157, 0.25)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#d9f99d';
+            ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('YAYASAN YOTA WUJUDKAN ASA · SIYOTA.OR.ID', pad + 28, stripY + 44);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.font = '500 23px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText('Akses naskah lengkap, dokumentasi, dan tautan resmi di bawah.', pad + 28, stripY + 82);
+        }
+
         roundRect(ctx, pad, cardY, imgW, cardH, 34);
         ctx.fillStyle = '#ffffff';
         ctx.fill();
