@@ -158,8 +158,12 @@
                     <button type="button" @click="shareLink()"
                             class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:border-slate-400 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 bg-white shadow-xs">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                        <span x-text="copied ? 'Tersalin!' : 'Bagikan'"></span>
+                        <span x-text="copied ? 'Tersalin!' : 'Salin Link'"></span>
                     </button>
+                    <a href="#yota-share-kit"
+                       class="px-3.5 py-1.5 rounded-xl bg-[#052c24] hover:bg-emerald-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs">
+                        <span>Buat Story / Feed</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -216,6 +220,16 @@
                 Kirim tanggapan via <span class="font-bold underline text-emerald-700">hello@siyota.or.id</span>
             </a>
         </div>
+
+        @include('public.partials.social-share-kit', [
+            'shareTitle' => $articleTitle,
+            'shareDesc' => $articleDesc ?? '',
+            'shareCategory' => $publication->category ?? 'WARTA YOTA',
+            'shareImage' => $bannerUrl,
+            'shareUrl' => url()->current(),
+            'shareSlug' => $publication->slug ?? 'warta',
+            'trackUrl' => route('public.publications.track-share', $publication->id),
+        ])
 
         {{-- 7. COMMUNITY DISCOURSE / REFLEKSI (CLEAN & COMPACT) --}}
         <section class="mt-14 pt-10 border-t border-slate-200/80">

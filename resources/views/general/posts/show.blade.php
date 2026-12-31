@@ -75,6 +75,15 @@
             @endif
         </div>
         @endif
+
+        @include('public.partials.social-share-kit', [
+            'shareTitle' => $post->title,
+            'shareDesc' => \Illuminate\Support\Str::limit(strip_tags((string) $post->content), 150),
+            'shareCategory' => strtoupper((string) ($post->type ?? 'ARTIKEL YOTA')),
+            'shareImage' => !empty($post->thumbnail) ? asset('storage/' . ltrim($post->thumbnail, '/')) : asset('image/og-share.jpg'),
+            'shareUrl' => url()->current(),
+            'shareSlug' => $post->slug ?? 'artikel',
+        ])
     </main>
 
     <footer class="bg-slate-50 py-20 px-6">
