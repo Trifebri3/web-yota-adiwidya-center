@@ -59,12 +59,13 @@
                     <a href="{{ route('public.impact-areas.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">6 Program Areas</a>
                     <a href="{{ route('public.programs.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Our Initiatives</a>
                     <a href="{{ route('public.transparansi.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Transparansi &amp; Dampak</a>
-                    <a href="https://hub.siyota.or.id" target="_blank" class="block py-1.5 font-medium text-[#144D29]">YOTA Hub (Relawan) ↗</a>
+                    <a href="{{ route('public.hub.index') }}" class="block py-1.5 font-medium text-[#144D29]">YOTA Hub (Relawan &amp; Aksi)</a>
                     <a href="https://edu.siyota.or.id" target="_blank" class="block py-1.5 font-medium text-[#144D29]">YOTA EDU (Belajar) ↗</a>
                 </div>
             </div>
 
             <a href="{{ route('public.products.index') }}" class="block text-lg font-semibold text-slate-900 py-3.5">Products &amp; Solutions</a>
+            <a href="{{ route('public.hub.index') }}" class="block text-lg font-semibold text-[#144D29] py-3.5">YOTA Hub</a>
 
             <div x-data="{ open: false }" class="py-1">
                 <button type="button" @click="open = !open" class="flex justify-between items-center w-full py-3 text-lg font-semibold text-slate-900">

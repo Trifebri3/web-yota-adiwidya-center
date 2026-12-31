@@ -63,7 +63,7 @@
                     <li><a href="{{ route('public.programs.index') }}" class="hover:text-white transition-colors">Our Initiatives</a></li>
                     <li><a href="{{ route('public.products.index') }}" class="hover:text-white transition-colors">Products &amp; Solutions</a></li>
                     <li><a href="{{ route('public.transparansi.index') }}" class="hover:text-white transition-colors">Transparansi &amp; Peta Aksi</a></li>
-                    <li><a href="https://hub.siyota.or.id" target="_blank" class="hover:text-white transition-colors">YOTA Hub (Relawan) ↗</a></li>
+                    <li><a href="{{ route('public.hub.index') }}" class="hover:text-white transition-colors">YOTA Hub (Relawan &amp; Aksi)</a></li>
                 </ul>
             </div>
 
@@ -137,10 +137,10 @@
                    class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#BEF264] hover:text-[#0D381E] transition-all text-xs font-bold">
                     ig
                 </a>
-                <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer"
+                <a href="{{ route('public.hub.index') }}"
                    aria-label="YOTA Hub Platform"
                    class="px-3.5 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#BEF264] hover:text-[#0D381E] transition-all text-xs font-semibold">
-                    YOTA Hub ↗
+                    YOTA Hub →
                 </a>
             </div>
         </div>

@@ -43,9 +43,9 @@
                                 <span class="block text-xs text-slate-500 mt-0.5">Progres proyek &amp; peta lokasi aksi</span>
                             </a>
                             <div class="my-1.5 border-t border-slate-100"></div>
-                            <a href="https://hub.siyota.or.id" target="_blank" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
-                                <span>YOTA Hub (Portal Relawan)</span>
-                                <span class="text-xs">↗</span>
+                            <a href="{{ route('public.hub.index') }}" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
+                                <span>YOTA Hub (Ruang Aksi &amp; Relawan)</span>
+                                <span class="text-xs">→</span>
                             </a>
                             <a href="https://edu.siyota.or.id" target="_blank" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
                                 <span>YOTA EDU (Learning Platform)</span>
@@ -58,6 +58,11 @@
                 {{-- PRODUCTS & SOLUTIONS --}}
                 <a href="{{ route('public.products.index') }}" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('innovation*') ? 'text-[#144D29] font-semibold' : '' }}">
                     Products &amp; Solutions
+                </a>
+
+                {{-- YOTA HUB --}}
+                <a href="{{ route('public.hub.index') }}" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('hub*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}">
+                    YOTA Hub
                 </a>
 
                 {{-- DROPDOWN: PUBLIKASI & RISET --}}

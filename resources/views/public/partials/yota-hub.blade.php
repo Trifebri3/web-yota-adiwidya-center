@@ -52,18 +52,13 @@
                     </div>
 
                     {{-- Action Area --}}
-                    <div class="flex flex-col sm:flex-row items-center gap-8">
-                        <a href="https://hub.siyota.or.id" class="w-full sm:w-auto bg-lime-400 text-[#052c24] px-10 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:bg-white transition-all shadow-xl shadow-lime-400/20 active:scale-95 text-center">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <a href="{{ route('public.hub.index') }}" class="w-full sm:w-auto bg-lime-400 text-[#052c24] px-8 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] hover:bg-white transition-all shadow-xl shadow-lime-400/20 active:scale-95 text-center">
                             {{ __('hub.cta') }}
                         </a>
-                        <div class="flex items-center gap-3">
-                            <div class="flex -space-x-3">
-                                <div class="w-8 h-8 rounded-full border-2 border-[#052c24] bg-slate-200"></div>
-                                <div class="w-8 h-8 rounded-full border-2 border-[#052c24] bg-slate-400"></div>
-                                <div class="w-8 h-8 rounded-full border-2 border-[#052c24] bg-slate-600"></div>
-                            </div>
-                            <span class="text-[9px] font-bold text-white/40 uppercase tracking-widest italic">Join the movement</span>
-                        </div>
+                        <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-white/10 text-white border border-white/20 px-7 py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.25em] hover:bg-white/20 transition-all text-center">
+                            Portal hub.siyota.or.id ↗
+                        </a>
                     </div>
                 </div>
             </div>
