@@ -52,9 +52,20 @@
                 $authorName = $art->authors->count() > 0
                     ? $art->authors->first()->name . ($art->authors->count() > 1 ? ' et al.' : '')
                     : 'Tim Riset YOTA';
+                $artBanner = asset('image/og-share.jpg');
+                if (!empty($art->cover_image)) {
+                    $rawCover = ltrim((string) $art->cover_image, '/');
+                    $artBanner = \Illuminate\Support\Str::startsWith($rawCover, 'http')
+                        ? $rawCover
+                        : (\Illuminate\Support\Str::startsWith($rawCover, ['image/', 'pilar/']) ? asset($rawCover) : asset('storage/' . $rawCover));
+                }
             @endphp
-            <article class="group bg-white/95 backdrop-blur-sm rounded-2xl p-7 border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
+            <article class="group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
                 <div>
+                    <a href="{{ route('public.kajianilmiah.show', $art->slug) }}" class="block aspect-[16/9] overflow-hidden bg-[#052c24]">
+                        <img src="{{ $artBanner }}" alt="{{ $artTitle }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </a>
+                    <div class="p-7 pb-0">
                     <div class="flex items-center justify-between gap-2 mb-4">
                         <span class="px-2.5 py-1 rounded-md bg-[#F2F5F0] text-[#144D29] text-[11px] font-semibold">
                             Kajian Ilmiah
@@ -73,9 +84,10 @@
                         {{ \Illuminate\Support\Str::limit(strip_tags($artAbstract), 130) }}
                     </p>
                     @endif
+                    </div>
                 </div>
 
-                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div class="px-7 pb-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div class="w-8 h-8 rounded-full bg-[#F2F5F0] text-[#144D29] flex items-center justify-center text-xs font-bold shrink-0">
                             {{ strtoupper(substr($authorName, 0, 1)) }}

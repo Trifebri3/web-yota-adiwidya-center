@@ -1,5 +1,15 @@
 @extends('public.layouts.app')
 
+@php
+    $articleBanner = asset('image/og-share.jpg');
+    if (!empty($article->cover_image)) {
+        $rawCover = ltrim((string) $article->cover_image, '/');
+        $articleBanner = \Illuminate\Support\Str::startsWith($rawCover, 'http')
+            ? $rawCover
+            : (\Illuminate\Support\Str::startsWith($rawCover, ['image/', 'pilar/']) ? asset($rawCover) : asset('storage/' . $rawCover));
+    }
+@endphp
+
 @section('content')
 {{-- Load Serif Font untuk Nuansa Akademik --}}
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
@@ -74,6 +84,11 @@
                     <p class="text-slate-400 text-[10px] uppercase font-bold tracking-widest mb-0.5">ID Naskah</p>
                     <p class="text-[#052c24] font-mono font-bold text-xs">SYT-SCI-{{ strtoupper(substr(md5((string) $article->id), 0, 6)) }}</p>
                 </div>
+            </div>
+
+            {{-- Banner Kajian Ilmiah --}}
+            <div class="mt-10 rounded-[2rem] overflow-hidden border border-slate-200/80 shadow-md bg-[#052c24]">
+                <img src="{{ $articleBanner }}" alt="{{ $article->title['id'] ?? 'Kajian Ilmiah' }}" class="w-full aspect-[16/9] sm:aspect-[21/9] object-cover">
             </div>
         </div>
     </header>
@@ -167,7 +182,7 @@
                     'shareTitle' => $article->title['id'] ?? 'Kajian Ilmiah YOTA',
                     'shareDesc' => \Illuminate\Support\Str::limit(strip_tags((string) ($article->abstract['id'] ?? $article->abstract ?? '')), 150),
                     'shareCategory' => 'KAJIAN ILMIAH · YOTA',
-                    'shareImage' => asset('image/og-share.jpg'),
+                    'shareImage' => $articleBanner,
                     'shareUrl' => url()->current(),
                     'shareSlug' => $article->slug ?? 'kajian-ilmiah',
                 ])
