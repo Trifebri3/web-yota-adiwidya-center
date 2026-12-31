@@ -12,8 +12,10 @@ class PublicHubController extends Controller
     public function index(): View
     {
         $hubUrl = rtrim((string) env('YOTA_HUB_URL', 'https://hub.siyota.or.id'), '/');
+        $cacheKey = 'yota_hub_public_catalog_v2';
+        $catalog = Cache::get($cacheKey);
 
-        $catalog = Cache::remember('yota_hub_public_catalog_v1', 300, function () use ($hubUrl) {
+        if (! is_array($catalog)) {
             try {
                 $response = Http::timeout(4)
                     ->acceptJson()
@@ -21,23 +23,22 @@ class PublicHubController extends Controller
 
                 if ($response->successful()) {
                     $json = $response->json();
-                    if (is_array($json) && ! empty($json['opportunities'])) {
-                        return [
+                    if (is_array($json) && array_key_exists('opportunities', $json)) {
+                        $catalog = [
                             'is_live' => true,
                             'synced_at' => $json['synced_at'] ?? null,
                             'stats' => $json['stats'] ?? [],
-                            'opportunities' => $json['opportunities'],
+                            'opportunities' => is_array($json['opportunities']) ? $json['opportunities'] : [],
                         ];
+                        Cache::put($cacheKey, $catalog, 60);
                     }
                 }
             } catch (\Throwable $e) {
-                // Fallback ke katalog default jika hub.siyota.or.id belum dapat dijangkau
+                // Abaikan error koneksi sementara; jangan cache kegagalan
             }
+        }
 
-            return null;
-        });
-
-        $opportunities = $catalog['opportunities'] ?? $this->defaultOpportunities($hubUrl);
+        $opportunities = $catalog['opportunities'] ?? [];
         $isLiveSynced = (bool) ($catalog['is_live'] ?? false);
         $stats = $catalog['stats'] ?? [
             'published_events' => count($opportunities),
