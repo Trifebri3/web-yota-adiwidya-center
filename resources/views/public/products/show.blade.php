@@ -98,6 +98,11 @@
                             <span>Ajukan Demo / Adopsi</span>
                             <span>→</span>
                         </a>
+                        <a href="#yota-share-kit"
+                           class="flex items-center justify-between bg-white/10 hover:bg-white/20 p-4 rounded-xl transition-all text-sm font-bold border border-white/15">
+                            <span>Bagikan Story &amp; Feed</span>
+                            <span>↗</span>
+                        </a>
                     </div>
 
                     @if($product->published_by)
@@ -110,6 +115,15 @@
             </aside>
 
         </div>
+
+        @include('public.partials.social-share-kit', [
+            'shareTitle' => $prodName,
+            'shareDesc' => \Illuminate\Support\Str::limit(strip_tags((string) $product->translation('description')), 150),
+            'shareCategory' => strtoupper((string) ($product->category ?? 'INOVASI YOTA')),
+            'shareImage' => $prodBanner,
+            'shareUrl' => url()->current(),
+            'shareSlug' => \Illuminate\Support\Str::slug($prodName),
+        ])
     </div>
 </div>
 @endsection
