@@ -53,7 +53,7 @@
 <div class="hub-subbar">
   <div class="wrap hub-subbar-inner">
     <nav class="hub-subbar-nav" aria-label="Navigasi YOTA HUB">
-      <span class="hub-subbar-pill">YOTA HUB</span>
+      <span class="hub-subbar-pill" style="display:inline-flex;align-items:center;gap:6px;"><img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" style="width:16px;height:16px;object-fit:contain;" />YOTA HUB</span>
       <a href="#peluang">Jelajahi</a>
       <a href="#cara-kerja">Cara kerja</a>
       <a href="#siaga">Siaga</a>

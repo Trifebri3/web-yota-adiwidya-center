@@ -44,11 +44,11 @@
                             </a>
                             <div class="my-1.5 border-t border-slate-100"></div>
                             <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
-                                <span>YOTA Hub (Ruang Aksi &amp; Relawan)</span>
+                                <span class="inline-flex items-center gap-2"><img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-4 h-4 object-contain shrink-0" />YOTA Hub (Ruang Aksi &amp; Relawan)</span>
                                 <span class="text-xs">↗</span>
                             </a>
                             <a href="https://edu.siyota.or.id" target="_blank" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm font-medium text-[#144D29] hover:bg-[#F2F5F0] transition-colors">
-                                <span>YOTA EDU (Learning Platform)</span>
+                                <span class="inline-flex items-center gap-2"><img src="{{ asset('image/yota-edu-icon.png') }}" alt="YOTA Edu" class="w-4 h-4 object-contain shrink-0" />YOTA EDU (Learning Platform)</span>
                                 <span class="text-xs">↗</span>
                             </a>
                         </div>
@@ -61,8 +61,9 @@
                 </a>
 
                 {{-- YOTA HUB --}}
-                <a href="{{ route('public.hub.index') }}" class="px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('hub*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}">
-                    YOTA Hub
+                <a href="{{ route('public.hub.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('hub*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}">
+                    <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-4 h-4 object-contain" />
+                    <span>YOTA Hub</span>
                 </a>
 
                 {{-- DROPDOWN: PUBLIKASI & RISET --}}

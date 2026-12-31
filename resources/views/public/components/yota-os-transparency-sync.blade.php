@@ -14,6 +14,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
             <div>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#144D29] text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                    <img src="{{ asset('image/yota-os-icon.png') }}" alt="YOTA OS" class="w-3.5 h-3.5 object-contain" />
                     Sinkronisasi Langsung · os.siyota.or.id
                 </span>
                 <h2 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1.5">

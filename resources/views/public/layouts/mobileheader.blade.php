@@ -59,13 +59,22 @@
                     <a href="{{ route('public.impact-areas.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">6 Program Areas</a>
                     <a href="{{ route('public.programs.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Our Initiatives</a>
                     <a href="{{ route('public.transparansi.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Transparansi &amp; Dampak</a>
-                    <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer" class="block py-1.5 font-medium text-[#144D29]">YOTA Hub (Relawan &amp; Aksi) ↗</a>
-                    <a href="https://edu.siyota.or.id" target="_blank" class="block py-1.5 font-medium text-[#144D29]">YOTA EDU (Belajar) ↗</a>
+                    <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 py-1.5 font-medium text-[#144D29]">
+                        <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-4 h-4 object-contain shrink-0" />
+                        <span>YOTA Hub (Relawan &amp; Aksi) ↗</span>
+                    </a>
+                    <a href="https://edu.siyota.or.id" target="_blank" class="flex items-center gap-2 py-1.5 font-medium text-[#144D29]">
+                        <img src="{{ asset('image/yota-edu-icon.png') }}" alt="YOTA Edu" class="w-4 h-4 object-contain shrink-0" />
+                        <span>YOTA EDU (Belajar) ↗</span>
+                    </a>
                 </div>
             </div>
 
             <a href="{{ route('public.products.index') }}" class="block text-lg font-semibold text-slate-900 py-3.5">Products &amp; Solutions</a>
-            <a href="{{ route('public.hub.index') }}" class="block text-lg font-semibold text-[#144D29] py-3.5">YOTA Hub</a>
+            <a href="{{ route('public.hub.index') }}" class="flex items-center gap-2 text-lg font-semibold text-[#144D29] py-3.5">
+                <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-5 h-5 object-contain shrink-0" />
+                <span>YOTA Hub</span>
+            </a>
 
             <div x-data="{ open: false }" class="py-1">
                 <button type="button" @click="open = !open" class="flex justify-between items-center w-full py-3 text-lg font-semibold text-slate-900">

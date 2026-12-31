@@ -262,8 +262,8 @@
             <a href="https://hub.siyota.or.id" target="_blank" rel="noopener noreferrer"
                class="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#0D381E] to-[#144D29] hover:from-[#092715] hover:to-[#0D381E] text-white transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 ring-1 ring-[#144D29]/20">
                 <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-9 h-9 rounded-xl bg-[#BEF264] text-[#0D381E] flex items-center justify-center shrink-0 shadow-xs">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-xs p-1.5">
+                        <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-full h-full object-contain" />
                     </span>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
@@ -278,8 +278,8 @@
             <a href="https://edu.siyota.or.id" target="_blank" rel="noopener noreferrer"
                class="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-[#BEF264] hover:bg-[#b0eb4d] text-[#0D381E] transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 ring-1 ring-[#144D29]/15">
                 <div class="flex items-center gap-3 min-w-0">
-                    <span class="w-9 h-9 rounded-xl bg-[#0D381E] text-[#BEF264] flex items-center justify-center shrink-0 shadow-xs">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                    <span class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-xs p-1.5">
+                        <img src="{{ asset('image/yota-edu-icon.png') }}" alt="YOTA Edu" class="w-full h-full object-contain" />
                     </span>
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
