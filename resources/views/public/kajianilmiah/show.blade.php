@@ -4,57 +4,75 @@
 {{-- Load Serif Font untuk Nuansa Akademik --}}
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
 
-<div class="bg-white min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ lang: 'id' }">
+<div class="bg-white min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ lang: 'id', citeTab: 'apa', citeCopied: false, copyCitation(txt) { navigator.clipboard.writeText(txt); this.citeCopied = true; setTimeout(() => this.citeCopied = false, 2000); } }">
     {{-- Reading Progress Bar --}}
     <div class="fixed top-0 left-0 w-full h-1 bg-slate-100 z-[100]">
         <div class="h-full bg-[#BEF264] transition-all duration-150" id="reading-progress" style="width: 0%"></div>
     </div>
 
-    {{-- Header Section --}}
-    <header class="bg-[#F8FAFC] pt-44 pb-20 px-4 border-b border-slate-100 relative overflow-hidden">
+    {{-- Header Section (Editorial Academic) --}}
+    <header class="bg-gradient-to-b from-[#F4F8F6] to-white pt-32 sm:pt-40 pb-14 px-4 border-b border-slate-200/80 relative overflow-hidden">
         <div class="max-w-5xl mx-auto relative z-10">
-            <div class="flex flex-wrap items-center justify-between gap-6 mb-12">
-                <a href="{{ route('public.kajianilmiah.index') }}" class="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-[#052c24] transition-all group">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <a href="{{ route('public.kajianilmiah.index') }}" class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-slate-500 hover:text-[#052c24] transition-all group">
                     <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                     {{ __('scientific_show.back') }}
                 </a>
 
-                {{-- Language Switcher Luxury --}}
-                <div class="flex bg-slate-200/50 p-1.5 rounded-2xl border border-slate-200">
-                    <button @click="lang = 'id'" :class="lang === 'id' ? 'bg-white text-[#052c24] shadow-sm' : 'text-slate-400 hover:text-slate-600'" class="px-6 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">ID</button>
-                    <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-white text-[#052c24] shadow-sm' : 'text-slate-400 hover:text-slate-600'" class="px-6 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">EN</button>
+                <div class="flex items-center gap-2.5">
+                    <a href="#yota-share-kit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#052c24] text-white text-[11px] font-bold hover:bg-emerald-800 transition shadow-xs">
+                        <span>Bagikan Story / Feed</span>
+                    </a>
+                    {{-- Language Switcher Luxury --}}
+                    <div class="flex bg-slate-200/60 p-1 rounded-xl border border-slate-200">
+                        <button @click="lang = 'id'" :class="lang === 'id' ? 'bg-white text-[#052c24] shadow-sm' : 'text-slate-500 hover:text-slate-700'" class="px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">ID</button>
+                        <button @click="lang = 'en'" :class="lang === 'en' ? 'bg-white text-[#052c24] shadow-sm' : 'text-slate-500 hover:text-slate-700'" class="px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all">EN</button>
+                    </div>
                 </div>
             </div>
 
-            <h1 class="text-4xl md:text-xl font-black text-[#052c24] tracking-tighter leading-[1.1] mb-12 uppercase italic">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#052c24] text-[10px] font-extrabold uppercase tracking-widest mb-5">
+                <span>SIYOTA Scientific Repository</span>
+                <span>·</span>
+                <span>Peer-Reviewed Archive</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl md:text-[38px] font-black text-[#052c24] tracking-tight leading-[1.2] mb-10">
                 <span x-show="lang === 'id'" x-transition:enter="transition opacity duration-300">{{ $article->title['id'] }}</span>
-                <span x-show="lang === 'en'" x-transition:enter="transition opacity duration-300" x-cloak>{{ $article->title['en'] }}</span>
+                <span x-show="lang === 'en'" x-transition:enter="transition opacity duration-300" x-cloak>{{ $article->title['en'] ?? $article->title['id'] }}</span>
             </h1>
 
-            <div class="flex flex-wrap items-center gap-10 pt-10 border-t border-slate-200">
-                <div class="flex items-center gap-5">
-                    <div class="flex -space-x-4">
+            <div class="flex flex-wrap items-center gap-8 pt-8 border-t border-slate-200/80">
+                <div class="flex items-center gap-4">
+                    <div class="flex -space-x-3">
                         @forelse($article->authors as $author)
-                            <div class="w-14 h-14 rounded-full bg-[#052c24] border-4 border-[#F8FAFC] flex items-center justify-center font-black text-[#BEF264] text-xs shadow-md transition-transform hover:scale-110 hover:z-10 cursor-help" title="{{ $author->name }}">
+                            <div class="w-12 h-12 rounded-full bg-[#052c24] border-2 border-white flex items-center justify-center font-black text-[#BEF264] text-xs shadow-sm" title="{{ $author->name }}">
                                 {{ substr($author->name, 0, 1) }}
                             </div>
                         @empty
-                            <div class="w-14 h-14 rounded-full bg-slate-300 border-4 border-[#F8FAFC] flex items-center justify-center font-black text-white text-xs">P</div>
+                            <div class="w-12 h-12 rounded-full bg-[#052c24] border-2 border-white flex items-center justify-center font-black text-[#BEF264] text-xs">Y</div>
                         @endforelse
                     </div>
                     <div>
-                        <p class="text-[#052c24] font-black text-sm leading-tight uppercase tracking-tight">
+                        <p class="text-[#052c24] font-extrabold text-sm leading-tight">
                             {{ $article->authors->isEmpty() ? 'Scientific Node YOTA' : $article->authors->pluck('name')->implode(', ') }}
                         </p>
-                        <p class="text-slate-400 text-[9px] uppercase font-black tracking-widest mt-1 italic">{{ __('scientific_show.corresponding') }}</p>
+                        <p class="text-slate-500 text-[10px] uppercase font-bold tracking-widest mt-0.5">{{ __('scientific_show.corresponding') }}</p>
                     </div>
                 </div>
 
-                <div class="hidden md:block w-px h-12 bg-slate-200"></div>
+                <div class="hidden md:block w-px h-10 bg-slate-200"></div>
 
                 <div>
-                    <p class="text-slate-400 text-[9px] uppercase font-black tracking-widest mb-1">{{ __('scientific_show.published') }}</p>
-                    <p class="text-[#052c24] font-bold text-sm uppercase tracking-tighter">{{ $article->published_at->translatedFormat('d F Y') }}</p>
+                    <p class="text-slate-400 text-[10px] uppercase font-bold tracking-widest mb-0.5">{{ __('scientific_show.published') }}</p>
+                    <p class="text-[#052c24] font-bold text-sm">{{ $article->published_at->translatedFormat('d F Y') }}</p>
+                </div>
+
+                <div class="hidden md:block w-px h-10 bg-slate-200"></div>
+
+                <div>
+                    <p class="text-slate-400 text-[10px] uppercase font-bold tracking-widest mb-0.5">ID Naskah</p>
+                    <p class="text-[#052c24] font-mono font-bold text-xs">SYT-SCI-{{ strtoupper(substr(md5((string) $article->id), 0, 6)) }}</p>
                 </div>
             </div>
         </div>
@@ -80,14 +98,39 @@
 
                     @if($article->pdf_version)
                     <div class="pt-10 border-t border-slate-100">
-                        <a href="{{ asset('storage/' . $article->pdf_version) }}" target="_blank" class="flex items-center justify-between bg-[#052c24] p-6 rounded-2xl group hover:shadow-2xl hover:shadow-[#052c24]/30 transition-all transform hover:-translate-y-1">
-                            <span class="text-white font-black text-[9px] uppercase tracking-[0.2em]">{{ __('scientific_show.full_access') }}</span>
+                        <a href="{{ asset('storage/' . $article->pdf_version) }}" target="_blank" class="flex items-center justify-between bg-[#052c24] p-5 rounded-2xl group hover:shadow-xl hover:shadow-[#052c24]/25 transition-all">
+                            <span class="text-white font-black text-[10px] uppercase tracking-[0.15em]">{{ __('scientific_show.full_access') }}</span>
                             <div class="bg-[#BEF264] p-2 rounded-lg text-[#052c24]">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </div>
                         </a>
                     </div>
                     @endif
+
+                    {{-- Academic Citation Box (APA / BibTeX) --}}
+                    @php
+                        $citeAuthors = $article->authors->isEmpty() ? 'YOTA Scientific Node' : $article->authors->pluck('name')->implode(', ');
+                        $citeYear = $article->published_at?->format('Y') ?? date('Y');
+                        $citeTitle = $article->title['id'] ?? 'Kajian Ilmiah YOTA';
+                        $apaCite = "{$citeAuthors} ({$citeYear}). {$citeTitle}. SIYOTA Scientific Repository. " . url()->current();
+                        $bibCite = "@article{siyota{$citeYear},\n  author = {{$citeAuthors}},\n  title = {{$citeTitle}},\n  journal = {SIYOTA Scientific Repository},\n  year = {{$citeYear}},\n  url = {" . url()->current() . "}\n}";
+                    @endphp
+                    <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-black uppercase tracking-widest text-[#052c24]">Sitasi Akademik</span>
+                            <div class="flex gap-1">
+                                <button type="button" @click="citeTab = 'apa'" :class="citeTab === 'apa' ? 'bg-[#052c24] text-white' : 'text-slate-500'" class="px-2 py-0.5 rounded text-[9px] font-bold">APA</button>
+                                <button type="button" @click="citeTab = 'bib'" :class="citeTab === 'bib' ? 'bg-[#052c24] text-white' : 'text-slate-500'" class="px-2 py-0.5 rounded text-[9px] font-bold">BibTeX</button>
+                            </div>
+                        </div>
+                        <p x-show="citeTab === 'apa'" class="text-[11px] text-slate-600 leading-relaxed break-words">{{ $apaCite }}</p>
+                        <pre x-show="citeTab === 'bib'" x-cloak class="text-[10px] text-slate-600 overflow-x-auto whitespace-pre-wrap font-mono">{{ $bibCite }}</pre>
+                        <button type="button"
+                                @click="copyCitation(citeTab === 'apa' ? @js($apaCite) : @js($bibCite))"
+                                class="w-full py-2 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-[#052c24] hover:border-[#052c24] transition">
+                            <span x-text="citeCopied ? 'Sitasi Tersalin!' : 'Salin Sitasi'"></span>
+                        </button>
+                    </div>
                 </div>
             </aside>
 
@@ -120,8 +163,17 @@
                 </section>
                 @endforeach
 
+                @include('public.partials.social-share-kit', [
+                    'shareTitle' => $article->title['id'] ?? 'Kajian Ilmiah YOTA',
+                    'shareDesc' => \Illuminate\Support\Str::limit(strip_tags((string) ($article->abstract['id'] ?? $article->abstract ?? '')), 150),
+                    'shareCategory' => 'KAJIAN ILMIAH · YOTA',
+                    'shareImage' => asset('image/og-share.jpg'),
+                    'shareUrl' => url()->current(),
+                    'shareSlug' => $article->slug ?? 'kajian-ilmiah',
+                ])
+
                 {{-- Trust Footer --}}
-                <footer class="mt-40 p-12 bg-slate-50 rounded-[3rem] border border-slate-100 flex flex-col md:flex-row items-center gap-10">
+                <footer class="mt-14 p-10 bg-slate-50 rounded-[2.5rem] border border-slate-100 flex flex-col md:flex-row items-center gap-8">
                     <img src="{{ asset('image/haran-mascot-read.png') }}" class="w-32 h-32 grayscale brightness-110">
                     <div>
                         <h5 class="text-xs font-black text-[#052c24] uppercase tracking-widest mb-3">Arsip Terverifikasi</h5>
