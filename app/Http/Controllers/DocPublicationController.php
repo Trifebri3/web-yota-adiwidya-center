@@ -127,4 +127,12 @@ class DocPublicationController extends Controller
 
         return view('public.docs.index', compact('docs'));
     }
+
+    /**
+     * Halaman Detail Dokumen / Buku & Monograf untuk Publik
+     */
+    public function publicShow(DocPublication $doc)
+    {
+        return view('public.docs.show', compact('doc'));
+    }
 }

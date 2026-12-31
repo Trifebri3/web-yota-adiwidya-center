@@ -156,6 +156,7 @@ Route::prefix('admin/omc/docs')->as('omc.docs.')->middleware(['auth'])->group(fu
 // =============================================================
 // URL: domain.com/doc-center
 Route::get('/doc-center', [DocPublicationController::class, 'publicIndex'])->name('public.docs.index');
+Route::get('/doc-center/{doc}', [DocPublicationController::class, 'publicShow'])->name('public.docs.show');
 
 use App\Http\Controllers\OMC\ImpactReportController;
 use App\Http\Controllers\OMC\PartnerController;

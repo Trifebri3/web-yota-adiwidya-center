@@ -61,7 +61,7 @@
                      class="group bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-200/80 hover:border-[#144D29]/45 hover:shadow-lg transition-all duration-300 flex flex-col">
 
                 {{-- Cover A4 --}}
-                <div class="relative aspect-[4/5] overflow-hidden bg-[#F2F5F0]">
+                <a href="{{ route('public.docs.show', $doc->id) }}" class="relative block aspect-[4/5] overflow-hidden bg-[#F2F5F0]">
                     <img src="{{ $coverSrc }}"
                          alt="{{ $docTitle }}"
                          loading="lazy"
@@ -69,14 +69,16 @@
                     <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-[#0D381E] text-[11px] font-semibold shadow-sm">
                         {{ $docCat }}
                     </span>
-                </div>
+                </a>
 
                 {{-- Body --}}
                 <div class="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                        <h3 class="text-lg font-bold text-[#0D381E] leading-snug mb-2 line-clamp-2 group-hover:text-[#144D29] transition-colors">
-                            {{ $docTitle }}
-                        </h3>
+                        <a href="{{ route('public.docs.show', $doc->id) }}" class="block">
+                            <h3 class="text-lg font-bold text-[#0D381E] leading-snug mb-2 line-clamp-2 group-hover:text-[#144D29] transition-colors">
+                                {{ $docTitle }}
+                            </h3>
+                        </a>
                         <p class="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-5">
                             {{ $docDesc ?: 'Publikasi dan dokumen resmi Yayasan Yota Wujudkan Asa.' }}
                         </p>
@@ -86,12 +88,10 @@
                         <span class="text-xs text-slate-500">
                             {{ optional($doc->published_at)->translatedFormat('d M Y') ?? '-' }}
                         </span>
-                        <a href="{{ $doc->pdf_path }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
+                        <a href="{{ route('public.docs.show', $doc->id) }}"
                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#144D29] hover:bg-[#0D381E] text-white text-xs font-semibold transition-colors">
-                            <span>Buka Dokumen</span>
-                            <span>↗</span>
+                            <span>Lihat Detail</span>
+                            <span>→</span>
                         </a>
                     </div>
                 </div>
