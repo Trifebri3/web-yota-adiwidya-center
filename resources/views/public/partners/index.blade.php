@@ -6,6 +6,8 @@
 @php
     $lang = app()->getLocale();
     $initialRole = request()->query('role', 'all');
+    $partnerItems = $partnerItems ?? \App\Models\Partner::getActiveCatalog();
+    $roleDefinitions = $roleDefinitions ?? \App\Models\Partner::roleDefinitions();
 @endphp
 
 @include('public.components.page-hero', [

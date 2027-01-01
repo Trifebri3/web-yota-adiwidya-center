@@ -21,7 +21,9 @@ class PublicPartnerController extends Controller
 
         // Mengelompokkan berdasarkan tipe untuk layout yang lebih rapi di view (Opsional)
         $groupedPartners = $partners->groupBy('type');
+        $partnerItems = Partner::getActiveCatalog();
+        $roleDefinitions = Partner::roleDefinitions();
 
-        return view('public.partners.index', compact('partners', 'groupedPartners'));
+        return view('public.partners.index', compact('partners', 'groupedPartners', 'partnerItems', 'roleDefinitions'));
     }
 }
