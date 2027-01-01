@@ -224,7 +224,7 @@ class PublicationController extends Controller
 
     public function rejectHub(Request $request, Publication $publication)
     {
-        $notes = $request->input('reviewer_notes', 'Konten belum memenuhi standar publikasi YOTA.');
+        $notes = $request->input('reviewer_notes') ?: 'Konten belum memenuhi standar publikasi YOTA.';
         $logs = $this->appendRevisionLog($publication->revision_logs, 'rejected', $notes);
 
         $publication->update([
@@ -300,7 +300,7 @@ class PublicationController extends Controller
 
     public function rejectScientificHub(Request $request, ScientificArticle $article)
     {
-        $notes = $request->input('reviewer_notes', 'Kajian ilmiah belum memenuhi standar publikasi.');
+        $notes = $request->input('reviewer_notes') ?: 'Kajian ilmiah belum memenuhi standar publikasi.';
         $logs = $this->appendRevisionLog($article->revision_logs, 'rejected', $notes);
 
         $article->update([
@@ -316,14 +316,14 @@ class PublicationController extends Controller
             ->with('success', 'Kiriman Kajian Ilmiah ditolak dan disinkronkan ke YOTA HUB.');
     }
 
-    private function appendRevisionLog($existing, string $action, string $message): array
+    private function appendRevisionLog($existing, string $action, ?string $message = ''): array
     {
         $logs = is_array($existing) ? $existing : [];
         $logs[] = [
             'sender' => (auth()->user()?->name ?? 'Admin OMC') . ' (OMC)',
             'role' => 'reviewer',
             'action' => $action,
-            'message' => $message,
+            'message' => (string) ($message ?? ''),
             'at' => now()->format('d M Y H:i'),
         ];
 
