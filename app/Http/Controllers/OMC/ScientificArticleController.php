@@ -15,7 +15,15 @@ class ScientificArticleController extends Controller
     public function index()
     {
         // Load relasi 'authors' (Many-to-Many) untuk menghindari N+1
-        $articles = ScientificArticle::with('authors')->latest()->paginate(10);
+        $query = ScientificArticle::with('authors');
+        if (\Illuminate\Support\Facades\Schema::hasColumn('scientific_articles', 'source_platform')) {
+            $query->where(function ($q) {
+                $q->where('source_platform', '!=', 'hub')
+                    ->orWhereNull('source_platform')
+                    ->orWhere('status', 'approved');
+            });
+        }
+        $articles = $query->latest()->paginate(10);
         return view('omc.publikasi.ilmiah.index', compact('articles'));
     }
 

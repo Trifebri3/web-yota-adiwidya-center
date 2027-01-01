@@ -18,6 +18,11 @@ class PublicationController extends Controller
     public function index(Request $request)
     {
         $baseQuery = Publication::query()
+            ->where(function ($q) {
+                $q->where('source_platform', '!=', 'hub')
+                    ->orWhereNull('source_platform')
+                    ->orWhere('status', 'approved');
+            })
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($sub) use ($search) {
                     $sub->where('title->id', 'like', "%{$search}%")

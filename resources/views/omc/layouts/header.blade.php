@@ -59,6 +59,27 @@
             Rilis Berita & Publikasi
         </a>
 
+        @php
+            $hubPendingCount = 0;
+            try {
+                if (\Illuminate\Support\Facades\Schema::hasColumn('publications', 'source_platform')) {
+                    $hubPendingCount += \App\Models\Publication::where('source_platform', 'hub')->whereIn('status', ['pending_review', 'needs_revision'])->count();
+                }
+                if (\Illuminate\Support\Facades\Schema::hasColumn('scientific_articles', 'source_platform')) {
+                    $hubPendingCount += \App\Models\ScientificArticle::where('source_platform', 'hub')->whereIn('status', ['pending_review', 'needs_revision'])->count();
+                }
+            } catch (\Throwable) {}
+        @endphp
+        <a href="{{ route('omc.review-hub') }}" class="nav-link {{ request()->routeIs('omc.review-hub*') ? 'active' : '' }}">
+            <span class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </span>
+            <span>Review Kiriman HUB</span>
+            @if($hubPendingCount > 0)
+                <span style="margin-left:auto;background:#f59e0b;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;">{{ $hubPendingCount }}</span>
+            @endif
+        </a>
+
         <a href="{{ route('omc.docs.index') }}" class="nav-link {{ request()->routeIs('omc.docs.*') ? 'active' : '' }}">
             <span class="nav-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
