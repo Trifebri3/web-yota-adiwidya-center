@@ -86,6 +86,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 ['insert', ['link', 'picture', 'hr']],
                 ['view', ['fullscreen', 'codeview']]
             ],
+            popover: {
+                image: [
+                    ['image', ['resizeFull', 'resizeHalf', 'resizeQuarter', 'resizeNone']],
+                    ['float', ['floatLeft', 'floatRight', 'floatNone']],
+                    ['remove', ['removeMedia']]
+                ]
+            },
             styleTags: [
                 'p',
                 { title: 'Heading 2 (Sub-Bab)', tag: 'h2', className: '', value: 'h2' },
