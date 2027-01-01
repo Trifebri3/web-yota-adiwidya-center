@@ -214,6 +214,8 @@
 @php
     $liveProgramCount = 0;
     $livePubCount = 0;
+    $liveBeneficiariesDisplay = '1.000+';
+    $liveOsProjectsCount = 0;
     try {
         if (\Illuminate\Support\Facades\Schema::hasTable('programs')) {
             $liveProgramCount = \App\Models\Program::count();
@@ -224,7 +226,19 @@
         if (\Illuminate\Support\Facades\Schema::hasTable('scientific_articles')) {
             $livePubCount += \App\Models\ScientificArticle::count();
         }
+        if (\Illuminate\Support\Facades\Schema::hasTable('impact_reports')) {
+            $globalImpact = \App\Models\ImpactReport::getGlobalStatistics();
+            $beneficiaryStat = $globalImpact->get('penerima-manfaat');
+            if ($beneficiaryStat && (float) $beneficiaryStat['value'] > 0) {
+                $liveBeneficiariesDisplay = number_format((int) round((float) $beneficiaryStat['value']), 0, ',', '.') . ($beneficiaryStat['symbol'] ?? '+');
+            }
+            $osStat = $globalImpact->get('proyek-lapangan-yota-os');
+            if ($osStat) {
+                $liveOsProjectsCount = (int) round((float) $osStat['value']);
+            }
+        }
     } catch (\Throwable $e) {}
+    $liveProgramTotal = $liveProgramCount + $liveOsProjectsCount;
 @endphp
 <section class="bg-white/80 backdrop-blur-sm border-b border-slate-200/60 py-8 md:py-12 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -237,23 +251,23 @@
                     Mengembangkan manusia, memberdayakan masyarakat, menjaga ekosistem, dan memajukan inovasi nyata.
                 </h2>
             </div>
-            <div class="lg:col-span-6 grid grid-cols-4 gap-3 sm:gap-6 lg:border-l lg:border-slate-200 lg:pl-10">
-                <div>
-                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">6</div>
+            <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 lg:border-l lg:border-slate-200 lg:pl-8">
+                <a href="{{ route('public.impact-areas.index') }}" class="group block rounded-xl p-2 -m-2 hover:bg-[#F2F5F0] transition">
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight group-hover:text-[#0D381E]">6</div>
                     <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Bidang Program</div>
-                </div>
-                <div>
-                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">1.000+</div>
-                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Penerima Manfaat</div>
-                </div>
-                <div>
-                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">{{ $liveProgramCount }}</div>
-                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Program &amp; Aksi</div>
-                </div>
-                <div>
-                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight">{{ $livePubCount }}</div>
-                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Publikasi &amp; Riset</div>
-                </div>
+                </a>
+                <a href="{{ route('public.impact.index') }}" class="group block rounded-xl p-2 -m-2 hover:bg-[#F2F5F0] transition">
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight group-hover:text-[#0D381E]">{{ $liveBeneficiariesDisplay }}</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Penerima Manfaat ↗</div>
+                </a>
+                <a href="{{ route('public.programs.index') }}" class="group block rounded-xl p-2 -m-2 hover:bg-[#F2F5F0] transition">
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight group-hover:text-[#0D381E]">{{ $liveProgramTotal }}</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Program &amp; Aksi ↗</div>
+                </a>
+                <a href="{{ route('public.publications.index') }}" class="group block rounded-xl p-2 -m-2 hover:bg-[#F2F5F0] transition">
+                    <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight group-hover:text-[#0D381E]">{{ $livePubCount }}</div>
+                    <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Publikasi &amp; Riset ↗</div>
+                </a>
             </div>
         </div>
 

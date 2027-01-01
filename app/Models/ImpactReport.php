@@ -42,26 +42,35 @@ public static function getGlobalStatistics()
     $allReports = self::where('is_verified', true)->get();
     $totals = [];
 
+    $normalizeStat = static function (string $label): array {
+        $slug = \Illuminate\Support\Str::slug($label);
+
+        return match (true) {
+            in_array($slug, ['penerima-manfaat', 'penerima-manfaat-langsung', 'total-penerima-manfaat', 'beneficiaries', 'peserta-terdampak'], true) => ['penerima-manfaat', 'Penerima Manfaat', 'Beneficiaries'],
+            in_array($slug, ['relawan', 'relawan-terlibat', 'volunteer', 'volunteers'], true) => ['relawan', 'Relawan Terlibat', 'Volunteers'],
+            in_array($slug, ['program', 'program-aksi', 'kegiatan', 'aksi-lapangan'], true) => ['program-aksi', 'Program & Aksi', 'Programs & Actions'],
+            in_array($slug, ['pohon-tertanam', 'bibit-tertanam', 'penanaman-pohon'], true) => ['pohon-tertanam', 'Pohon Tertanam', 'Trees Planted'],
+            default => [$slug, $label, $label],
+        };
+    };
+
     foreach ($allReports as $report) {
         if ($report->stats_data) {
             foreach ($report->stats_data as $stat) {
-                // Buat slug key yang unik agar "Anak" dan "anak" dianggap sama
-                $key = \Illuminate\Support\Str::slug($stat['label_id']);
+                [$key, $labelId, $labelEn] = $normalizeStat((string) ($stat['label_id'] ?? 'Dampak'));
 
-                // Bersihkan angka: Hapus semua karakter kecuali angka dan titik/koma
-                $cleanValue = preg_replace('/[^0-9.]/', '', $stat['value']);
+                // Bersihkan angka: Hapus semua karakter kecuali angka dan titik
+                $cleanValue = preg_replace('/[^0-9.]/', '', (string) ($stat['value'] ?? '0'));
                 $value = (float) $cleanValue;
-
-                // Ambil simbol (seperti +, %, k) untuk ditampilkan di UI
-                $symbol = preg_replace('/[0-9.,]/', '', $stat['value']);
+                $symbol = preg_replace('/[0-9.,\s]/', '', (string) ($stat['value'] ?? ''));
 
                 if (!isset($totals[$key])) {
                     $totals[$key] = [
                         'value' => 0,
-                        'label_id' => $stat['label_id'],
-                        'label_en' => $stat['label_en'] ?? $stat['label_id'],
+                        'label_id' => $labelId,
+                        'label_en' => $stat['label_en'] ?? $labelEn,
                         'sub_id' => $stat['sub_id'] ?? '',
-                        'symbol' => $symbol ?: '+' // Default + jika tidak ada simbol
+                        'symbol' => $symbol ?: '+',
                     ];
                 }
                 $totals[$key]['value'] += $value;
@@ -69,7 +78,37 @@ public static function getGlobalStatistics()
         }
     }
 
-    // Mengembalikan semua koleksi (Tanpa take(4)) agar tabel bisa menampilkan semuanya
+    // Gabungkan data nyata dari YOTA OS (Proyek & Penerima Manfaat Lapangan)
+    try {
+        $osSnapshot = app(\App\Services\YotaOsTransparencyClient::class)->getSnapshot();
+        $osBeneficiaries = (int) ($osSnapshot['summary']['total_beneficiaries_actual'] ?? 0);
+        $osProjects = (int) ($osSnapshot['summary']['projects_count'] ?? 0);
+
+        if ($osBeneficiaries > 0) {
+            if (!isset($totals['penerima-manfaat'])) {
+                $totals['penerima-manfaat'] = [
+                    'value' => 0,
+                    'label_id' => 'Penerima Manfaat',
+                    'label_en' => 'Beneficiaries',
+                    'sub_id' => 'Impact Report + YOTA OS',
+                    'symbol' => '+',
+                ];
+            }
+            $totals['penerima-manfaat']['value'] += $osBeneficiaries;
+        }
+
+        if ($osProjects > 0) {
+            $totals['proyek-lapangan-yota-os'] = [
+                'value' => $osProjects,
+                'label_id' => 'Proyek Lapangan (YOTA OS)',
+                'label_en' => 'Field Projects (YOTA OS)',
+                'sub_id' => 'Tersinkronisasi langsung',
+                'symbol' => '',
+            ];
+        }
+    } catch (\Throwable) {
+    }
+
     return collect($totals)->sortByDesc('value');
 }
 // app/Models/ImpactReport.php
