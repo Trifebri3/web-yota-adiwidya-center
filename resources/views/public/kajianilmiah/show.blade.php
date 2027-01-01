@@ -200,7 +200,7 @@
                         <div class="h-px flex-grow bg-slate-100"></div>
                     </div>
 
-                    <div class="prose prose-slate prose-xl max-w-none text-slate-700 leading-[1.8] scientific-body overflow-hidden">
+                    <div class="yota-rich-prose prose prose-slate prose-xl max-w-none text-slate-700 leading-[1.8] scientific-body overflow-hidden">
                         <div x-show="lang === 'id'" x-transition:enter="transition opacity duration-500">{!! $article->{$dbField}['id'] !!}</div>
                         <div x-show="lang === 'en'" x-transition:enter="transition opacity duration-500" x-cloak>{!! $article->{$dbField}['en'] !!}</div>
                     </div>
@@ -413,4 +413,5 @@
     .scientific-body th, .scientific-body td { border: 1px solid #e2e8f0; padding: 1rem; text-align: left; font-size: 0.9rem !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
     [x-cloak] { display: none !important; }
 </style>
+@include('public.partials.rich-content-styles')
 @endsection

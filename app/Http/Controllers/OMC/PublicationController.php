@@ -69,8 +69,8 @@ class PublicationController extends Controller
                 'en' => $data['desc_en']
             ],
             'content' => [
-                'id' => $converter->convert($request->content_id)->getContent(),
-                'en' => $converter->convert($request->content_en)->getContent(),
+                'id' => $this->normalizeContent($request->content_id, $converter),
+                'en' => $this->normalizeContent($request->content_en, $converter),
             ],
         ]);
 
@@ -103,8 +103,8 @@ class PublicationController extends Controller
                 'en' => $request->desc_en
             ],
             'content' => [
-                'id' => $converter->convert($request->content_id)->getContent(),
-                'en' => $converter->convert($request->content_en)->getContent(),
+                'id' => $this->normalizeContent($request->content_id, $converter),
+                'en' => $this->normalizeContent($request->content_en, $converter),
             ],
             'published_at' => $request->published_at,
         ];
@@ -218,6 +218,20 @@ class PublicationController extends Controller
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Kiriman ditandai ditolak dan status disinkronkan ke YOTA HUB.');
+    }
+
+    private function normalizeContent(?string $raw, CommonMarkConverter $converter): string
+    {
+        $text = trim((string) $raw);
+        if ($text === '') {
+            return '';
+        }
+
+        if ($text !== strip_tags($text)) {
+            return preg_replace('/<(script|iframe|object|embed)\b[^>]*>.*?<\/\1>/is', '', $text) ?? $text;
+        }
+
+        return $converter->convert($text)->getContent();
     }
 
     private function notifyHubStatus(Publication $publication, string $status, ?string $notes = null): void

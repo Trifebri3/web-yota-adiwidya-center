@@ -199,10 +199,11 @@
         </div>
         @endif
 
-        {{-- 4. CLEAN ARTICLE BODY (ELEGANT PROSE) --}}
-        <div id="article-body-wrapper" class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed">
+        {{-- 4. CLEAN ARTICLE BODY (ELEGANT PROSE + AUTO-RAPIH WORD/EDITOR) --}}
+        <div id="article-body-wrapper" class="yota-rich-prose prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed">
             {!! $articleContent !!}
         </div>
+        @include('public.partials.rich-content-styles')
 
         {{-- 5. DOKUMEN LAMPIRAN PDF (JIKA ADA) --}}
         @if($publication->pdf_file)
