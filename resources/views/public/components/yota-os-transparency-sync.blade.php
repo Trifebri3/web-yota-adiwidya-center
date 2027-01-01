@@ -11,20 +11,25 @@
 <section id="transparansi-yota-os" class="py-10 md:py-20 bg-[#EFF4EE]/70 backdrop-blur-[2px]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-10">
         <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4">
-            <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#144D29] text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
-                    <img src="{{ asset('image/yota-os-icon.png') }}" alt="YOTA OS" class="w-3.5 h-3.5 object-contain" />
-                    Sinkronisasi Langsung · os.siyota.or.id
-                </span>
-                <h2 class="text-xl sm:text-3xl font-bold text-slate-900 mt-1.5">
-                    Transparansi Proyek, Progres &amp; Dampak Lapangan
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex items-center gap-2.5 rounded-2xl bg-white border border-slate-200/80 px-4 py-2 shadow-xs">
+                        <img src="{{ asset('image/yota-os-logo.png') }}" alt="YOTA OS" class="h-7 sm:h-9 w-auto object-contain" />
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-[#144D29] text-[10px] sm:text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+                        Sinkronisasi Langsung · os.siyota.or.id
+                    </span>
+                </div>
+                <h2 class="text-xl sm:text-3xl font-bold text-slate-900">
+                    Proyek Terbaru yang Dikelola Melalui YOTA OS
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
-                    Data proyek, capaian program, penerima manfaat, titik lokasi GIS, dan jejak karbon terverifikasi langsung dari YOTA OS.
+                <p class="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                    Data proyek lapangan terbaru, progres pelaksanaan, penerima manfaat, titik lokasi GIS, dan jejak karbon yang dikelola serta diverifikasi langsung melalui sistem operasional YOTA OS.
                 </p>
             </div>
-            <a href="{{ route('public.transparansi.index') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#144D29] text-white text-xs sm:text-sm font-medium hover:bg-emerald-900 transition self-start">
+            <a href="{{ route('public.transparansi.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#144D29] text-white text-xs sm:text-sm font-medium hover:bg-emerald-900 transition self-start shrink-0">
                 Portal Transparansi →
             </a>
         </div>
