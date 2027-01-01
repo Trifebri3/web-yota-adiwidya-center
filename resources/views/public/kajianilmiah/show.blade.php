@@ -141,7 +141,9 @@
                     {{-- Academic Citation Box (APA / BibTeX) --}}
                     @php
                         $citeAuthors = $article->authors->isEmpty()
-                            ? 'YOTA Scientific Node'
+                            ? ($article->hub_author_name
+                                ? $article->hub_author_name . (!empty($article->co_authors) ? ', dkk.' : '')
+                                : 'YOTA Scientific Node')
                             : ($article->authors->count() > 2 ? $article->authors->first()->name . ', dkk.' : $article->authors->pluck('name')->implode(', '));
                         $citeYear = $article->published_at?->format('Y') ?? date('Y');
                         $citeTitle = $article->title['id'] ?? 'Kajian Ilmiah YOTA';

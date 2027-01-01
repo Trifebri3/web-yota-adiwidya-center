@@ -53,7 +53,9 @@
                 $authorSuffix = $curLang === 'en' ? ', et al.' : ', dkk.';
                 $authorName = $art->authors->count() > 0
                     ? $art->authors->first()->name . ($art->authors->count() > 1 ? $authorSuffix : '')
-                    : 'Tim Riset YOTA';
+                    : ($art->hub_author_name
+                        ? $art->hub_author_name . (!empty($art->co_authors) ? $authorSuffix : '')
+                        : 'Tim Riset YOTA');
                 $artBanner = asset('image/og-share.jpg');
                 if (!empty($art->cover_image)) {
                     $rawCover = ltrim((string) $art->cover_image, '/');

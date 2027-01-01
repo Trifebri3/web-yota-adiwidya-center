@@ -125,7 +125,9 @@
     @php
         $title = $article->title[$lang] ?? $article->title['id'] ?? 'Kajian Ilmiah SIYOTA';
         $authors = $article->authors->isEmpty()
-            ? 'Scientific Node YOTA'
+            ? ($article->hub_author_name
+                ? $article->hub_author_name . (!empty($article->co_authors) ? ', ' . implode(', ', $article->co_authors) : '')
+                : 'Scientific Node YOTA')
             : $article->authors->pluck('name')->implode(', ');
         $abstractHtml = $article->abstract[$lang] ?? $article->abstract['id'] ?? '';
         $abstractText = trim(strip_tags((string) $abstractHtml));

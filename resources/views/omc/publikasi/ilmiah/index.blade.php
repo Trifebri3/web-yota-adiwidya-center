@@ -56,6 +56,11 @@
                             </td>
 
                             <td class="p-8">
+                                @php
+                                    $omcAuthorName = $art->authors->count() > 0
+                                        ? $art->authors->pluck('name')->first() . ($art->authors->count() > 1 ? ', dkk.' : '')
+                                        : ($art->hub_author_name ? $art->hub_author_name . (!empty($art->co_authors) ? ', dkk.' : '') : 'Pusat Informasi');
+                                @endphp
                                 <div class="flex items-center gap-3">
                                     <div class="flex -space-x-3">
                                         @if($art->authors->count() > 0)
@@ -69,12 +74,16 @@
                                                     +{{ $art->authors->count() - 3 }}
                                                 </div>
                                             @endif
+                                        @elseif(!empty($art->hub_author_name))
+                                            <div class="w-8 h-8 rounded-full bg-[#052c24] border-2 border-white flex items-center justify-center text-[10px] font-black text-[#BEF264]" title="{{ $art->hub_author_name }}">
+                                                {{ strtoupper(substr($art->hub_author_name, 0, 1)) }}
+                                            </div>
                                         @else
                                             <div class="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-black text-slate-400">P</div>
                                         @endif
                                     </div>
                                     <span class="text-[11px] font-bold text-slate-600">
-                                        {{ $art->authors->count() > 0 ? $art->authors->pluck('name')->first() . ($art->authors->count() > 1 ? ' et al.' : '') : 'Pusat Informasi' }}
+                                        {{ $omcAuthorName }}
                                     </span>
                                 </div>
                             </td>
