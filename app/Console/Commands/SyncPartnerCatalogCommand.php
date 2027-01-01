@@ -21,10 +21,18 @@ class SyncPartnerCatalogCommand extends Command
 
         $catalog = [
             [
+                'name' => 'Pertamina Foundation',
+                'match' => ['pertamina foundation', 'pertamina', 'pf muda', 'fpmuda'],
+                'type' => 'Funding',
+                'order' => 1,
+                'desc_id' => 'Mitra pemberi dana hibah dan dukungan program melalui program PFmuda (Pertamina Foundation Muda) untuk penguatan aksi sosial dan lingkungan.',
+                'desc_en' => 'Grant funding and program support partner through the PFmuda (Pertamina Foundation Muda) program for social and environmental impact.',
+            ],
+            [
                 'name' => 'PT Yota Inovasi Nusantara',
                 'match' => ['yota inovasi nusantara'],
                 'type' => 'Funding',
-                'order' => 1,
+                'order' => 2,
                 'desc_id' => 'Donatur dan sponsor utama penyelenggaraan program, kolaborasi pengembangan web gratis dengan dukungan penuh, penyediaan perangkat, serta dukungan dokumentasi kegiatan.',
                 'desc_en' => 'Primary donor and sponsor for program execution, free web development collaboration with full support, equipment provisioning, and activity documentation.',
             ],
