@@ -37,7 +37,7 @@ public static function getLatestFootprint()
 }
 // app/Models/ImpactReport.php
 
-public static function getGlobalStatistics()
+public static function getGlobalStatistics(bool $includeZero = false)
 {
     $allReports = self::where('is_verified', true)->get();
 
@@ -157,9 +157,12 @@ public static function getGlobalStatistics()
         }
     }
 
-    return collect($pillars)
-        ->filter(fn (array $item) => $item['value'] > 0)
-        ->sortByDesc('value');
+    $result = collect($pillars);
+    if (! $includeZero) {
+        $result = $result->filter(fn (array $item) => $item['value'] > 0);
+    }
+
+    return $result->sortByDesc('value');
 }
 
 public static function getTotalBeneficiaries(): int

@@ -15,7 +15,7 @@ class ImpactReportController extends Controller
      */
     public function index()
     {
-        $publicSummary = ImpactReport::getGlobalStatistics();
+        $publicSummary = ImpactReport::getGlobalStatistics(includeZero: true);
 
         return view('omc.impact.index', compact('publicSummary'));
     }
