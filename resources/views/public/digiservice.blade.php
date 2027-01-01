@@ -8,6 +8,7 @@
         activeTarget: 0,
         activePackage: 'gratis',
         activeStep: 0,
+        activeShowcase: 0,
         openFaq: 0
      }">
 
@@ -251,6 +252,131 @@
         </div>
     </section>
 
+    {{-- CONTOH WEBSITE & PURWARUPA DIGISERVICE --}}
+    <section class="py-16 max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Contoh Website DigiService</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Showcase Model Website &amp; CMS Komunitas</h2>
+                <p class="text-xs text-slate-600 mt-1">Pilih kategori di bawah untuk melihat pratinjau struktur website yang dapat dibangun melalui program DigiService.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                @foreach(['Portal Desa Wisata', 'Katalog UMKM', 'Sekolah & Pesantren', 'Komunitas Pemuda'] as $wIdx => $wLabel)
+                    <button type="button" @click="activeShowcase = {{ $wIdx }}"
+                            :class="activeShowcase === {{ $wIdx }} ? 'bg-[#052c24] text-[#BEF264] border-[#052c24]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#144D29]'"
+                            class="px-4 py-2 rounded-full border text-xs font-extrabold transition">
+                        {{ $wLabel }}
+                    </button>
+                @endforeach
+            </div>
+        </div>
+
+        @php
+            $showcases = [
+                [
+                    'badge' => 'Destinasi & Storytelling',
+                    'title' => 'Portal Desa Wisata & Ekowisata',
+                    'url' => 'wisata-desa.siyota.org',
+                    'tier' => 'Community Service (Gratis)',
+                    'desc' => 'Menampilkan potensi alam, rute kunjungan, cerita budaya lokal, paket edukasi wisata, serta tombol reservasi informasi terhubung WhatsApp atau formulir.',
+                    'features' => ['Galeri Destinasi & Peta Rute', 'Artikel Cerita Lokal (CMS)', 'Formulir Reservasi Kunjungan', 'Optimasi Tampilan Mobile'],
+                    'accent' => 'from-emerald-900 to-[#052c24]',
+                    'cards' => ['Pesona Alam & Air Terjun', 'Paket Edukasi Budaya', 'Homestay & Pemandu Lokal'],
+                ],
+                [
+                    'badge' => 'Digitalisasi UMKM',
+                    'title' => 'Katalog Produk & Profil Usaha Lokal',
+                    'url' => 'katalog-umkm.siyota.org',
+                    'tier' => 'Community Service / Custom',
+                    'desc' => 'Membantu kelompok usaha dan pengrajin menampilkan katalog produk lengkap dengan harga, deskripsi bahan, kisah produksi, dan tautan pemesanan langsung.',
+                    'features' => ['Etalase Produk per Kategori', 'Profil Pengrajin & Kelompok', 'Tombol Order Langsung', 'Update Stok & Harga Mudah'],
+                    'accent' => 'from-[#144D29] to-teal-900',
+                    'cards' => ['Olahan Pangan Lokal', 'Kerajinan Tangan', 'Kopi & Hasil Kebun'],
+                ],
+                [
+                    'badge' => 'Lembaga Pendidikan',
+                    'title' => 'Portal Informasi Sekolah & Pesantren',
+                    'url' => 'pesantren-digital.siyota.org',
+                    'tier' => 'Community Service (Gratis)',
+                    'desc' => 'Menghadirkan pusat informasi resmi lembaga pendidikan: profil kurikulum, berita kegiatan santri/siswa, galeri prestasi, dan alur pendaftaran peserta didik baru.',
+                    'features' => ['Berita & Pengumuman Resmi', 'Profil Program & Asrama', 'Info Pendaftaran Online', 'Arsip Dokumen & Unduhan'],
+                    'accent' => 'from-teal-900 to-[#04211b]',
+                    'cards' => ['Profil & Visi Lembaga', 'Berita Kegiatan Santri', 'Portal Informasi PPDB'],
+                ],
+                [
+                    'badge' => 'Organisasi & Pemuda',
+                    'title' => 'Hub Gerakan Sosial & Komunitas',
+                    'url' => 'gerakan-pemuda.siyota.org',
+                    'tier' => 'Community Service / Custom',
+                    'desc' => 'Wadah publikasi resmi organisasi kepemudaan, karang taruna, atau komunitas budaya untuk mendokumentasikan aksi sosial dan membuka kolaborasi relawan.',
+                    'features' => ['Agenda & Rekap Kegiatan', 'Pendaftaran Anggota/Relawan', 'Laporan Dampak Sederhana', 'Integrasi Media Sosial'],
+                    'accent' => 'from-[#052c24] to-emerald-800',
+                    'cards' => ['Aksi Sosial & Lingkungan', 'Open Recruitment Relawan', 'Jurnal & Dokumentasi'],
+                ],
+            ];
+        @endphp
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
+            @foreach($showcases as $wIdx => $sc)
+                <div x-show="activeShowcase === {{ $wIdx }}" x-transition class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    {{-- MINI BROWSER MOCKUP --}}
+                    <div class="lg:col-span-7 rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-[#F8FAF8]">
+                        <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            </div>
+                            <div class="flex-1 max-w-sm bg-white border border-slate-200 rounded-lg px-3 py-1 text-[11px] font-mono text-slate-500 truncate text-center">
+                                https://{{ $sc['url'] }}
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-emerald-100 text-[#144D29] text-[10px] font-black">LIVE CMS</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="rounded-2xl bg-gradient-to-br {{ $sc['accent'] }} text-white p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#BEF264] text-[#052c24] text-[10px] font-black uppercase">{{ $sc['badge'] }}</span>
+                                <h4 class="text-lg font-black">{{ $sc['title'] }}</h4>
+                                <p class="text-[11px] text-emerald-100/85 leading-relaxed">{{ $sc['desc'] }}</p>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2.5">
+                                @foreach($sc['cards'] as $cardTitle)
+                                    <div class="rounded-xl bg-white border border-slate-200 p-3">
+                                        <div class="h-10 rounded-lg bg-emerald-50 border border-emerald-100 mb-2 flex items-center justify-center">
+                                            <span class="w-4 h-4 rounded-full bg-[#144D29]/20"></span>
+                                        </div>
+                                        <p class="text-[11px] font-extrabold text-[#052c24] leading-snug">{{ $cardTitle }}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- DETAIL FITUR & CTA --}}
+                    <div class="lg:col-span-5 space-y-5">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[#144D29] text-[10px] font-black uppercase">{{ $sc['tier'] }}</span>
+                            <h3 class="text-2xl font-black text-[#052c24] mt-2">{{ $sc['title'] }}</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">{{ $sc['desc'] }}</p>
+                        </div>
+                        <div class="space-y-2">
+                            @foreach($sc['features'] as $feat)
+                                <div class="rounded-xl bg-[#F4F6F4] px-4 py-2.5 flex items-center gap-2.5 text-xs font-bold text-[#052c24]">
+                                    <span class="w-5 h-5 rounded-md bg-[#BEF264] text-[#052c24] flex items-center justify-center text-[10px] font-black shrink-0">✓</span>
+                                    <span>{{ $feat }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                        <a href="https://form.siyota.or.id/f/registrasi-program-digiservice" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-black uppercase hover:bg-[#144D29] transition">
+                            <span>Ajukan Website Model Ini</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
     {{-- FAQ INTERAKTIF --}}
     <section class="py-16 max-w-4xl mx-auto px-6 lg:px-8 space-y-6">
         <div class="text-center">
@@ -261,7 +387,7 @@
         @foreach([
             ['Apakah Program Community Service benar-benar gratis?', 'Ya, 100% gratis untuk komunitas/lembaga sosial yang memenuhi asesmen awal. Subdomain dan hosting dikelola oleh tim YOTA.'],
             ['Berapa lama proses pembuatan hingga website tayang?', 'Rata-rata 7–14 hari kerja setelah materi konten dan MoU dilengkapi pada Langkah 03.'],
-            ['Apa bedanya DigiService dan RUMA?', 'DigiService berfokus pada transformasi digital (website, CMS, katalog UMKM, portal desa), sedangkan RUMA berfokus pada rumah kolaborasi, mentoring program, dan penguatan kapasitas komunitas.'],
+            ['Apa bedanya DigiService dan RUMA?', 'DigiService berfokus pada transformasi digital (website, CMS, katalog UMKM, portal desa), sedangkan RUMA (Ruang Usaha Masyarakat) berfokus pada pendampingan kelompok lokal untuk hasil hutan, kebun, dan pertanian.'],
         ] as $fIdx => [$q, $a])
             <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
                 <button type="button" @click="openFaq = (openFaq === {{ $fIdx }} ? -1 : {{ $fIdx }})"
