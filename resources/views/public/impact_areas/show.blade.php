@@ -98,7 +98,7 @@
             $pubCnt = \Illuminate\Support\Facades\Schema::hasTable('publications')
                 ? \App\Models\Publication::where('is_verified', true)->count() : 0;
             $sciCnt = \Illuminate\Support\Facades\Schema::hasTable('scientific_articles')
-                ? \App\Models\ScientificArticle::count() : 0;
+                ? \App\Models\ScientificArticle::where('is_verified', true)->count() : 0;
             $totalPublications = $pubCnt + $sciCnt;
         } catch (\Throwable $e) {}
     }

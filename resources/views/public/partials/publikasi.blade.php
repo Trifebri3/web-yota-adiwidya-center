@@ -16,7 +16,7 @@
         ->get();
 
     $opinion = Post::latest()->first();
-    $scientific = ScientificArticle::latest()->first();
+    $scientific = ScientificArticle::where('is_verified', true)->latest('published_at')->first();
 
     $resolveImg = function (?string $path) {
         if (!$path) return asset('noimage.svg');

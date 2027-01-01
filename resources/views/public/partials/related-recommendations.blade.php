@@ -5,6 +5,7 @@
     $excludeDocId = $excludeDocId ?? null;
 
     $relArticles = \App\Models\Publication::query()
+        ->where('is_verified', true)
         ->when($excludePubId, fn ($q) => $q->where('id', '!=', $excludePubId))
         ->latest('published_at')
         ->limit(2)

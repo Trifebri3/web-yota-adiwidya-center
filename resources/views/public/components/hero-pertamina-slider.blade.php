@@ -246,7 +246,7 @@
             $livePubCount += \App\Models\Publication::where('is_verified', true)->count();
         }
         if (\Illuminate\Support\Facades\Schema::hasTable('scientific_articles')) {
-            $livePubCount += \App\Models\ScientificArticle::count();
+            $livePubCount += \App\Models\ScientificArticle::where('is_verified', true)->count();
         }
         if (\Illuminate\Support\Facades\Schema::hasTable('impact_reports')) {
             $totalBeneficiaries = \App\Models\ImpactReport::getTotalBeneficiaries();
