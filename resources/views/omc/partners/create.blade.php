@@ -72,7 +72,9 @@
                 <div>
                     <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Peran / Kategori Mitra</label>
                     <select name="type" required class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm font-black text-[#052c24] focus:ring-2 focus:ring-lime-500 transition-all">
-                        <option value="Funding">Mitra Pendanaan &amp; Sponsor (Pemberi Dana)</option>
+                        <option value="Funding_Sponsor">Funding &amp; Sponsor (Keduanya)</option>
+                        <option value="Funding">Pendanaan / Hibah (Funding Saja)</option>
+                        <option value="Sponsor">Sponsor (Sponsor Saja)</option>
                         <option value="Collaboration">Mitra Kolaborasi Program</option>
                         <option value="Support">Mitra Pendukung &amp; Teknis (Support)</option>
                         <option value="Beneficiary">Lembaga / Komunitas Penerima Manfaat</option>

@@ -80,7 +80,9 @@
                     <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Peran / Kategori Mitra</label>
                     <select name="type" required class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm font-black text-[#052c24] focus:ring-2 focus:ring-lime-500 transition-all">
                         @foreach([
-                            'Funding' => 'Mitra Pendanaan & Sponsor (Pemberi Dana)',
+                            'Funding_Sponsor' => 'Funding & Sponsor (Keduanya)',
+                            'Funding' => 'Pendanaan / Hibah (Funding Saja)',
+                            'Sponsor' => 'Sponsor (Sponsor Saja)',
                             'Collaboration' => 'Mitra Kolaborasi Program',
                             'Support' => 'Mitra Pendukung & Teknis (Support)',
                             'Beneficiary' => 'Lembaga / Komunitas Penerima Manfaat',

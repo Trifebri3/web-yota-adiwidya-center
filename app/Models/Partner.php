@@ -58,12 +58,26 @@ class Partner extends Model
     public static function roleDefinitions(): array
     {
         return [
-            'funding' => [
-                'id' => 'Pendanaan & Sponsor',
+            'funding_sponsor' => [
+                'id' => 'Funding & Sponsor',
                 'en' => 'Funding & Sponsors',
-                'desc_id' => 'Mitra pemberi dana, hibah, dan sponsorship yang mendukung keberlanjutan program YOTA.',
-                'desc_en' => 'Funding, grant, and sponsorship partners supporting YOTA program sustainability.',
-                'badge' => 'bg-amber-50 text-amber-800 border-amber-200',
+                'desc_id' => 'Mitra yang berkontribusi sekaligus sebagai pemberi dana (funding) dan sponsor kegiatan YOTA.',
+                'desc_en' => 'Partners contributing both as funding donors and event/program sponsors.',
+                'badge' => 'bg-amber-50 text-amber-800 border-amber-300',
+            ],
+            'funding' => [
+                'id' => 'Pendanaan (Funding)',
+                'en' => 'Funding & Grants',
+                'desc_id' => 'Mitra pemberi dana hibah dan pendanaan program untuk keberlanjutan dampak YOTA.',
+                'desc_en' => 'Grant and funding partners supporting YOTA program sustainability.',
+                'badge' => 'bg-yellow-50 text-yellow-800 border-yellow-200',
+            ],
+            'sponsor' => [
+                'id' => 'Sponsor',
+                'en' => 'Sponsors',
+                'desc_id' => 'Mitra sponsor yang mendukung produksi, kebutuhan acara, maupun operasional program YOTA.',
+                'desc_en' => 'Sponsor partners supporting production, event needs, and program operations.',
+                'badge' => 'bg-orange-50 text-orange-800 border-orange-200',
             ],
             'collaboration' => [
                 'id' => 'Kolaborasi Program',
@@ -106,7 +120,9 @@ class Partner extends Model
     public static function mapRole(?string $rawType): string
     {
         return match (strtolower(trim((string) $rawType))) {
-            'funding', 'sponsor', 'donor', 'corporate' => 'funding',
+            'funding_sponsor', 'funding & sponsor', 'both', 'donor_sponsor' => 'funding_sponsor',
+            'funding', 'donor', 'grant', 'hibah' => 'funding',
+            'sponsor', 'corporate' => 'sponsor',
             'collaboration', 'ngo' => 'collaboration',
             'support', 'technical', 'media' => 'support',
             'beneficiary', 'penerima manfaat', 'school', 'pesantren' => 'beneficiary',
