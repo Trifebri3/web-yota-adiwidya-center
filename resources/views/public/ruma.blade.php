@@ -57,7 +57,7 @@
 
                 <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
                     <div class="col-span-2 rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/9] relative group">
-                        <img src="{{ asset('image/fyota1.jpg') }}" alt="Pendampingan Kelompok Tani & Hutan RUMA" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <img src="{{ asset('image/ai-ruma-hero.jpg') }}" alt="Ilustrasi RUMA Ruang Usaha Masyarakat Hasil Hutan, Kebun & Pertanian" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#052c24]/85 via-transparent to-transparent flex items-end p-4">
                             <span class="text-xs font-bold text-[#BEF264]">Penguatan Ekonomi Hutan, Kebun &amp; Pertanian Lokal</span>
                         </div>
