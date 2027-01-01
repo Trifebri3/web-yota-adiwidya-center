@@ -3,11 +3,17 @@
 @section('title', 'BioTag by YOTA — Pemetaan Titik Pohon & Konservasi | SIYOTA.OR.ID')
 
 @section('content')
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
 <div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]"
      x-data="{
         activeFeature: 0,
         activeZoneId: null,
         activeTreeId: 'BT-ZA-001',
+        zoneMap: null,
+        treeMap: null,
+        treeMarkers: {},
         zones: [
             {
                 id: 'zona-a',
@@ -15,6 +21,13 @@
                 name: 'Zona Penyangga Mata Air',
                 elevation: '1.150 – 1.290 mdpl',
                 slope: '18° – 25° (Sedang)',
+                color: '#BEF264',
+                polygon: [
+                    [-7.1810, 107.6110],
+                    [-7.1810, 107.6155],
+                    [-7.1848, 107.6158],
+                    [-7.1850, 107.6108]
+                ],
                 soil: {
                     ph: '6.3 (Netral-Subur)',
                     nitrogen: '0.42% (Tinggi)',
@@ -25,9 +38,9 @@
                 },
                 summary: 'Area tangkapan air dengan tutupan tajuk rapat dan tingkat kelembapan tanah stabil sepanjang tahun.',
                 trees: [
-                    { id: 'BT-ZA-001', species: 'Pohon Endemik Penyerap Air', planted: '14 Jan 2026', height: '245 cm', diameter: '6.4 cm', coords: '-7.3812, 107.4981', lastChecked: '28 Des 2026', health: 'Sangat Sehat', healthScore: 96, healthColor: 'emerald', x: 28, y: 38, photo: '{{ asset('image/ai-biotag-hero.jpg') }}', note: 'Tajuk daun rimbun, perakaran kuat menahan resapan air.' },
-                    { id: 'BT-ZA-002', species: 'Bambu Konservasi Hulu', planted: '20 Feb 2026', height: '380 cm', diameter: '8.1 cm', coords: '-7.3819, 107.4987', lastChecked: '26 Des 2026', health: 'Sehat · Tumbuh Aktif', healthScore: 92, healthColor: 'emerald', x: 64, y: 32, photo: '{{ asset('image/ai-ruma-hero.jpg') }}', note: 'Rumpun mulai melebar, efektif mengikat tanah di tepi alur air.' },
-                    { id: 'BT-ZA-003', species: 'Suren Pelindung Kanopi', planted: '05 Mar 2026', height: '190 cm', diameter: '4.2 cm', coords: '-7.3825, 107.4979', lastChecked: '22 Des 2026', health: 'Pantau Hama Ringan', healthScore: 78, healthColor: 'amber', x: 48, y: 68, photo: '{{ asset('image/ai-biotag-hero.jpg') }}', note: 'Pertumbuhan batang baik, perlu pembersihan gulma di sekitar pangkal.' }
+                    { id: 'BT-ZA-001', species: 'Pohon Endemik Penyerap Air', planted: '14 Jan 2026', height: '245 cm', diameter: '6.4 cm', lat: -7.1822, lng: 107.6124, coords: '-7.18220, 107.61240', lastChecked: '28 Des 2026', health: 'Sangat Sehat', healthScore: 96, healthColor: 'emerald', photo: '{{ asset('image/biotag-tree-1.jpg') }}', note: 'Tajuk daun rimbun, tag identitas terpasang rapi, perakaran kuat menahan resapan air.' },
+                    { id: 'BT-ZA-002', species: 'Bambu Konservasi Hulu', planted: '20 Feb 2026', height: '380 cm', diameter: '8.1 cm', lat: -7.1828, lng: 107.6143, coords: '-7.18280, 107.61430', lastChecked: '26 Des 2026', health: 'Sehat · Tumbuh Aktif', healthScore: 92, healthColor: 'emerald', photo: '{{ asset('image/biotag-tree-2.jpg') }}', note: 'Rumpun mulai melebar, efektif mengikat tanah di tepi alur air.' },
+                    { id: 'BT-ZA-003', species: 'Suren Pelindung Kanopi', planted: '05 Mar 2026', height: '190 cm', diameter: '4.2 cm', lat: -7.1839, lng: 107.6131, coords: '-7.18390, 107.61310', lastChecked: '22 Des 2026', health: 'Pantau Hama Ringan', healthScore: 78, healthColor: 'amber', photo: '{{ asset('image/biotag-tree-1.jpg') }}', note: 'Pertumbuhan batang baik, perlu pembersihan gulma di sekitar pangkal.' }
                 ]
             },
             {
@@ -36,6 +49,13 @@
                 name: 'Zona Konservasi Lereng',
                 elevation: '980 – 1.140 mdpl',
                 slope: '28° – 38° (Curam)',
+                color: '#34D399',
+                polygon: [
+                    [-7.1812, 107.6164],
+                    [-7.1815, 107.6215],
+                    [-7.1852, 107.6210],
+                    [-7.1850, 107.6162]
+                ],
                 soil: {
                     ph: '5.9 (Agak Masam)',
                     nitrogen: '0.34% (Sedang)',
@@ -46,8 +66,8 @@
                 },
                 summary: 'Area penguatan tebing dan mitigasi erosi dengan kombinasi tanaman berakar dalam dan penahan lereng.',
                 trees: [
-                    { id: 'BT-ZB-011', species: 'Bambu Tali Penahan Tebing', planted: '10 Feb 2026', height: '320 cm', diameter: '7.0 cm', coords: '-7.3904, 107.5012', lastChecked: '29 Des 2026', health: 'Sehat · Akar Kuat', healthScore: 94, healthColor: 'emerald', x: 35, y: 45, photo: '{{ asset('image/ai-ruma-hero.jpg') }}', note: 'Struktur akar serabut padat menahan limpasan air hujan.' },
-                    { id: 'BT-ZB-012', species: 'Kaliandra Penstabil Tanah', planted: '18 Mar 2026', height: '215 cm', diameter: '4.9 cm', coords: '-7.3910, 107.5018', lastChecked: '24 Des 2026', health: 'Sehat · Tumbuh Aktif', healthScore: 89, healthColor: 'emerald', x: 70, y: 55, photo: '{{ asset('image/ai-biotag-hero.jpg') }}', note: 'Bintil akar pengikat nitrogen berkembang sangat baik.' }
+                    { id: 'BT-ZB-011', species: 'Bambu Tali Penahan Tebing', planted: '10 Feb 2026', height: '320 cm', diameter: '7.0 cm', lat: -7.1826, lng: 107.6180, coords: '-7.18260, 107.61800', lastChecked: '29 Des 2026', health: 'Sehat · Akar Kuat', healthScore: 94, healthColor: 'emerald', photo: '{{ asset('image/biotag-tree-2.jpg') }}', note: 'Struktur akar serabut padat menahan limpasan air hujan.' },
+                    { id: 'BT-ZB-012', species: 'Kaliandra Penstabil Tanah', planted: '18 Mar 2026', height: '215 cm', diameter: '4.9 cm', lat: -7.1838, lng: 107.6198, coords: '-7.18380, 107.61980', lastChecked: '24 Des 2026', health: 'Sehat · Tumbuh Aktif', healthScore: 89, healthColor: 'emerald', photo: '{{ asset('image/biotag-tree-1.jpg') }}', note: 'Bintil akar pengikat nitrogen berkembang sangat baik.' }
                 ]
             },
             {
@@ -56,6 +76,13 @@
                 name: 'Zona Agroforestri Produktif',
                 elevation: '820 – 970 mdpl',
                 slope: '10° – 16° (Landai)',
+                color: '#A3E635',
+                polygon: [
+                    [-7.1856, 107.6115],
+                    [-7.1856, 107.6208],
+                    [-7.1892, 107.6202],
+                    [-7.1890, 107.6118]
+                ],
                 soil: {
                     ph: '6.4 (Ideal Produktif)',
                     nitrogen: '0.45% (Tinggi)',
@@ -66,11 +93,57 @@
                 },
                 summary: 'Zona integrasi tanaman pelindung hutan dengan komoditas kebun bernilai ekonomi bagi kelompok pengelola.',
                 trees: [
-                    { id: 'BT-ZC-021', species: 'Kopi Arabika Naungan', planted: '02 Jan 2026', height: '165 cm', diameter: '3.8 cm', coords: '-7.4015, 107.5103', lastChecked: '30 Des 2026', health: 'Sangat Sehat · Berbunga', healthScore: 97, healthColor: 'emerald', x: 32, y: 58, photo: '{{ asset('image/ai-ruma-hero.jpg') }}', note: 'Mulai memasuki fase generatif dengan naungan optimal 45%.' },
-                    { id: 'BT-ZC-022', species: 'Alpukat Pelindung Tajuk', planted: '12 Feb 2026', height: '230 cm', diameter: '5.6 cm', coords: '-7.4021, 107.5110', lastChecked: '27 Des 2026', health: 'Sehat · Tumbuh Aktif', healthScore: 91, healthColor: 'emerald', x: 66, y: 38, photo: '{{ asset('image/ai-biotag-hero.jpg') }}', note: 'Cabang primer simetris dan bebas serangan hama batang.' }
+                    { id: 'BT-ZC-021', species: 'Kopi Arabika Naungan', planted: '02 Jan 2026', height: '165 cm', diameter: '3.8 cm', lat: -7.1870, lng: 107.6142, coords: '-7.18700, 107.61420', lastChecked: '30 Des 2026', health: 'Sangat Sehat · Berbunga', healthScore: 97, healthColor: 'emerald', photo: '{{ asset('image/biotag-tree-3.jpg') }}', note: 'Mulai memasuki fase generatif dengan naungan optimal 45%.' },
+                    { id: 'BT-ZC-022', species: 'Alpukat Pelindung Tajuk', planted: '12 Feb 2026', height: '230 cm', diameter: '5.6 cm', lat: -7.1875, lng: 107.6182, coords: '-7.18750, 107.61820', lastChecked: '27 Des 2026', health: 'Sehat · Tumbuh Aktif', healthScore: 91, healthColor: 'emerald', photo: '{{ asset('image/biotag-tree-1.jpg') }}', note: 'Cabang primer simetris dan bebas serangan hama batang.' }
                 ]
             }
         ],
+        init() {
+            this.$nextTick(() => this.initZoneMap());
+        },
+        initZoneMap() {
+            if (this.zoneMap || !window.L || !this.$refs.zoneMapContainer) return;
+            this.zoneMap = L.map(this.$refs.zoneMapContainer, { attributionControl: false, scrollWheelZoom: false }).setView([-7.1850, 107.6160], 15);
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(this.zoneMap);
+            const bounds = [];
+            this.zones.forEach((zone) => {
+                const poly = L.polygon(zone.polygon, { color: zone.color, weight: 2.5, fillColor: zone.color, fillOpacity: 0.24 }).addTo(this.zoneMap);
+                poly.bindTooltip(`${zone.code} · ${zone.name} (${zone.trees.length} Titik)`, { sticky: true });
+                poly.on('click', () => this.enterZone(zone.id));
+                zone.polygon.forEach(pt => bounds.push(pt));
+            });
+            if (bounds.length) this.zoneMap.fitBounds(bounds, { padding: [24, 24] });
+        },
+        renderTreeMap(zone) {
+            if (!window.L || !this.$refs.treeMapContainer) return;
+            if (this.treeMap) {
+                this.treeMap.remove();
+                this.treeMap = null;
+            }
+            this.treeMarkers = {};
+            this.treeMap = L.map(this.$refs.treeMapContainer, { attributionControl: false, scrollWheelZoom: false });
+            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(this.treeMap);
+            const poly = L.polygon(zone.polygon, { color: zone.color, weight: 2.5, fillColor: zone.color, fillOpacity: 0.14 }).addTo(this.treeMap);
+            this.treeMap.fitBounds(poly.getBounds(), { padding: [28, 28] });
+            zone.trees.forEach((tree) => {
+                const icon = L.divIcon({
+                    className: 'biotag-pin-wrapper',
+                    html: `<div style=\"background:#052c24;color:#BEF264;border:2px solid #BEF264;padding:3px 8px;border-radius:9999px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.45);\">${tree.id}</div>`,
+                    iconSize: [78, 24],
+                    iconAnchor: [39, 12]
+                });
+                const marker = L.marker([tree.lat, tree.lng], { icon }).addTo(this.treeMap);
+                marker.on('click', () => this.selectTree(tree.id));
+                this.treeMarkers[tree.id] = marker;
+            });
+        },
+        selectTree(treeId) {
+            this.activeTreeId = treeId;
+            const tree = this.currentTree;
+            if (tree && this.treeMap) {
+                this.treeMap.panTo([tree.lat, tree.lng], { animate: true });
+            }
+        },
         get currentZone() {
             return this.zones.find(z => z.id === this.activeZoneId) || null;
         },
@@ -83,7 +156,14 @@
             const z = this.zones.find(item => item.id === zoneId);
             if (z && z.trees.length) {
                 this.activeTreeId = z.trees[0].id;
+                this.$nextTick(() => this.renderTreeMap(z));
             }
+        },
+        backToZones() {
+            this.activeZoneId = null;
+            this.$nextTick(() => {
+                if (this.zoneMap) this.zoneMap.invalidateSize();
+            });
         }
      }">
 
@@ -217,59 +297,22 @@
                 <p class="text-xs text-slate-600 mt-1">Klik salah satu zona kawasan pada peta untuk masuk, lalu klik titik pohon untuk melihat foto identitas, koordinat, kondisi kesehatan, dan unsur hara zona.</p>
             </div>
             <div x-show="activeZoneId !== null" x-cloak>
-                <button type="button" @click="activeZoneId = null"
+                <button type="button" @click="backToZones()"
                         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-[#052c24] hover:border-[#144D29] shadow-xs transition">
                     <span>← Kembali ke Peta Zona Kawasan</span>
                 </button>
             </div>
         </div>
 
-        {{-- LEVEL 1: PETA ZONA KAWASAN --}}
+        {{-- LEVEL 1: PETA ZONA KAWASAN (SATELIT REALISTIS TANPA LABEL NAMA TEMPAT) --}}
         <div x-show="activeZoneId === null" x-transition class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div class="lg:col-span-7 rounded-3xl bg-[#04211b] border border-emerald-900/40 p-5 sm:p-6 text-white shadow-xl relative overflow-hidden">
                 <div class="flex items-center justify-between mb-4">
-                    <span class="px-3 py-1 rounded-full bg-white/10 text-[#BEF264] text-[10px] font-black uppercase tracking-wider">Peta Topografi Zona Kawasan</span>
-                    <span class="text-[11px] text-emerald-100/75">Klik Zona untuk Masuk</span>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-[#BEF264] text-[10px] font-black uppercase tracking-wider">Peta Satelit Zona Kawasan</span>
+                    <span class="text-[11px] text-emerald-100/75">Klik Area Zona untuk Masuk</span>
                 </div>
 
-                {{-- SVG PETA KAWASAN INTERAKTIF --}}
-                <div class="relative rounded-2xl bg-[#062b23] border border-white/10 overflow-hidden aspect-[16/10]">
-                    <svg viewBox="0 0 800 500" class="w-full h-full">
-                        {{-- Garis kontur topografi --}}
-                        <path d="M0,120 Q200,80 400,130 T800,100" fill="none" stroke="rgba(190,242,100,0.12)" stroke-width="1.5"/>
-                        <path d="M0,220 Q220,170 430,240 T800,190" fill="none" stroke="rgba(190,242,100,0.12)" stroke-width="1.5"/>
-                        <path d="M0,330 Q260,290 480,350 T800,310" fill="none" stroke="rgba(190,242,100,0.12)" stroke-width="1.5"/>
-                        <path d="M120,0 Q180,250 140,500" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="3" stroke-dasharray="6 6"/>
-
-                        {{-- Zona A --}}
-                        <g @click="enterZone('zona-a')" class="cursor-pointer group">
-                            <path d="M60,70 L320,55 L350,235 L95,250 Z" fill="rgba(190,242,100,0.18)" stroke="#BEF264" stroke-width="2.5" class="group-hover:fill-[rgba(190,242,100,0.32)] transition"/>
-                            <circle cx="155" cy="140" r="6" fill="#BEF264"/>
-                            <circle cx="235" cy="120" r="6" fill="#BEF264"/>
-                            <circle cx="205" cy="195" r="6" fill="#BEF264"/>
-                            <text x="115" y="105" fill="#FFFFFF" font-size="15" font-weight="800">ZONA A · Mata Air</text>
-                            <text x="115" y="228" fill="#BEF264" font-size="12" font-weight="700">3 Titik Pohon · Klik Masuk →</text>
-                        </g>
-
-                        {{-- Zona B --}}
-                        <g @click="enterZone('zona-b')" class="cursor-pointer group">
-                            <path d="M390,75 L730,90 L705,275 L375,245 Z" fill="rgba(52,211,153,0.16)" stroke="#34D399" stroke-width="2.5" class="group-hover:fill-[rgba(52,211,153,0.30)] transition"/>
-                            <circle cx="490" cy="160" r="6" fill="#34D399"/>
-                            <circle cx="615" cy="180" r="6" fill="#34D399"/>
-                            <text x="425" y="120" fill="#FFFFFF" font-size="15" font-weight="800">ZONA B · Lereng Konservasi</text>
-                            <text x="425" y="228" fill="#6EE7B7" font-size="12" font-weight="700">2 Titik Pohon · Klik Masuk →</text>
-                        </g>
-
-                        {{-- Zona C --}}
-                        <g @click="enterZone('zona-c')" class="cursor-pointer group">
-                            <path d="M130,285 L645,295 L685,445 L100,435 Z" fill="rgba(163,230,53,0.15)" stroke="#A3E635" stroke-width="2.5" class="group-hover:fill-[rgba(163,230,53,0.28)] transition"/>
-                            <circle cx="290" cy="365" r="6" fill="#A3E635"/>
-                            <circle cx="485" cy="350" r="6" fill="#A3E635"/>
-                            <text x="165" y="330" fill="#FFFFFF" font-size="15" font-weight="800">ZONA C · Agroforestri Produktif</text>
-                            <text x="165" y="415" fill="#BEF264" font-size="12" font-weight="700">2 Titik Pohon · Klik Masuk →</text>
-                        </g>
-                    </svg>
-                </div>
+                <div x-ref="zoneMapContainer" class="relative z-10 rounded-2xl border border-white/15 overflow-hidden h-[340px] sm:h-[400px] bg-[#062b23]"></div>
             </div>
 
             {{-- DAFTAR ZONA KAWASAN --}}
@@ -357,31 +400,11 @@
                                 <span class="text-[11px] text-emerald-100/80">Klik pin pohon untuk detail</span>
                             </div>
 
-                            <div class="relative rounded-2xl bg-[#07352b] border border-white/15 aspect-[4/3] overflow-hidden">
-                                {{-- Grid & Kontur Zona --}}
-                                <svg viewBox="0 0 400 300" class="absolute inset-0 w-full h-full pointer-events-none">
-                                    <path d="M0,75 Q120,45 250,90 T400,65" fill="none" stroke="rgba(190,242,100,0.16)" stroke-width="1.5"/>
-                                    <path d="M0,165 Q140,130 270,180 T400,150" fill="none" stroke="rgba(190,242,100,0.16)" stroke-width="1.5"/>
-                                    <path d="M0,245 Q160,220 290,255 T400,235" fill="none" stroke="rgba(190,242,100,0.16)" stroke-width="1.5"/>
-                                </svg>
-
-                                {{-- Pin Titik Pohon --}}
-                                <template x-for="tree in currentZone.trees" :key="tree.id">
-                                    <button type="button" @click="activeTreeId = tree.id"
-                                            :style="`left: ${tree.x}%; top: ${tree.y}%;`"
-                                            class="absolute -translate-x-1/2 -translate-y-1/2 group focus:outline-none">
-                                        <span class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[10px] font-black shadow-lg transition"
-                                              :class="activeTreeId === tree.id ? 'bg-[#BEF264] text-[#052c24] scale-110 ring-4 ring-[#BEF264]/35' : 'bg-white text-[#052c24] hover:bg-[#BEF264]'">
-                                            <span class="w-2 h-2 rounded-full" :class="tree.healthColor === 'emerald' ? 'bg-emerald-600' : 'bg-amber-500'"></span>
-                                            <span x-text="tree.id"></span>
-                                        </span>
-                                    </button>
-                                </template>
-                            </div>
+                            <div x-ref="treeMapContainer" class="relative z-10 rounded-2xl border border-white/15 h-[320px] sm:h-[360px] overflow-hidden bg-[#07352b]"></div>
 
                             <div class="flex flex-wrap gap-2">
                                 <template x-for="tree in currentZone.trees" :key="'btn-' + tree.id">
-                                    <button type="button" @click="activeTreeId = tree.id"
+                                    <button type="button" @click="selectTree(tree.id)"
                                             :class="activeTreeId === tree.id ? 'bg-[#BEF264] text-[#052c24]' : 'bg-white/10 text-white hover:bg-white/20'"
                                             class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition" x-text="tree.id + ' · ' + tree.species">
                                     </button>
