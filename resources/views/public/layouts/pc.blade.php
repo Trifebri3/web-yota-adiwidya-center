@@ -55,10 +55,49 @@
                     </div>
                 </div>
 
-                {{-- PRODUCTS & SOLUTIONS --}}
-                <a href="{{ route('public.products.index') }}" class="whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('innovation*') ? 'text-[#144D29] font-semibold' : '' }}">
-                    Products &amp; Solutions
-                </a>
+                {{-- DROPDOWN: PRODUCTS & SOLUTIONS --}}
+                <div class="relative group" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false">
+                    <button type="button"
+                            class="whitespace-nowrap flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] focus:outline-none {{ request()->is('innovation*') || request()->is('digiservice*') || request()->is('ruma*') || request()->is('biotag*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}"
+                            :aria-expanded="open"
+                            aria-haspopup="true">
+                        <span>Products &amp; Solutions</span>
+                        <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" :class="open ? 'rotate-180 text-[#144D29]' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div x-show="open" x-transition.opacity.duration.150ms class="absolute left-0 w-80 pt-2 z-50" style="display: none;">
+                        <div class="bg-white shadow-xl rounded-2xl p-2.5 border border-slate-200/80">
+                            <a href="{{ route('public.products.index') }}" class="block px-3.5 py-2.5 rounded-xl hover:bg-[#F2F5F0] transition-colors">
+                                <span class="block text-sm font-semibold text-slate-900">Katalog Produk &amp; Inovasi</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">Teknologi tepat guna &amp; perangkat YOTA</span>
+                            </a>
+                            <div class="my-1.5 border-t border-slate-100"></div>
+                            <p class="px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">The Community Space</p>
+                            <a href="{{ route('public.digiservice') }}" class="flex items-center gap-3 px-3.5 py-2 rounded-xl hover:bg-[#F2F5F0] transition-colors">
+                                <img src="{{ asset('image/logo-digiservice.png') }}" alt="DigiService" class="w-6 h-6 object-contain shrink-0" />
+                                <div>
+                                    <span class="block text-sm font-semibold text-[#0D381E]">DigiService</span>
+                                    <span class="block text-[11px] text-slate-500">Website CMS &amp; Transformasi Digital</span>
+                                </div>
+                            </a>
+                            <a href="{{ route('public.ruma') }}" class="flex items-center gap-3 px-3.5 py-2 rounded-xl hover:bg-[#F2F5F0] transition-colors">
+                                <img src="{{ asset('image/logo-ruma.png') }}" alt="RUMA" class="w-6 h-6 object-contain shrink-0" />
+                                <div>
+                                    <span class="block text-sm font-semibold text-[#0D381E]">RUMA (Ruang Usaha Masyarakat)</span>
+                                    <span class="block text-[11px] text-slate-500">Pendampingan Hutan, Kebun &amp; Tani</span>
+                                </div>
+                            </a>
+                            <a href="{{ route('public.biotag') }}" class="flex items-center gap-3 px-3.5 py-2 rounded-xl hover:bg-[#F2F5F0] transition-colors">
+                                <img src="{{ asset('image/logo-biotag.png') }}" alt="BioTag" class="w-6 h-6 object-contain shrink-0" />
+                                <div>
+                                    <span class="block text-sm font-semibold text-[#0D381E]">BioTag by YOTA</span>
+                                    <span class="block text-[11px] text-slate-500">Geo-Tagging Titik Pohon &amp; Konservasi</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
 
                 {{-- YOTA HUB --}}
                 <a href="{{ route('public.hub.index') }}" class="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-lg transition-colors hover:text-[#144D29] hover:bg-[#F2F5F0] {{ request()->is('hub*') ? 'text-[#144D29] font-semibold bg-[#F2F5F0]' : '' }}">

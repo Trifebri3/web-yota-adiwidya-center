@@ -70,7 +70,27 @@
                 </div>
             </div>
 
-            <a href="{{ route('public.products.index') }}" class="block text-lg font-semibold text-slate-900 py-3.5">Products &amp; Solutions</a>
+            <div x-data="{ open: false }" class="py-1">
+                <button type="button" @click="open = !open" class="flex justify-between items-center w-full py-3 text-lg font-semibold text-slate-900">
+                    <span>Products &amp; Solutions</span>
+                    <svg :class="open ? 'rotate-180' : ''" class="w-4 h-4 transition-transform text-[#144D29]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <div x-show="open" x-collapse class="pl-3 pb-3 space-y-2 text-sm text-slate-600">
+                    <a href="{{ route('public.products.index') }}" class="block py-1.5 font-medium hover:text-[#144D29]">Katalog Produk &amp; Inovasi</a>
+                    <a href="{{ route('public.digiservice') }}" class="flex items-center gap-2 py-1.5 font-medium text-[#144D29]">
+                        <img src="{{ asset('image/logo-digiservice.png') }}" alt="DigiService" class="w-4 h-4 object-contain shrink-0" />
+                        <span>DigiService</span>
+                    </a>
+                    <a href="{{ route('public.ruma') }}" class="flex items-center gap-2 py-1.5 font-medium text-[#144D29]">
+                        <img src="{{ asset('image/logo-ruma.png') }}" alt="RUMA" class="w-4 h-4 object-contain shrink-0" />
+                        <span>RUMA (Ruang Usaha Masyarakat)</span>
+                    </a>
+                    <a href="{{ route('public.biotag') }}" class="flex items-center gap-2 py-1.5 font-medium text-[#144D29]">
+                        <img src="{{ asset('image/logo-biotag.png') }}" alt="BioTag" class="w-4 h-4 object-contain shrink-0" />
+                        <span>BioTag by YOTA</span>
+                    </a>
+                </div>
+            </div>
             <a href="{{ route('public.hub.index') }}" class="flex items-center gap-2 text-lg font-semibold text-[#144D29] py-3.5">
                 <img src="{{ asset('image/yota-hub-icon.png') }}" alt="YOTA Hub" class="w-5 h-5 object-contain shrink-0" />
                 <span>YOTA Hub</span>
