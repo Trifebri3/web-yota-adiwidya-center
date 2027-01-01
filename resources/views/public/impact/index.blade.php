@@ -170,10 +170,9 @@
                 @foreach($sdgAlignments as $sdg)
                 <article class="rounded-[2rem] bg-white border p-7 transition-all duration-300 shadow-sm hover:shadow-xl {{ $activeSdg === $sdg['num'] ? 'border-[#052c24] ring-2 ring-lime-400 shadow-lg' : 'border-slate-100' }}">
                     <div class="flex items-start justify-between gap-4 mb-5">
-                        <div style="background-color: {{ $sdg['color'] }};" class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center text-white font-black shadow-md shrink-0">
-                            <span class="text-[9px] uppercase tracking-wider opacity-90">SDG</span>
-                            <span class="text-xl leading-none">{{ $sdg['num'] }}</span>
-                        </div>
+                        <img src="{{ asset('image/sdgs/sdg-' . $sdg['num'] . '.png') }}"
+                             alt="SDG {{ $sdg['num'] }} - {{ $sdg['name'] }}"
+                             class="w-16 h-16 rounded-2xl object-cover shadow-md shrink-0" loading="lazy" />
                         <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full text-right">
                             {{ $sdg['pillar'] }}
                         </span>

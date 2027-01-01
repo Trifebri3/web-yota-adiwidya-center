@@ -191,24 +191,24 @@
                     </template>
                 </div>
 
-                <div class="flex items-center gap-3 ml-auto">
-                    {{-- SDGs Relevant to YOTA Vision & 6 Pillars --}}
-                    <div class="hidden sm:flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 px-3 py-2">
-                        <span class="text-[9px] font-bold uppercase tracking-[0.14em] text-white/80 pr-1">UN SDGs</span>
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 ml-auto">
+                    {{-- SDGs Relevant to YOTA Vision & 6 Pillars (Tampil di Mobile & Desktop) --}}
+                    <div class="flex items-center gap-1.5 sm:gap-2 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 px-2.5 sm:px-3 py-1.5 sm:py-2">
+                        <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.12em] text-white/85 pr-0.5 whitespace-nowrap">UN SDGs</span>
                         @foreach([
-                            ['num' => 4,  'title' => 'SDG 4: Quality Education', 'bg' => '#C5192D'],
-                            ['num' => 9,  'title' => 'SDG 9: Innovation & Infrastructure', 'bg' => '#FD6925'],
-                            ['num' => 11, 'title' => 'SDG 11: Sustainable Communities & Disaster Resilience', 'bg' => '#FD9D24'],
-                            ['num' => 13, 'title' => 'SDG 13: Climate Action', 'bg' => '#3F7E44'],
-                            ['num' => 15, 'title' => 'SDG 15: Life on Land', 'bg' => '#56C02B'],
-                            ['num' => 17, 'title' => 'SDG 17: Partnerships for the Goals', 'bg' => '#19486A'],
+                            ['num' => 4,  'title' => 'SDG 4: Quality Education'],
+                            ['num' => 9,  'title' => 'SDG 9: Industry, Innovation & Infrastructure'],
+                            ['num' => 11, 'title' => 'SDG 11: Sustainable Cities & Communities'],
+                            ['num' => 13, 'title' => 'SDG 13: Climate Action'],
+                            ['num' => 15, 'title' => 'SDG 15: Life on Land'],
+                            ['num' => 17, 'title' => 'SDG 17: Partnerships for the Goals'],
                         ] as $sdg)
                             <a href="{{ route('public.impact.index', ['sdg' => $sdg['num']]) }}#sdgs"
                                title="{{ $sdg['title'] }} — Klik untuk detail di halaman Impact"
-                               style="background-color: {{ $sdg['bg'] }};"
-                               class="w-8 h-8 rounded-lg flex flex-col items-center justify-center text-white font-black text-[11px] leading-none shadow-sm ring-1 ring-white/25 hover:scale-110 hover:ring-white transition-transform">
-                                <span class="text-[7px] font-bold opacity-85">SDG</span>
-                                <span>{{ $sdg['num'] }}</span>
+                               class="block shrink-0 rounded-lg overflow-hidden shadow-sm ring-1 ring-white/25 hover:scale-110 hover:ring-white transition-transform">
+                                <img src="{{ asset('image/sdgs/sdg-' . $sdg['num'] . '.png') }}"
+                                     alt="{{ $sdg['title'] }}"
+                                     class="w-7 h-7 sm:w-9 sm:h-9 object-cover block" loading="lazy" />
                             </a>
                         @endforeach
                     </div>
