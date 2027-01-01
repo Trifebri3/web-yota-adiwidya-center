@@ -227,10 +227,9 @@
             $livePubCount += \App\Models\ScientificArticle::count();
         }
         if (\Illuminate\Support\Facades\Schema::hasTable('impact_reports')) {
-            $globalImpact = \App\Models\ImpactReport::getGlobalStatistics();
-            $beneficiaryStat = $globalImpact->get('penerima-manfaat');
-            if ($beneficiaryStat && (float) $beneficiaryStat['value'] > 0) {
-                $liveBeneficiariesDisplay = number_format((int) round((float) $beneficiaryStat['value']), 0, ',', '.') . ($beneficiaryStat['symbol'] ?? '+');
+            $totalBeneficiaries = \App\Models\ImpactReport::getTotalBeneficiaries();
+            if ($totalBeneficiaries > 0) {
+                $liveBeneficiariesDisplay = number_format($totalBeneficiaries, 0, ',', '.') . '+';
             }
             $osSnapshot = app(\App\Services\YotaOsTransparencyClient::class)->getSnapshot();
             $liveOsProjectsCount = (int) ($osSnapshot['summary']['projects_count'] ?? 0);
