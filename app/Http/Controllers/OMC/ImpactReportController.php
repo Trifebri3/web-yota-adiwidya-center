@@ -15,10 +15,30 @@ class ImpactReportController extends Controller
      */
     public function index()
     {
-        $reports = ImpactReport::latest()->paginate(10);
         $publicSummary = ImpactReport::getGlobalStatistics();
 
-        return view('omc.impact.index', compact('reports', 'publicSummary'));
+        return view('omc.impact.index', compact('publicSummary'));
+    }
+
+    public function updatePillars(Request $request)
+    {
+        if ($request->boolean('reset_auto')) {
+            @unlink(storage_path('app/impact_pillar_overrides.json'));
+
+            return redirect()->route('omc.impact.index')->with('success', 'Angka 6 Pilar dikembalikan ke perhitungan otomatis (Impact Report + YOTA OS).');
+        }
+
+        $validated = $request->validate([
+            'pillars' => ['required', 'array'],
+            'pillars.*' => ['required', 'numeric', 'min:0'],
+        ]);
+
+        file_put_contents(
+            storage_path('app/impact_pillar_overrides.json'),
+            json_encode(array_map('floatval', $validated['pillars']), JSON_PRETTY_PRINT)
+        );
+
+        return redirect()->route('omc.impact.index')->with('success', 'Angka 6 Pilar publik berhasil diperbarui.');
     }
 
     /**

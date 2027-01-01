@@ -144,6 +144,19 @@ public static function getGlobalStatistics()
     } catch (\Throwable) {
     }
 
+    // Terapkan penyesuaian manual admin dari /admin/omc/impact jika ada
+    $overrideFile = storage_path('app/impact_pillar_overrides.json');
+    if (is_file($overrideFile)) {
+        $overrides = json_decode((string) file_get_contents($overrideFile), true);
+        if (is_array($overrides)) {
+            foreach ($overrides as $k => $v) {
+                if (isset($pillars[$k]) && is_numeric($v)) {
+                    $pillars[$k]['value'] = (float) $v;
+                }
+            }
+        }
+    }
+
     return collect($pillars)
         ->filter(fn (array $item) => $item['value'] > 0)
         ->sortByDesc('value');

@@ -162,6 +162,7 @@ use App\Http\Controllers\OMC\ImpactReportController;
 use App\Http\Controllers\OMC\PartnerController;
 Route::prefix('admin/omc')->as('omc.')->middleware('auth')->group(function () {
     // Route CRUD lengkap (index, create, store, edit, update, destroy)
+    Route::post('impact/update-pillars', [ImpactReportController::class, 'updatePillars'])->name('impact.update-pillars');
     Route::resource('impact', ImpactReportController::class);
         Route::resource('partners', PartnerController::class);
 });
