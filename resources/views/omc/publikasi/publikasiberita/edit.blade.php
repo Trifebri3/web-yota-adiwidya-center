@@ -60,7 +60,7 @@
                                 <div>
                                     <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-3">Isi Konten (ID)</label>
                                     <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-                                        <textarea name="content_id" id="editor_id">{{ old('content_id', $publication->content['id']) }}</textarea>
+                                        <textarea name="content_id" id="editor_id" class="yota-word-editor">{!! old('content_id', $publication->content['id']) !!}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -78,7 +78,7 @@
                                 <div>
                                     <label class="block text-[10px] font-black uppercase tracking-[0.2em] text-blue-400 mb-3">Main Content (EN)</label>
                                     <div class="rounded-2xl overflow-hidden border border-blue-50 shadow-sm">
-                                        <textarea name="content_en" id="editor_en">{{ old('content_en', $publication->content['en']) }}</textarea>
+                                        <textarea name="content_en" id="editor_en" class="yota-word-editor">{!! old('content_en', $publication->content['en']) !!}</textarea>
                                     </div>
                                 </div>
                             </div>
@@ -163,22 +163,11 @@
     </div>
 </div>
 
-{{-- CKEditor 5 Script --}}
-<script src="https://cdn.ckeditor.com/ckeditor5/41.1.0/classic/ckeditor.js"></script>
-<script>
-    const editorConfig = {
-        toolbar: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'insertTable', 'undo', 'redo' ],
-    };
-
-    ClassicEditor.create(document.querySelector('#editor_id'), editorConfig);
-    ClassicEditor.create(document.querySelector('#editor_en'), editorConfig);
-</script>
-
 <style>
-    .ck-editor__editable { min-height: 400px; border-radius: 0 0 2rem 2rem !important; border-color: #f1f5f9 !important; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .ck-toolbar { border-radius: 2rem 2rem 0 0 !important; background-color: #f8fafc !important; border-color: #f1f5f9 !important; padding: 10px !important; }
     [x-cloak] { display: none !important; }
     .animate-fadeIn { animation: fadeIn 0.4s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 </style>
+
+@include('omc.publikasi.ilmiah._editor-scripts')
 @endsection

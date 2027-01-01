@@ -117,7 +117,7 @@
                             <div class="space-y-3">
                                 <label class="text-xs font-black uppercase tracking-widest text-slate-400">Konten Utama (ID)</label>
                                 <div class="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-                                    <textarea name="content_id" id="editor_id"></textarea>
+                                    <textarea name="content_id" id="editor_id" class="yota-word-editor" placeholder="Tulis atau paste langsung dari Microsoft Word (mendukung tabel, format, & gambar)..."></textarea>
                                 </div>
                             </div>
                         </div>
@@ -135,7 +135,7 @@
                             <div class="space-y-3">
                                 <label class="text-xs font-black uppercase tracking-widest text-blue-400">Main Content (EN)</label>
                                 <div class="rounded-2xl overflow-hidden border border-blue-50 shadow-sm">
-                                    <textarea name="content_en" id="editor_en"></textarea>
+                                    <textarea name="content_en" id="editor_en" class="yota-word-editor" placeholder="Write or paste directly from Microsoft Word (supports tables, formatting & images)..."></textarea>
                                 </div>
                             </div>
                         </div>
@@ -170,43 +170,9 @@
 </div>
 
 <style>
-    /* Menghilangkan border focus yang mengganggu di CKEditor */
-    .cke_chrome { border: none !important; box-shadow: none !important; }
     .animate-fadeIn { animation: fadeIn 0.4s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 
-{{-- Pastikan CKEditor dimuat --}}
-<script src="https://cdn.ckeditor.com/ckeditor5/41.1.0/classic/ckeditor.js"></script>
-<script>
-    const editorConfig = {
-        toolbar: [ 'heading', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList', 'blockQuote', 'insertTable', 'undo', 'redo' ],
-        placeholder: 'Tuliskan narasi publikasi di sini...'
-    };
-
-    // Inisialisasi Editor Indonesia
-    ClassicEditor
-        .create(document.querySelector('#editor_id'), editorConfig)
-        .catch(error => { console.error(error); });
-
-    // Inisialisasi Editor English
-    ClassicEditor
-        .create(document.querySelector('#editor_en'), editorConfig)
-        .catch(error => { console.error(error); });
-</script>
-
-<style>
-    /* Menyesuaikan tampilan CKEditor 5 agar tetap Luxury */
-    .ck-editor__editable {
-        min-height: 300px;
-        border-radius: 0 0 1.5rem 1.5rem !important;
-        border-color: #f1f5f9 !important;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    .ck-toolbar {
-        border-radius: 1.5rem 1.5rem 0 0 !important;
-        background-color: #f8fafc !important;
-        border-color: #f1f5f9 !important;
-    }
-</style>
+@include('omc.publikasi.ilmiah._editor-scripts')
 @endsection
