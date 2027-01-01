@@ -5,9 +5,9 @@
 @section('content')
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-
-<div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]"
-     x-data="{
+<script>
+function biotagExplorer() {
+    return {
         activeFeature: 0,
         activeZoneId: null,
         activeTreeId: 'BT-ZA-001',
@@ -128,7 +128,7 @@
             zone.trees.forEach((tree) => {
                 const icon = L.divIcon({
                     className: 'biotag-pin-wrapper',
-                    html: `<div style=\"background:#052c24;color:#BEF264;border:2px solid #BEF264;padding:3px 8px;border-radius:9999px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.45);\">${tree.id}</div>`,
+                    html: `<div style="background:#052c24;color:#BEF264;border:2px solid #BEF264;padding:3px 8px;border-radius:9999px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.45);">${tree.id}</div>`,
                     iconSize: [78, 24],
                     iconAnchor: [39, 12]
                 });
@@ -165,7 +165,12 @@
                 if (this.zoneMap) this.zoneMap.invalidateSize();
             });
         }
-     }">
+    };
+}
+</script>
+
+<div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]"
+     x-data="biotagExplorer()">
 
     {{-- HERO BIOTAG BY YOTA + OVERLAY GRADIENT & LOGO BESAR --}}
     <section class="bg-[#04211b] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
