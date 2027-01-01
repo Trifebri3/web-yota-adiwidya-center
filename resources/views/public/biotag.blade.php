@@ -350,6 +350,28 @@ function biotagExperience() {
         </div>
     </section>
 
+    {{-- VIDEO PENGENALAN YOTA BIOTAG --}}
+    <section class="py-14 bg-[#173C2C] border-t border-white/10 text-[#F6F5EF]">
+        <div class="max-w-5xl mx-auto px-6 lg:px-8 space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-black uppercase tracking-[0.2em] text-[#B8DB76]">Video Pengenalan Program</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Mengenal Ekosistem YOTA BioTag</h2>
+                </div>
+                <a href="{{ asset('video/biotag-intro.mp4') }}" download="YOTA-BioTag-Intro.mp4"
+                   class="px-4 py-2 rounded-lg border border-white/25 text-xs font-bold text-[#B8DB76] hover:bg-white/10 transition">
+                    Unduh Video (MP4) ↓
+                </a>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl aspect-video">
+                <video controls playsinline preload="metadata" poster="{{ asset('image/biotag-hero-forest.jpg') }}" class="w-full h-full object-cover">
+                    <source src="{{ asset('video/biotag-intro.mp4') }}" type="video/mp4">
+                    Browser Anda tidak mendukung pemutaran video HTML5.
+                </video>
+            </div>
+        </div>
+    </section>
+
     {{-- 2. THE PROBLEM — WHY CONSERVATION NEEDS TO CHANGE --}}
     <section class="py-20 bg-white border-b border-[#202820]/10">
         <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
