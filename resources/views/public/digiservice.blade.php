@@ -275,43 +275,67 @@
             $showcases = [
                 [
                     'badge' => 'Destinasi & Storytelling',
+                    'brand' => 'Pesona Lembah Hijau',
                     'title' => 'Portal Desa Wisata & Ekowisata',
                     'url' => 'wisata-desa.siyota.org',
                     'tier' => 'Community Service (Gratis)',
+                    'photo' => asset('image/digiservice-wisata.jpg'),
+                    'cta' => 'Reservasi Kunjungan',
                     'desc' => 'Menampilkan potensi alam, rute kunjungan, cerita budaya lokal, paket edukasi wisata, serta tombol reservasi informasi terhubung WhatsApp atau formulir.',
                     'features' => ['Galeri Destinasi & Peta Rute', 'Artikel Cerita Lokal (CMS)', 'Formulir Reservasi Kunjungan', 'Optimasi Tampilan Mobile'],
-                    'accent' => 'from-emerald-900 to-[#052c24]',
-                    'cards' => ['Pesona Alam & Air Terjun', 'Paket Edukasi Budaya', 'Homestay & Pemandu Lokal'],
+                    'cards' => [
+                        ['Pesona Alam & Air Terjun', 'Rute Trekking', asset('image/digiservice-wisata.jpg')],
+                        ['Paket Edukasi Budaya', 'Mulai Rp 35rb', asset('image/ai-ruma-hero.jpg')],
+                        ['Homestay & Pemandu', '12 Unit Siap', asset('image/ai-digiservice-hero.jpg')],
+                    ],
                 ],
                 [
                     'badge' => 'Digitalisasi UMKM',
+                    'brand' => 'Karya Lokal Nusantara',
                     'title' => 'Katalog Produk & Profil Usaha Lokal',
                     'url' => 'katalog-umkm.siyota.org',
                     'tier' => 'Community Service / Custom',
+                    'photo' => asset('image/digiservice-umkm.jpg'),
+                    'cta' => 'Pesan via WhatsApp',
                     'desc' => 'Membantu kelompok usaha dan pengrajin menampilkan katalog produk lengkap dengan harga, deskripsi bahan, kisah produksi, dan tautan pemesanan langsung.',
                     'features' => ['Etalase Produk per Kategori', 'Profil Pengrajin & Kelompok', 'Tombol Order Langsung', 'Update Stok & Harga Mudah'],
-                    'accent' => 'from-[#144D29] to-teal-900',
-                    'cards' => ['Olahan Pangan Lokal', 'Kerajinan Tangan', 'Kopi & Hasil Kebun'],
+                    'cards' => [
+                        ['Kopi & Madu Hutan', 'Rp 45.000', asset('image/digiservice-umkm.jpg')],
+                        ['Anyaman Bambu Alami', 'Rp 85.000', asset('image/ai-ruma-hero.jpg')],
+                        ['Olahan Pangan Sehat', 'Tersedia', asset('image/ai-digiservice-hero.jpg')],
+                    ],
                 ],
                 [
                     'badge' => 'Lembaga Pendidikan',
+                    'brand' => 'Portal Pendidikan Terpadu',
                     'title' => 'Portal Informasi Sekolah & Pesantren',
                     'url' => 'pesantren-digital.siyota.org',
                     'tier' => 'Community Service (Gratis)',
+                    'photo' => asset('image/digiservice-sekolah.jpg'),
+                    'cta' => 'Info Pendaftaran',
                     'desc' => 'Menghadirkan pusat informasi resmi lembaga pendidikan: profil kurikulum, berita kegiatan santri/siswa, galeri prestasi, dan alur pendaftaran peserta didik baru.',
                     'features' => ['Berita & Pengumuman Resmi', 'Profil Program & Asrama', 'Info Pendaftaran Online', 'Arsip Dokumen & Unduhan'],
-                    'accent' => 'from-teal-900 to-[#04211b]',
-                    'cards' => ['Profil & Visi Lembaga', 'Berita Kegiatan Santri', 'Portal Informasi PPDB'],
+                    'cards' => [
+                        ['Berita Kegiatan Santri', 'Update Mingguan', asset('image/digiservice-sekolah.jpg')],
+                        ['Kurikulum & Ekskul', '6 Program', asset('image/ai-digiservice-hero.jpg')],
+                        ['Portal Informasi PPDB', 'Buka Online', asset('image/digiservice-komunitas.jpg')],
+                    ],
                 ],
                 [
                     'badge' => 'Organisasi & Pemuda',
+                    'brand' => 'Ruang Gerak Pemuda',
                     'title' => 'Hub Gerakan Sosial & Komunitas',
                     'url' => 'gerakan-pemuda.siyota.org',
                     'tier' => 'Community Service / Custom',
+                    'photo' => asset('image/digiservice-komunitas.jpg'),
+                    'cta' => 'Gabung Relawan',
                     'desc' => 'Wadah publikasi resmi organisasi kepemudaan, karang taruna, atau komunitas budaya untuk mendokumentasikan aksi sosial dan membuka kolaborasi relawan.',
                     'features' => ['Agenda & Rekap Kegiatan', 'Pendaftaran Anggota/Relawan', 'Laporan Dampak Sederhana', 'Integrasi Media Sosial'],
-                    'accent' => 'from-[#052c24] to-emerald-800',
-                    'cards' => ['Aksi Sosial & Lingkungan', 'Open Recruitment Relawan', 'Jurnal & Dokumentasi'],
+                    'cards' => [
+                        ['Aksi Sosial & Lingkungan', 'Aktif Bulanan', asset('image/digiservice-komunitas.jpg')],
+                        ['Open Recruitment Relawan', 'Formulir Online', asset('image/digiservice-sekolah.jpg')],
+                        ['Jurnal & Dokumentasi', 'Arsip CMS', asset('image/digiservice-wisata.jpg')],
+                    ],
                 ],
             ];
         @endphp
@@ -319,8 +343,8 @@
         <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
             @foreach($showcases as $wIdx => $sc)
                 <div x-show="activeShowcase === {{ $wIdx }}" x-transition class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    {{-- MINI BROWSER MOCKUP --}}
-                    <div class="lg:col-span-7 rounded-2xl border border-slate-200 overflow-hidden shadow-lg bg-[#F8FAF8]">
+                    {{-- MINI BROWSER MOCKUP REALISTIS --}}
+                    <div class="lg:col-span-7 rounded-2xl border border-slate-200 overflow-hidden shadow-xl bg-[#F8FAF8]">
                         <div class="bg-slate-100 border-b border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3">
                             <div class="flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
@@ -332,19 +356,41 @@
                             </div>
                             <span class="px-2 py-0.5 rounded bg-emerald-100 text-[#144D29] text-[10px] font-black">LIVE CMS</span>
                         </div>
-                        <div class="p-5 space-y-4">
-                            <div class="rounded-2xl bg-gradient-to-br {{ $sc['accent'] }} text-white p-5 space-y-2">
-                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#BEF264] text-[#052c24] text-[10px] font-black uppercase">{{ $sc['badge'] }}</span>
-                                <h4 class="text-lg font-black">{{ $sc['title'] }}</h4>
-                                <p class="text-[11px] text-emerald-100/85 leading-relaxed">{{ $sc['desc'] }}</p>
+                        <div class="p-4 sm:p-5 space-y-4">
+                            {{-- Mini Website Navbar --}}
+                            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200/80 text-[10px]">
+                                <span class="font-black text-[#052c24]">{{ $sc['brand'] }}</span>
+                                <div class="hidden sm:flex items-center gap-3 text-slate-500 font-bold">
+                                    <span class="text-[#144D29]">Beranda</span>
+                                    <span>Program</span>
+                                    <span>Galeri</span>
+                                    <span>Kontak</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-[#052c24] text-[#BEF264] font-black">{{ $sc['cta'] }}</span>
                             </div>
+
+                            {{-- Mini Hero dengan Foto Realistis --}}
+                            <div class="relative rounded-2xl overflow-hidden min-h-[175px] flex items-end p-5 text-white shadow-sm">
+                                <img src="{{ $sc['photo'] }}" alt="{{ $sc['title'] }}" class="absolute inset-0 w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#04211b]/95 via-[#052c24]/65 to-[#052c24]/25"></div>
+                                <div class="relative z-10 space-y-1.5 max-w-md">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#BEF264] text-[#052c24] text-[9px] font-black uppercase">{{ $sc['badge'] }}</span>
+                                    <h4 class="text-base sm:text-lg font-black leading-tight">{{ $sc['title'] }}</h4>
+                                    <p class="text-[11px] text-emerald-100/90 line-clamp-2">{{ $sc['desc'] }}</p>
+                                </div>
+                            </div>
+
+                            {{-- 3 Mini Cards dengan Foto Asli --}}
                             <div class="grid grid-cols-3 gap-2.5">
-                                @foreach($sc['cards'] as $cardTitle)
-                                    <div class="rounded-xl bg-white border border-slate-200 p-3">
-                                        <div class="h-10 rounded-lg bg-emerald-50 border border-emerald-100 mb-2 flex items-center justify-center">
-                                            <span class="w-4 h-4 rounded-full bg-[#144D29]/20"></span>
+                                @foreach($sc['cards'] as [$cardTitle, $cardMeta, $cardImg])
+                                    <div class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-2xs">
+                                        <div class="h-16 overflow-hidden relative">
+                                            <img src="{{ $cardImg }}" alt="{{ $cardTitle }}" class="w-full h-full object-cover">
+                                            <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-[#052c24]/85 text-[#BEF264] text-[8px] font-black">{{ $cardMeta }}</span>
                                         </div>
-                                        <p class="text-[11px] font-extrabold text-[#052c24] leading-snug">{{ $cardTitle }}</p>
+                                        <div class="p-2.5">
+                                            <p class="text-[10px] font-extrabold text-[#052c24] leading-snug">{{ $cardTitle }}</p>
+                                        </div>
                                     </div>
                                 @endforeach
                             </div>
