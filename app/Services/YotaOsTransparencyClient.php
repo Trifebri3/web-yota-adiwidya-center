@@ -24,7 +24,7 @@ class YotaOsTransparencyClient
 
         $ttl = (int) config('yota_os.cache_ttl', 300);
 
-        return Cache::remember(self::CACHE_KEY, $ttl, function () {
+        $snapshot = Cache::remember(self::CACHE_KEY, $ttl, function () {
             try {
                 $request = Http::acceptJson()->timeout(5);
                 $apiKey = (string) config('yota_os.api_key', '');
@@ -43,6 +43,35 @@ class YotaOsTransparencyClient
 
             return $this->emptyFallback();
         });
+
+        return $this->redactMonetaryRecursive($snapshot);
+    }
+
+    /**
+     * Sensor seluruh angka uang (Rp, IDR, USD, $) agar tidak tampil di halaman publik.
+     *
+     * @param  mixed  $value
+     * @return mixed
+     */
+    private function redactMonetaryRecursive(mixed $value): mixed
+    {
+        if (is_array($value)) {
+            foreach ($value as $k => $v) {
+                $value[$k] = $this->redactMonetaryRecursive($v);
+            }
+
+            return $value;
+        }
+
+        if (is_string($value) && $value !== '') {
+            return preg_replace(
+                '/(?:[≤≥<>~≈]*\s*(?:Rp\.?|IDR|USD|\$)\s*[0-9][0-9.,]*(?:\s*(?:juta|miliar|milyar|ribu|rb|jt|k|m|b))?)/iu',
+                '[nominal disensor]',
+                $value
+            ) ?? $value;
+        }
+
+        return $value;
     }
 
     public function clearCache(): void
