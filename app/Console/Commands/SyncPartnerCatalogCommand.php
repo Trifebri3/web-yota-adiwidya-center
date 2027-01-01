@@ -193,6 +193,16 @@ class SyncPartnerCatalogCommand extends Command
                 'desc_en' => 'University partner for community service (KKN) and field empowerment programs.',
             ],
             [
+                'name' => 'Universitas Informatika dan Bisnis Indonesia (UNIBI)',
+                'match' => ['unibi', 'universitas informatika dan bisnis indonesia'],
+                'type' => 'Academic',
+                'order' => 21,
+                'website_url' => 'https://unibi.ac.id',
+                'logo' => '',
+                'desc_id' => 'Mitra perguruan tinggi dalam program magang mahasiswa dan kolaborasi pengembangan talenta digital serta bisnis.',
+                'desc_en' => 'University partner for student internship programs and digital and business talent development collaboration.',
+            ],
+            [
                 'name' => 'Dewan Kerja Ranting Cisewu',
                 'match' => ['dewan kerja ranting'],
                 'type' => 'Community',
