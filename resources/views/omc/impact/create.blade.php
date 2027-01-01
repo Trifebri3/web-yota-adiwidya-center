@@ -3,7 +3,7 @@
 @section('content')
 <div class="bg-white min-h-screen pt-32 pb-20 px-4 font-['Plus_Jakarta_Sans']"
      x-data="{
-        stats: [{value: '', label_id: '', label_en: '', sub_id: '', sub_en: ''}],
+        stats: [{pillar: 'community-empowerment', value: '', label_id: '', label_en: '', sub_id: '', sub_en: ''}],
         stories: [{text_id: '', text_en: ''}]
      }">
 
@@ -50,32 +50,44 @@
 </div>
                 </div>
 
-                <div class="bg-blue-600 p-10 rounded-[3rem] shadow-xl shadow-blue-100">
-                    <div class="flex justify-between items-center mb-8">
-                        <h3 class="text-white font-black uppercase tracking-widest text-sm italic">Impact Statistics (Numbers)</h3>
-                        <button type="button" @click="stats.push({value: '', label_id: '', label_en: '', sub_id: '', sub_en: ''})" class="bg-white/20 hover:bg-white/40 text-white px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">+ Add Stat</button>
+                <div class="bg-[#052c24] p-8 sm:p-10 rounded-[3rem] shadow-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-[#BEF264] font-black uppercase tracking-widest text-sm">Angka Dampak (6 Pilar YOTA)</h3>
+                        <button type="button" @click="stats.push({pillar: 'community-empowerment', value: '', label_id: '', label_en: '', sub_id: '', sub_en: ''})" class="bg-[#BEF264] text-[#052c24] px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">+ Tambah Angka</button>
                     </div>
 
                     <div class="space-y-4">
                         <template x-for="(stat, index) in stats" :key="index">
-                            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 bg-blue-700/50 p-5 rounded-2xl relative border border-blue-400/30">
+                            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 bg-white/10 p-5 rounded-2xl relative border border-white/15">
                                 <div class="col-span-1">
-                                    <label class="text-[8px] text-blue-200 font-bold uppercase mb-1 block">Value (120+)</label>
-                                    <input type="text" x-model="stat.value" :name="`stats_data[${index}][value]`" class="w-full bg-white/10 border-none rounded-lg text-white text-xs placeholder-blue-300">
+                                    <label class="text-[9px] text-emerald-200 font-bold uppercase mb-1 block">Angka (120+)</label>
+                                    <input type="text" x-model="stat.value" :name="`stats_data[${index}][value]`" class="w-full bg-white text-[#052c24] font-bold border-none rounded-lg px-3 py-2 text-xs">
                                 </div>
                                 <div class="col-span-1">
-                                    <label class="text-[8px] text-blue-200 font-bold uppercase mb-1 block">Label (ID)</label>
-                                    <input type="text" x-model="stat.label_id" :name="`stats_data[${index}][label_id]`" class="w-full bg-white/10 border-none rounded-lg text-white text-xs">
+                                    <label class="text-[9px] text-emerald-200 font-bold uppercase mb-1 block">Pilar YOTA</label>
+                                    <select x-model="stat.pillar" :name="`stats_data[${index}][pillar]`" class="w-full bg-white text-[#052c24] font-semibold border-none rounded-lg px-2 py-2 text-xs">
+                                        <option value="">Otomatis</option>
+                                        <option value="youth-development">01 · Youth Dev</option>
+                                        <option value="community-empowerment">02 · Community</option>
+                                        <option value="environmental-conservation">03 · Environment</option>
+                                        <option value="innovation-research">04 · Innovation</option>
+                                        <option value="disaster-resilience">05 · Disaster</option>
+                                        <option value="knowledge-publication">06 · Knowledge</option>
+                                    </select>
                                 </div>
                                 <div class="col-span-1">
-                                    <label class="text-[8px] text-blue-200 font-bold uppercase mb-1 block">Label (EN)</label>
-                                    <input type="text" x-model="stat.label_en" :name="`stats_data[${index}][label_en]`" class="w-full bg-white/10 border-none rounded-lg text-white text-xs">
+                                    <label class="text-[9px] text-emerald-200 font-bold uppercase mb-1 block">Label (ID)</label>
+                                    <input type="text" x-model="stat.label_id" :name="`stats_data[${index}][label_id]`" class="w-full bg-white/15 border-none rounded-lg px-3 py-2 text-white text-xs">
+                                </div>
+                                <div class="col-span-1">
+                                    <label class="text-[9px] text-emerald-200 font-bold uppercase mb-1 block">Label (EN)</label>
+                                    <input type="text" x-model="stat.label_en" :name="`stats_data[${index}][label_en]`" class="w-full bg-white/15 border-none rounded-lg px-3 py-2 text-white text-xs">
                                 </div>
                                 <div class="col-span-2">
-                                    <label class="text-[8px] text-blue-200 font-bold uppercase mb-1 block">Sub-text (ID)</label>
-                                    <input type="text" x-model="stat.sub_id" :name="`stats_data[${index}][sub_id]`" class="w-full bg-white/10 border-none rounded-lg text-white text-xs">
+                                    <label class="text-[9px] text-emerald-200 font-bold uppercase mb-1 block">Keterangan / Multiplier</label>
+                                    <input type="text" x-model="stat.sub_id" :name="`stats_data[${index}][sub_id]`" class="w-full bg-white/15 border-none rounded-lg px-3 py-2 text-white text-xs">
                                 </div>
-                                <button type="button" @click="stats.splice(index, 1)" class="absolute -right-2 -top-2 bg-white text-red-500 rounded-full p-1 shadow-lg">
+                                <button type="button" @click="stats.splice(index, 1)" class="absolute -right-2 -top-2 bg-white text-rose-600 rounded-full p-1 shadow-lg" aria-label="Hapus">
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
                                 </button>
                             </div>

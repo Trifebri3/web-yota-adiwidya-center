@@ -119,7 +119,10 @@ public static function getGlobalStatistics()
     foreach ($allReports as $report) {
         if ($report->stats_data) {
             foreach ($report->stats_data as $stat) {
-                $pillarKey = $classifyPillar((string) ($stat['label_id'] ?? ''), (string) ($report->category ?? ''));
+                $explicitPillar = $stat['pillar'] ?? null;
+                $pillarKey = ($explicitPillar && isset($pillars[$explicitPillar]))
+                    ? $explicitPillar
+                    : $classifyPillar((string) ($stat['label_id'] ?? ''), (string) ($report->category ?? ''));
                 if ($pillarKey === null) {
                     continue;
                 }

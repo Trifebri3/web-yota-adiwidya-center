@@ -73,6 +73,10 @@ class ImpactReportController extends Controller
         ]);
 
         $data = $request->all();
+        $data['stats_data'] = array_values(array_filter(
+            $request->input('stats_data', []),
+            fn ($row) => is_array($row) && (trim((string) ($row['value'] ?? '')) !== '' || trim((string) ($row['label_id'] ?? '')) !== '')
+        ));
 
         if ($request->hasFile('cover')) {
             // Hapus cover lama
