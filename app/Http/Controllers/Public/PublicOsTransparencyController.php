@@ -25,8 +25,23 @@ class PublicOsTransparencyController extends Controller
     {
         $snapshot = $this->osClient->getSnapshot(forceRefresh: $request->boolean('refresh'));
 
+        $globalStats = collect();
+        $totalBeneficiaries = 0;
+        $impactReports = collect();
+        try {
+            if (Schema::hasTable('impact_reports')) {
+                $globalStats = \App\Models\ImpactReport::getGlobalStatistics(includeZero: true);
+                $totalBeneficiaries = \App\Models\ImpactReport::getTotalBeneficiaries();
+                $impactReports = \App\Models\ImpactReport::where('is_verified', true)->latest()->take(9)->get();
+            }
+        } catch (Throwable) {
+        }
+
         return view('public.transparansi.index', [
             'osTransparency' => $snapshot,
+            'globalStats' => $globalStats,
+            'totalBeneficiaries' => $totalBeneficiaries,
+            'impactReports' => $impactReports,
         ]);
     }
 

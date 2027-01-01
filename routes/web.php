@@ -190,8 +190,10 @@ Route::get('/gallery/{slug}', [PublicGalleryController::class, 'show'])->name('p
 use App\Http\Controllers\Public\PubImpactController;
 // Grouping untuk Public Impact
 Route::prefix('impact')->group(function () {
-    // Halaman daftar semua laporan: domain.com/impact
-    Route::get('/', [PubImpactController::class, 'index'])->name('public.impact.index');
+    // Redirect /impact ke halaman terpusat Transparansi & Dampak
+    Route::get('/', function (\Illuminate\Http\Request $request) {
+        return redirect()->route('public.transparansi.index', $request->query());
+    })->name('public.impact.index');
 
     // Halaman detail laporan: domain.com/impact/judul-laporan
     Route::get('/{slug}', [PubImpactController::class, 'show'])->name('public.impact.show');

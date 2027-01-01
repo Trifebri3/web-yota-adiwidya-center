@@ -203,8 +203,8 @@
                             ['num' => 15, 'title' => 'SDG 15: Life on Land'],
                             ['num' => 17, 'title' => 'SDG 17: Partnerships for the Goals'],
                         ] as $sdg)
-                            <a href="{{ route('public.impact.index', ['sdg' => $sdg['num']]) }}#sdgs"
-                               title="{{ $sdg['title'] }} — Klik untuk detail di halaman Impact"
+                            <a href="{{ route('public.transparansi.index', ['sdg' => $sdg['num']]) }}#sdgs"
+                               title="{{ $sdg['title'] }} — Klik untuk detail di Transparansi & Dampak"
                                class="block shrink-0 rounded-lg overflow-hidden shadow-sm ring-1 ring-white/25 hover:scale-110 hover:ring-white transition-transform">
                                 <img src="{{ asset('image/sdgs/sdg-' . $sdg['num'] . '.png') }}"
                                      alt="{{ $sdg['title'] }}"
@@ -275,7 +275,7 @@
                     <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight group-hover:text-[#0D381E]">6</div>
                     <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Bidang Program</div>
                 </a>
-                <a href="{{ route('public.impact.index') }}" class="group block rounded-xl p-2 -m-2 hover:bg-[#F2F5F0] transition">
+                <a href="{{ route('public.transparansi.index') }}" class="group block rounded-xl p-2 -m-2 hover:bg-[#F2F5F0] transition">
                     <div class="text-lg sm:text-2xl md:text-3xl font-bold text-[#144D29] tracking-tight group-hover:text-[#0D381E]">{{ $liveBeneficiariesDisplay }}</div>
                     <div class="text-[10px] sm:text-xs text-slate-600 mt-0.5 leading-tight">Penerima Manfaat ↗</div>
                 </a>
