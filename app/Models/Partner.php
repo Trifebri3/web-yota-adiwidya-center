@@ -58,19 +58,19 @@ class Partner extends Model
     public static function roleDefinitions(): array
     {
         return [
-            'funding_sponsor' => [
-                'id' => 'Funding & Sponsor',
-                'en' => 'Funding & Sponsors',
-                'desc_id' => 'Mitra yang berkontribusi sekaligus sebagai pemberi dana (funding) dan sponsor kegiatan YOTA.',
-                'desc_en' => 'Partners contributing both as funding donors and event/program sponsors.',
-                'badge' => 'bg-amber-50 text-amber-800 border-amber-300',
-            ],
             'funding' => [
                 'id' => 'Pendanaan (Funding)',
                 'en' => 'Funding & Grants',
                 'desc_id' => 'Mitra pemberi dana hibah dan pendanaan program untuk keberlanjutan dampak YOTA.',
                 'desc_en' => 'Grant and funding partners supporting YOTA program sustainability.',
                 'badge' => 'bg-yellow-50 text-yellow-800 border-yellow-200',
+            ],
+            'funding_sponsor' => [
+                'id' => 'Funding & Sponsor',
+                'en' => 'Funding & Sponsors',
+                'desc_id' => 'Mitra yang berkontribusi sekaligus sebagai pemberi dana (funding) dan sponsor kegiatan YOTA.',
+                'desc_en' => 'Partners contributing both as funding donors and event/program sponsors.',
+                'badge' => 'bg-amber-50 text-amber-800 border-amber-300',
             ],
             'sponsor' => [
                 'id' => 'Sponsor',
