@@ -163,15 +163,24 @@ class HubPublicationSyncController extends Controller
         $providedKey = (string) $request->header('X-Ecosystem-Key', '');
         abort_unless($expectedKey !== '' && hash_equals($expectedKey, $providedKey), 401, 'Unauthorized ecosystem key.');
 
-        Publication::where('source_platform', 'hub')
+        $deletedPub = Publication::where('source_platform', 'hub')
             ->where('hub_submission_id', $hubSubmissionId)
-            ->where('status', '!=', 'approved')
             ->delete();
 
-        ScientificArticle::where('source_platform', 'hub')
+        $deletedSci = ScientificArticle::where('source_platform', 'hub')
             ->where('hub_submission_id', $hubSubmissionId)
-            ->where('status', '!=', 'approved')
             ->delete();
+
+        $title = trim((string) $request->input('title', ''));
+        if ($deletedPub === 0 && $deletedSci === 0 && $title !== '') {
+            Publication::where('source_platform', 'hub')
+                ->where('title->id', $title)
+                ->delete();
+
+            ScientificArticle::where('source_platform', 'hub')
+                ->where('title->id', $title)
+                ->delete();
+        }
 
         return response()->json(['status' => 'deleted']);
     }
