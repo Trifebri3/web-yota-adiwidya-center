@@ -17,38 +17,121 @@
     'breadcrumb' => 'Transparansi & Dampak',
 ])
 
-{{-- 6 PILAR YOTA: STATISTIK DAMPAK TERPADU (OMC IMPACT + YOTA OS) --}}
+{{-- 6 PILAR YOTA: STATISTIK DAMPAK TERPADU (WHITE BACKGROUND, INTERAKTIF & BERANIMASI) --}}
 @if(!empty($globalStats) && $globalStats->count() > 0)
-<section class="py-12 md:py-16 bg-[#052c24] text-white font-['Plus_Jakarta_Sans']">
+@php
+    $pillarVisuals = [
+        'youth-development' => [
+            'bg' => 'bg-emerald-50 text-[#144D29] border-emerald-200',
+            'accent' => 'from-emerald-500 to-[#144D29]',
+            'highlight' => 'Pendampingan generasi muda melalui pelatihan kepemimpinan, literasi digital, STEM, dan kerelawanan aktif.',
+            'svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>',
+        ],
+        'community-empowerment' => [
+            'bg' => 'bg-amber-50 text-amber-800 border-amber-200',
+            'accent' => 'from-amber-500 to-orange-600',
+            'highlight' => 'Pemberdayaan warga desa, pengelolaan fasilitas komunitas, UMKM, serta sinkronisasi penerima manfaat dari YOTA OS.',
+            'svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>',
+        ],
+        'environmental-conservation' => [
+            'bg' => 'bg-lime-50 text-lime-800 border-lime-200',
+            'accent' => 'from-lime-500 to-emerald-700',
+            'highlight' => 'Penanaman pohon di kawasan sumber mata air, bibit produktif, dan pengelolaan sampah berkelanjutan di tingkat desa.',
+            'svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>',
+        ],
+        'innovation-research' => [
+            'bg' => 'bg-sky-50 text-sky-800 border-sky-200',
+            'accent' => 'from-sky-500 to-indigo-700',
+            'highlight' => 'Pengembangan robotika edukasi, chatbot pembelajaran, boardgame SAVIORA, dan perangkat AIoT Smart Farming.',
+            'svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>',
+        ],
+        'disaster-resilience' => [
+            'bg' => 'bg-rose-50 text-rose-800 border-rose-200',
+            'accent' => 'from-rose-500 to-orange-600',
+            'highlight' => 'Distribusi buku edukasi mitigasi bencana di 60 sekolah serta edukasi kesiapsiagaan langsung kepada lebih dari 200 anak SD.',
+            'svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>',
+        ],
+        'knowledge-publication' => [
+            'bg' => 'bg-indigo-50 text-indigo-800 border-indigo-200',
+            'accent' => 'from-indigo-500 to-violet-700',
+            'highlight' => 'Penerbitan buku fisik, e-book interaktif, kajian ilmiah, dan penyebarluasan literasi terbuka ke sekolah serta masyarakat.',
+            'svg' => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>',
+        ],
+    ];
+    $firstPillarKey = $globalStats->keys()->first();
+@endphp
+<section class="py-14 md:py-20 bg-white border-b border-slate-200/70 font-['Plus_Jakarta_Sans']"
+         x-data="{ activePillar: @js($firstPillarKey) }">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
             <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#BEF264] mb-2">Capaian Terverifikasi · 6 Pilar YOTA</p>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6EFE9] text-[#144D29] text-[11px] font-bold uppercase tracking-widest mb-3">
+                    <span class="w-2 h-2 rounded-full bg-[#176C52] animate-ping"></span>
+                    Capaian Terverifikasi · 6 Pilar YOTA
+                </span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-[#0D381E] tracking-tight">
                     Rekapitulasi Dampak Lintas Pilar
                 </h2>
-                <p class="text-sm text-emerald-100/80 mt-2 max-w-2xl">
-                    Agregasi metrik terverifikasi dari seluruh laporan dampak YOTA serta proyek lapangan aktif di YOTA OS.
+                <p class="text-sm text-slate-600 mt-2 max-w-2xl">
+                    Klik setiap kartu pilar untuk melihat ilustrasi fokus program dan ringkasan capaian nyata di lapangan.
                 </p>
             </div>
-            <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3.5 shrink-0">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#BEF264]">Total Penerima Manfaat</p>
-                <p class="text-2xl font-black text-white mt-0.5">{{ number_format($totalBeneficiaries ?? 0, 0, ',', '.') }}+</p>
+            <div class="rounded-2xl bg-[#F4F6F4] border border-slate-200/80 px-6 py-4 shrink-0 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-[#144D29] text-[#BEF264] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Penerima Manfaat</p>
+                    <p class="text-2xl font-black text-[#0D381E] mt-0.5">{{ number_format($totalBeneficiaries ?? 0, 0, ',', '.') }}+</p>
+                </div>
             </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach($globalStats as $stat)
-                <div class="rounded-2xl bg-white/10 border border-white/15 p-6 flex flex-col justify-between gap-4 hover:bg-white/15 transition">
-                    <div>
-                        <p class="text-sm font-black text-[#BEF264]">{{ $stat['label_'.app()->getLocale()] ?? $stat['label_id'] }}</p>
-                        <p class="text-xs text-emerald-100/80 mt-1.5 leading-relaxed">{{ $stat['sub_id'] ?: 'Verified Metric' }}</p>
-                    </div>
-                    <div class="pt-3 border-t border-white/10 flex items-baseline justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200/70">Total Terverifikasi</span>
-                        <span class="text-3xl font-black text-white tracking-tight">
-                            {{ number_format($stat['value'], 0, ',', '.') }}<span class="text-[#BEF264] ml-0.5">{{ $stat['symbol'] }}</span>
+            @foreach($globalStats as $key => $stat)
+                @php
+                    $vis = $pillarVisuals[$key] ?? $pillarVisuals['community-empowerment'];
+                    $targetVal = (int) round((float) $stat['value']);
+                @endphp
+                <div
+                    role="button"
+                    tabindex="0"
+                    @click="activePillar = '{{ $key }}'"
+                    @keydown.enter="activePillar = '{{ $key }}'"
+                    x-data="{ displayVal: 0, target: {{ $targetVal }} }"
+                    x-init="
+                        const steps = 28;
+                        let step = 0;
+                        const timer = setInterval(() => {
+                            step++;
+                            displayVal = Math.round((target * step) / steps);
+                            if (step >= steps) { displayVal = target; clearInterval(timer); }
+                        }, 24);
+                    "
+                    :class="activePillar === '{{ $key }}' ? 'border-[#144D29] ring-2 ring-[#BEF264] shadow-xl -translate-y-1' : 'border-slate-200/80 hover:border-[#144D29]/50 hover:-translate-y-0.5 hover:shadow-md'"
+                    class="cursor-pointer rounded-3xl bg-white border p-6 flex flex-col justify-between gap-4 transition-all duration-300 relative overflow-hidden group"
+                >
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110 {{ $vis['bg'] }}">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{!! $vis['svg'] !!}</svg>
+                        </div>
+                        <span class="text-3xl font-black text-[#0D381E] tracking-tight tabular-nums">
+                            <span x-text="new Intl.NumberFormat('id-ID').format(displayVal)">{{ number_format($targetVal, 0, ',', '.') }}</span><span class="text-[#176C52] ml-0.5">{{ $stat['symbol'] }}</span>
                         </span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#0D381E] group-hover:text-[#176C52] transition">
+                            {{ $stat['label_'.app()->getLocale()] ?? $stat['label_id'] }}
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            {{ $stat['sub_id'] ?: 'Verified Metric' }}
+                        </p>
+                    </div>
+
+                    {{-- Detail interaktif saat kartu dipilih --}}
+                    <div x-show="activePillar === '{{ $key }}'" x-transition class="pt-3 border-t border-slate-100 text-xs text-[#144D29] bg-[#F4F6F4] -mx-6 -mb-6 px-6 py-4 mt-1">
+                        <p class="font-semibold leading-relaxed">{{ $stat['detail_id'] ?? $vis['highlight'] }}</p>
                     </div>
                 </div>
             @endforeach

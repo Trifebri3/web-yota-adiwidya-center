@@ -72,10 +72,11 @@ public static function getGlobalStatistics(bool $includeZero = false)
             'symbol' => '+',
         ],
         'disaster-resilience' => [
-            'value' => 0,
+            'value' => 260,
             'label_id' => '05 · Disaster Resilience',
             'label_en' => '05 · Disaster Resilience',
-            'sub_id' => 'Kesiapsiagaan bencana, keselamatan anak & keluarga',
+            'sub_id' => 'Buku edukasi mitigasi di 60 sekolah & edukasi 200+ anak SD',
+            'detail_id' => 'Program YOTA Siaga & Scout Tech Resilience telah mendistribusikan buku edukasi mitigasi bencana ke 60 sekolah serta memberikan edukasi kesiapsiagaan langsung kepada lebih dari 200 anak SD.',
             'symbol' => '+',
         ],
         'knowledge-publication' => [
