@@ -22,8 +22,22 @@
     </div>
 
     {{-- Hemat ruang: Marquee 1 baris sejajar dengan badge peran jelas di setiap kartu --}}
-    <div class="relative flex overflow-x-hidden group py-2">
-        <div class="flex animate-marquee whitespace-nowrap items-stretch gap-5 pr-5">
+    <style>
+        @keyframes yotaPartnerMarquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .yota-partner-track {
+            animation: yotaPartnerMarquee 42s linear infinite;
+            will-change: transform;
+        }
+        .yota-partner-marquee:hover .yota-partner-track {
+            animation-play-state: paused;
+        }
+    </style>
+
+    <div class="relative flex overflow-x-hidden yota-partner-marquee py-2">
+        <div class="flex shrink-0 yota-partner-track whitespace-nowrap items-stretch gap-5 pr-5">
             @foreach($partnerItems as $partner)
                 <a href="{{ route('public.partners.index', ['role' => $partner['role_key']]) }}"
                    class="shrink-0 flex flex-col items-center justify-between w-44 h-28 px-4 py-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition-all duration-300">
@@ -42,7 +56,7 @@
             @endforeach
         </div>
 
-        <div class="flex animate-marquee whitespace-nowrap items-stretch gap-5 pr-5" aria-hidden="true">
+        <div class="flex shrink-0 yota-partner-track whitespace-nowrap items-stretch gap-5 pr-5" aria-hidden="true">
             @foreach($partnerItems as $partner)
                 <a href="{{ route('public.partners.index', ['role' => $partner['role_key']]) }}"
                    class="shrink-0 flex flex-col items-center justify-between w-44 h-28 px-4 py-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition-all duration-300">
