@@ -85,11 +85,19 @@
                             </p>
                         </div>
 
-                        @if($item->status === 'approved')
-                            <a href="{{ route('public.publications.show', $item->slug) }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-bold">
-                                Lihat di Publik ↗
-                            </a>
-                        @endif
+                        <div class="flex items-center gap-2 shrink-0">
+                            @if($item->status === 'approved')
+                                <a href="{{ route('public.publications.show', $item->slug) }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-bold">
+                                    Lihat di Publik ↗
+                                </a>
+                            @endif
+                            <form action="{{ route('omc.review-hub.destroy', $item->id) }}" method="POST" onsubmit="return confirm('Hapus kiriman ini permanen dari OMC?')">
+                                @csrf @method('DELETE')
+                                <button type="submit" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-50">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
                     </div>
 
                     <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-xs text-slate-700 max-h-56 overflow-y-auto prose prose-sm max-w-none">
@@ -186,11 +194,19 @@
                                     @endif
                                 </p>
                             </div>
-                            @if($sci->status === 'approved')
-                                <a href="{{ route('public.kajianilmiah.show', $sci->slug) }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-bold">
-                                    Lihat Kajian ↗
-                                </a>
-                            @endif
+                            <div class="flex items-center gap-2 shrink-0">
+                                @if($sci->status === 'approved')
+                                    <a href="{{ route('public.kajianilmiah.show', $sci->slug) }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-bold">
+                                        Lihat Kajian ↗
+                                    </a>
+                                @endif
+                                <form action="{{ route('omc.review-hub.scientific.destroy', $sci->id) }}" method="POST" onsubmit="return confirm('Hapus kajian ilmiah ini permanen dari OMC?')">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-bold hover:bg-rose-50">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </div>
 
                         <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-xs text-slate-700 max-h-48 overflow-y-auto">

@@ -269,6 +269,14 @@ class PublicationController extends Controller
             ->with('success', 'Kiriman ditandai ditolak dan status disinkronkan ke YOTA HUB.');
     }
 
+    public function destroyHub(Publication $publication)
+    {
+        $publication->delete();
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Kiriman publikasi dari HUB berhasil dihapus dari OMC.');
+    }
+
     private function normalizeContent(?string $raw, CommonMarkConverter $converter): string
     {
         $text = trim((string) $raw);
@@ -343,6 +351,15 @@ class PublicationController extends Controller
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Kiriman Kajian Ilmiah ditolak dan disinkronkan ke YOTA HUB.');
+    }
+
+    public function destroyScientificHub(ScientificArticle $article)
+    {
+        $article->authors()->detach();
+        $article->delete();
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Kiriman Kajian Ilmiah dari HUB berhasil dihapus dari OMC.');
     }
 
     private function appendRevisionLog($existing, string $action, ?string $message = ''): array
