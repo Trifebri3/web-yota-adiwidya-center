@@ -9,11 +9,13 @@ class ScientificArticle extends Model
     protected $fillable = [
         'slug', 'user_id', 'title', 'abstract', 'introduction', 'methodology',
         'results', 'discussion', 'conclusion', 'references',
-        'cover_image', 'pdf_version', 'is_verified', 'published_at'
+        'cover_image', 'pdf_version', 'is_verified', 'published_at',
+        'source_platform', 'hub_submission_id', 'status', 'reviewer_notes', 'hub_author_name', 'co_authors',
     ];
 
     protected $casts = [
         'user_ids' => 'array',
+        'co_authors' => 'array',
         'title' => 'array',
         'abstract' => 'array',
         'introduction' => 'array',
@@ -36,6 +38,10 @@ public function authors()
 public function getAuthorDisplayAttribute()
 {
     if ($this->authors->isEmpty()) {
+        if (! empty($this->hub_author_name)) {
+            $co = is_array($this->co_authors) && count($this->co_authors) > 0 ? ', dkk.' : '';
+            return $this->hub_author_name . $co;
+        }
         return 'Pusat Informasi dan Komunikasi';
     }
     return $this->authors->pluck('name')->implode(', ');

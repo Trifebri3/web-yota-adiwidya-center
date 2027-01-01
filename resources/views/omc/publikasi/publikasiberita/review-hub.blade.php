@@ -122,6 +122,66 @@
         <div>
             {{ $submissions->links() }}
         </div>
+
+        @if(isset($scientificSubmissions) && $scientificSubmissions->isNotEmpty())
+            <div class="pt-6 border-t border-slate-200 space-y-5">
+                <h2 class="text-xl font-black text-[#052c24] uppercase tracking-tight">Antrean Kajian Ilmiah dari YOTA HUB ({{ $scientificSubmissions->count() }})</h2>
+                @foreach($scientificSubmissions as $sci)
+                    @php
+                        $sciBadge = match ($sci->status) {
+                            'approved' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                            'needs_revision' => 'bg-amber-100 text-amber-800 border-amber-200',
+                            'rejected' => 'bg-rose-100 text-rose-800 border-rose-200',
+                            default => 'bg-sky-100 text-sky-800 border-sky-200',
+                        };
+                    @endphp
+                    <div class="bg-white rounded-3xl border border-emerald-200/80 p-6 shadow-xs space-y-4">
+                        <div class="flex flex-wrap items-start justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-black uppercase {{ $sciBadge }}">{{ $sci->status }}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#052c24] text-[10px] font-black uppercase">Kajian Ilmiah · IEEE</span>
+                                </div>
+                                <h3 class="text-xl font-black text-[#052c24]">{{ $sci->title['id'] ?? '-' }}</h3>
+                                <p class="text-xs text-slate-500">
+                                    Penulis: <strong>{{ $sci->hub_author_name ?? 'Peneliti YOTA HUB' }}</strong>
+                                    @if(!empty($sci->co_authors))
+                                        · Kolaborator: <strong>{{ implode(', ', $sci->co_authors) }}</strong>
+                                    @endif
+                                </p>
+                            </div>
+                            @if($sci->status === 'approved')
+                                <a href="{{ route('public.kajianilmiah.show', $sci->slug) }}" target="_blank" class="px-4 py-2 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-bold">
+                                    Lihat Kajian ↗
+                                </a>
+                            @endif
+                        </div>
+
+                        <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-xs text-slate-700 max-h-48 overflow-y-auto">
+                            <strong>Abstrak:</strong> {!! $sci->abstract['id'] ?? '-' !!}
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+                            <form action="{{ route('omc.review-hub.scientific.approve', $sci->id) }}" method="POST" class="flex gap-2">
+                                @csrf
+                                <input type="text" name="reviewer_notes" placeholder="Catatan ACC (opsional)" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-black uppercase shrink-0">ACC &amp; Terbit</button>
+                            </form>
+                            <form action="{{ route('omc.review-hub.scientific.revision', $sci->id) }}" method="POST" class="flex gap-2">
+                                @csrf
+                                <input type="text" name="reviewer_notes" required placeholder="Poin revisi wajib diisi..." class="flex-1 rounded-xl border border-amber-300 px-3 py-2 text-xs">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-white text-xs font-black uppercase shrink-0">Minta Revisi</button>
+                            </form>
+                            <form action="{{ route('omc.review-hub.scientific.reject', $sci->id) }}" method="POST" class="flex gap-2" onsubmit="return confirm('Tolak kajian ilmiah ini?')">
+                                @csrf
+                                <input type="text" name="reviewer_notes" placeholder="Alasan penolakan (opsional)" class="flex-1 rounded-xl border border-rose-200 px-3 py-2 text-xs">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-black uppercase shrink-0">Tolak</button>
+                            </form>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @endif
     </div>
 </div>
 @endsection

@@ -69,9 +69,14 @@
                     </div>
                     <div>
                         @php
-                            $allAuthorsText = $article->authors->isEmpty() ? 'Scientific Node YOTA' : $article->authors->pluck('name')->implode(', ');
-                            $displayAuthors = $article->authors->count() > 2
-                                ? $article->authors->first()->name . ', dkk.'
+                            $allAuthorsText = $article->authors->isEmpty()
+                                ? ($article->hub_author_name
+                                    ? $article->hub_author_name . (!empty($article->co_authors) ? ', ' . implode(', ', $article->co_authors) : '')
+                                    : 'Scientific Node YOTA')
+                                : $article->authors->pluck('name')->implode(', ');
+                            $hasManyAuthors = $article->authors->count() > 2 || ($article->authors->isEmpty() && !empty($article->co_authors) && count($article->co_authors) >= 2);
+                            $displayAuthors = $hasManyAuthors
+                                ? ($article->authors->first()?->name ?? $article->hub_author_name) . ', dkk.'
                                 : $allAuthorsText;
                         @endphp
                         <p class="text-[#052c24] font-extrabold text-sm leading-tight" title="{{ $allAuthorsText }}">

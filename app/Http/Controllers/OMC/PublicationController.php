@@ -4,6 +4,7 @@ namespace App\Http\Controllers\OMC;
 
 use App\Http\Controllers\Controller;
 use App\Models\Publication;
+use App\Models\ScientificArticle;
 use App\Http\Requests\OMC\StorePublicationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -166,7 +167,14 @@ class PublicationController extends Controller
             ->latest('updated_at')
             ->paginate(15);
 
-        return view('omc.publikasi.publikasiberita.review-hub', compact('submissions'));
+        $scientificSubmissions = \Illuminate\Support\Facades\Schema::hasColumn('scientific_articles', 'source_platform')
+            ? ScientificArticle::where('source_platform', 'hub')
+                ->orderByRaw("FIELD(status, 'pending_review', 'needs_revision', 'approved', 'rejected')")
+                ->latest('updated_at')
+                ->get()
+            : collect();
+
+        return view('omc.publikasi.publikasiberita.review-hub', compact('submissions', 'scientificSubmissions'));
     }
 
     public function approveHub(Request $request, Publication $publication)
@@ -234,9 +242,72 @@ class PublicationController extends Controller
         return $converter->convert($text)->getContent();
     }
 
+    public function approveScientificHub(Request $request, ScientificArticle $article)
+    {
+        $notes = $request->input('reviewer_notes');
+        $article->update([
+            'status' => 'approved',
+            'is_verified' => true,
+            'published_at' => now(),
+            'reviewer_notes' => $notes,
+        ]);
+
+        $this->notifyHubStatusPayload(
+            $article->hub_submission_id,
+            'approved',
+            $notes,
+            $article->slug,
+            route('public.kajianilmiah.show', $article->slug)
+        );
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Kajian Ilmiah dari YOTA HUB disetujui dan tayang di /kajian-ilmiah.');
+    }
+
+    public function requestRevisionScientificHub(Request $request, ScientificArticle $article)
+    {
+        $request->validate(['reviewer_notes' => 'required|string|max:2000']);
+        $article->update([
+            'status' => 'needs_revision',
+            'is_verified' => false,
+            'reviewer_notes' => $request->reviewer_notes,
+        ]);
+
+        $this->notifyHubStatusPayload($article->hub_submission_id, 'needs_revision', $request->reviewer_notes, $article->slug, null);
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Catatan revisi Kajian Ilmiah dikirim ke penulis di YOTA HUB.');
+    }
+
+    public function rejectScientificHub(Request $request, ScientificArticle $article)
+    {
+        $notes = $request->input('reviewer_notes', 'Kajian ilmiah belum memenuhi standar publikasi.');
+        $article->update([
+            'status' => 'rejected',
+            'is_verified' => false,
+            'reviewer_notes' => $notes,
+        ]);
+
+        $this->notifyHubStatusPayload($article->hub_submission_id, 'rejected', $notes, $article->slug, null);
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Kiriman Kajian Ilmiah ditolak dan disinkronkan ke YOTA HUB.');
+    }
+
     private function notifyHubStatus(Publication $publication, string $status, ?string $notes = null): void
     {
-        if (! $publication->hub_submission_id) {
+        $this->notifyHubStatusPayload(
+            $publication->hub_submission_id,
+            $status,
+            $notes,
+            $publication->slug,
+            $status === 'approved' ? route('public.publications.show', $publication->slug) : null
+        );
+    }
+
+    private function notifyHubStatusPayload(?int $hubSubmissionId, string $status, ?string $notes, ?string $slug, ?string $publicUrl): void
+    {
+        if (! $hubSubmissionId) {
             return;
         }
 
@@ -247,12 +318,12 @@ class PublicationController extends Controller
             Http::timeout(8)
                 ->withHeaders(['X-Ecosystem-Key' => $syncKey])
                 ->post("{$hubUrl}/api/ecosystem/publication-status", [
-                    'hub_submission_id' => $publication->hub_submission_id,
+                    'hub_submission_id' => $hubSubmissionId,
                     'status' => $status,
                     'reviewer_notes' => $notes,
                     'reviewed_by' => auth()->user()?->name ?? 'Admin OMC',
-                    'public_slug' => $publication->slug,
-                    'public_url' => $status === 'approved' ? route('public.publications.show', $publication->slug) : null,
+                    'public_slug' => $slug,
+                    'public_url' => $publicUrl,
                 ]);
         } catch (\Throwable) {
         }

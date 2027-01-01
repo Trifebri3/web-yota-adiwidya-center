@@ -322,6 +322,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin/omc')->name('omc.')->grou
     Route::post('/review-hub/{publication}/approve', [PublicationController::class, 'approveHub'])->name('review-hub.approve');
     Route::post('/review-hub/{publication}/revision', [PublicationController::class, 'requestRevisionHub'])->name('review-hub.revision');
     Route::post('/review-hub/{publication}/reject', [PublicationController::class, 'rejectHub'])->name('review-hub.reject');
+    Route::post('/review-hub-scientific/{article}/approve', [PublicationController::class, 'approveScientificHub'])->name('review-hub.scientific.approve');
+    Route::post('/review-hub-scientific/{article}/revision', [PublicationController::class, 'requestRevisionScientificHub'])->name('review-hub.scientific.revision');
+    Route::post('/review-hub-scientific/{article}/reject', [PublicationController::class, 'rejectScientificHub'])->name('review-hub.scientific.reject');
 
     // SMART UNIVERSAL CONTENT PUBLISHER & AI WORKFLOW
     Route::get('/publish', [\App\Http\Controllers\OMC\QuickPublishController::class, 'index'])->name('quick_publish.index');
