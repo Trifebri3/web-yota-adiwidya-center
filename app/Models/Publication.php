@@ -10,7 +10,7 @@ class Publication extends Model
     protected $fillable = [
         'slug', 'type', 'title', 'content', 'description', 'banner', 'pdf_file',
         'author', 'published_at', 'is_verified', 'is_official', 'source_platform',
-        'hub_submission_id', 'status', 'reviewer_notes', 'co_authors', 'hub_source_ref',
+        'hub_submission_id', 'status', 'reviewer_notes', 'revision_logs', 'co_authors', 'hub_source_ref',
         'views', 'shares', 'comments_count',
     ];
 
@@ -19,6 +19,7 @@ class Publication extends Model
         'content' => 'array',
         'description' => 'array',
         'co_authors' => 'array',
+        'revision_logs' => 'array',
         'is_official' => 'boolean',
         'is_verified' => 'boolean',
         'published_at' => 'datetime',

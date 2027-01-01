@@ -185,15 +185,17 @@ class PublicationController extends Controller
     public function approveHub(Request $request, Publication $publication)
     {
         $notes = $request->input('reviewer_notes');
+        $logs = $this->appendRevisionLog($publication->revision_logs, 'approved', $notes ?: 'Naskah disetujui dan diterbitkan.');
 
         $publication->update([
             'status' => 'approved',
             'is_verified' => true,
             'published_at' => now(),
             'reviewer_notes' => $notes,
+            'revision_logs' => $logs,
         ]);
 
-        $this->notifyHubStatus($publication, 'approved', $notes);
+        $this->notifyHubStatus($publication, 'approved', $notes, $logs);
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Konten dari YOTA HUB disetujui dan langsung tayang di SIYOTA.OR.ID.');
@@ -205,13 +207,16 @@ class PublicationController extends Controller
             'reviewer_notes' => 'required|string|max:2000',
         ]);
 
+        $logs = $this->appendRevisionLog($publication->revision_logs, 'needs_revision', $request->reviewer_notes);
+
         $publication->update([
             'status' => 'needs_revision',
             'is_verified' => false,
             'reviewer_notes' => $request->reviewer_notes,
+            'revision_logs' => $logs,
         ]);
 
-        $this->notifyHubStatus($publication, 'needs_revision', $request->reviewer_notes);
+        $this->notifyHubStatus($publication, 'needs_revision', $request->reviewer_notes, $logs);
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Catatan revisi dikirim ke penulis di YOTA HUB.');
@@ -220,14 +225,16 @@ class PublicationController extends Controller
     public function rejectHub(Request $request, Publication $publication)
     {
         $notes = $request->input('reviewer_notes', 'Konten belum memenuhi standar publikasi YOTA.');
+        $logs = $this->appendRevisionLog($publication->revision_logs, 'rejected', $notes);
 
         $publication->update([
             'status' => 'rejected',
             'is_verified' => false,
             'reviewer_notes' => $notes,
+            'revision_logs' => $logs,
         ]);
 
-        $this->notifyHubStatus($publication, 'rejected', $notes);
+        $this->notifyHubStatus($publication, 'rejected', $notes, $logs);
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Kiriman ditandai ditolak dan status disinkronkan ke YOTA HUB.');
@@ -250,11 +257,14 @@ class PublicationController extends Controller
     public function approveScientificHub(Request $request, ScientificArticle $article)
     {
         $notes = $request->input('reviewer_notes');
+        $logs = $this->appendRevisionLog($article->revision_logs, 'approved', $notes ?: 'Kajian ilmiah disetujui dan diterbitkan.');
+
         $article->update([
             'status' => 'approved',
             'is_verified' => true,
             'published_at' => now(),
             'reviewer_notes' => $notes,
+            'revision_logs' => $logs,
         ]);
 
         $this->notifyHubStatusPayload(
@@ -262,7 +272,8 @@ class PublicationController extends Controller
             'approved',
             $notes,
             $article->slug,
-            route('public.kajianilmiah.show', $article->slug)
+            route('public.kajianilmiah.show', $article->slug),
+            $logs
         );
 
         return redirect()->route('omc.review-hub')
@@ -272,13 +283,16 @@ class PublicationController extends Controller
     public function requestRevisionScientificHub(Request $request, ScientificArticle $article)
     {
         $request->validate(['reviewer_notes' => 'required|string|max:2000']);
+        $logs = $this->appendRevisionLog($article->revision_logs, 'needs_revision', $request->reviewer_notes);
+
         $article->update([
             'status' => 'needs_revision',
             'is_verified' => false,
             'reviewer_notes' => $request->reviewer_notes,
+            'revision_logs' => $logs,
         ]);
 
-        $this->notifyHubStatusPayload($article->hub_submission_id, 'needs_revision', $request->reviewer_notes, $article->slug, null);
+        $this->notifyHubStatusPayload($article->hub_submission_id, 'needs_revision', $request->reviewer_notes, $article->slug, null, $logs);
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Catatan revisi Kajian Ilmiah dikirim ke penulis di YOTA HUB.');
@@ -287,30 +301,48 @@ class PublicationController extends Controller
     public function rejectScientificHub(Request $request, ScientificArticle $article)
     {
         $notes = $request->input('reviewer_notes', 'Kajian ilmiah belum memenuhi standar publikasi.');
+        $logs = $this->appendRevisionLog($article->revision_logs, 'rejected', $notes);
+
         $article->update([
             'status' => 'rejected',
             'is_verified' => false,
             'reviewer_notes' => $notes,
+            'revision_logs' => $logs,
         ]);
 
-        $this->notifyHubStatusPayload($article->hub_submission_id, 'rejected', $notes, $article->slug, null);
+        $this->notifyHubStatusPayload($article->hub_submission_id, 'rejected', $notes, $article->slug, null, $logs);
 
         return redirect()->route('omc.review-hub')
             ->with('success', 'Kiriman Kajian Ilmiah ditolak dan disinkronkan ke YOTA HUB.');
     }
 
-    private function notifyHubStatus(Publication $publication, string $status, ?string $notes = null): void
+    private function appendRevisionLog($existing, string $action, string $message): array
+    {
+        $logs = is_array($existing) ? $existing : [];
+        $logs[] = [
+            'sender' => (auth()->user()?->name ?? 'Admin OMC') . ' (OMC)',
+            'role' => 'reviewer',
+            'action' => $action,
+            'message' => $message,
+            'at' => now()->format('d M Y H:i'),
+        ];
+
+        return $logs;
+    }
+
+    private function notifyHubStatus(Publication $publication, string $status, ?string $notes = null, array $logs = []): void
     {
         $this->notifyHubStatusPayload(
             $publication->hub_submission_id,
             $status,
             $notes,
             $publication->slug,
-            $status === 'approved' ? route('public.publications.show', $publication->slug) : null
+            $status === 'approved' ? route('public.publications.show', $publication->slug) : null,
+            $logs
         );
     }
 
-    private function notifyHubStatusPayload(?int $hubSubmissionId, string $status, ?string $notes, ?string $slug, ?string $publicUrl): void
+    private function notifyHubStatusPayload(?int $hubSubmissionId, string $status, ?string $notes, ?string $slug, ?string $publicUrl, array $logs = []): void
     {
         if (! $hubSubmissionId) {
             return;
@@ -326,6 +358,7 @@ class PublicationController extends Controller
                     'hub_submission_id' => $hubSubmissionId,
                     'status' => $status,
                     'reviewer_notes' => $notes,
+                    'revision_logs' => $logs,
                     'reviewed_by' => auth()->user()?->name ?? 'Admin OMC',
                     'public_slug' => $slug,
                     'public_url' => $publicUrl,

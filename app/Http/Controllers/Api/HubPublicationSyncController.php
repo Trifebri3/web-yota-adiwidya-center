@@ -25,6 +25,7 @@ class HubPublicationSyncController extends Controller
             'content' => 'required|string',
             'scientific_sections' => 'nullable|array',
             'author_name' => 'required|string|max:160',
+            'author_note' => 'nullable|string|max:1000',
             'co_authors' => 'nullable|array',
             'source_ref' => 'nullable|string|max:255',
             'banner_url' => 'nullable|string|max:500',
@@ -43,6 +44,15 @@ class HubPublicationSyncController extends Controller
                 ->where('hub_submission_id', $validated['hub_submission_id'])
                 ->first();
 
+            $sciLogs = is_array($existingSci?->revision_logs) ? $existingSci->revision_logs : [];
+            $sciLogs[] = [
+                'sender' => $validated['author_name'],
+                'role' => 'author',
+                'action' => $existingSci ? 'resubmit' : 'submit',
+                'message' => $validated['author_note'] ?: ($existingSci ? 'Mengirim ulang hasil revisi naskah.' : 'Mengajukan naskah baru untuk review OMC.'),
+                'at' => now()->format('d M Y H:i'),
+            ];
+
             $sciPayload = [
                 'cover_image' => $validated['banner_url'] ?: 'image/og-share.jpg',
                 'is_verified' => false,
@@ -50,6 +60,7 @@ class HubPublicationSyncController extends Controller
                 'hub_submission_id' => $validated['hub_submission_id'],
                 'status' => 'pending_review',
                 'reviewer_notes' => null,
+                'revision_logs' => $sciLogs,
                 'hub_author_name' => $validated['author_name'],
                 'co_authors' => $validated['co_authors'] ?? [],
                 'published_at' => now(),
@@ -92,6 +103,15 @@ class HubPublicationSyncController extends Controller
             ->where('hub_submission_id', $validated['hub_submission_id'])
             ->first();
 
+        $pubLogs = is_array($existing?->revision_logs) ? $existing->revision_logs : [];
+        $pubLogs[] = [
+            'sender' => $validated['author_name'],
+            'role' => 'author',
+            'action' => $existing ? 'resubmit' : 'submit',
+            'message' => $validated['author_note'] ?: ($existing ? 'Mengirim ulang hasil revisi naskah.' : 'Mengajukan naskah baru untuk review OMC.'),
+            'at' => now()->format('d M Y H:i'),
+        ];
+
         $summary = $validated['summary'] ?: Str::limit(strip_tags($validated['content']), 180);
 
         $payload = [
@@ -104,6 +124,7 @@ class HubPublicationSyncController extends Controller
             'hub_submission_id' => $validated['hub_submission_id'],
             'status' => 'pending_review',
             'reviewer_notes' => null,
+            'revision_logs' => $pubLogs,
             'co_authors' => $validated['co_authors'] ?? [],
             'hub_source_ref' => $validated['source_ref'] ?? null,
             'published_at' => now(),

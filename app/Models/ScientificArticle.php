@@ -10,12 +10,13 @@ class ScientificArticle extends Model
         'slug', 'user_id', 'title', 'abstract', 'introduction', 'methodology',
         'results', 'discussion', 'conclusion', 'references',
         'cover_image', 'pdf_version', 'is_verified', 'published_at',
-        'source_platform', 'hub_submission_id', 'status', 'reviewer_notes', 'hub_author_name', 'co_authors',
+        'source_platform', 'hub_submission_id', 'status', 'reviewer_notes', 'revision_logs', 'hub_author_name', 'co_authors',
     ];
 
     protected $casts = [
         'user_ids' => 'array',
         'co_authors' => 'array',
+        'revision_logs' => 'array',
         'title' => 'array',
         'abstract' => 'array',
         'introduction' => 'array',

@@ -80,9 +80,29 @@
                         {!! $item->content['id'] ?? '' !!}
                     </div>
 
-                    @if($item->reviewer_notes)
-                        <div class="rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs text-amber-900">
-                            <strong>Catatan Reviewer OMC:</strong> {{ $item->reviewer_notes }}
+                    @if(!empty($item->revision_logs) || $item->reviewer_notes)
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Riwayat Chat &amp; Revisi</p>
+                            @if(!empty($item->revision_logs))
+                                <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                    @foreach($item->revision_logs as $log)
+                                        @php $isReviewer = ($log['role'] ?? '') === 'reviewer'; @endphp
+                                        <div class="flex {{ $isReviewer ? 'justify-end' : 'justify-start' }}">
+                                            <div class="max-w-[85%] rounded-2xl px-3.5 py-2 text-xs {{ $isReviewer ? 'bg-[#052c24] text-white' : 'bg-white border border-slate-200 text-slate-700' }}">
+                                                <div class="flex items-center justify-between gap-3 text-[10px] font-bold {{ $isReviewer ? 'text-[#BEF264]' : 'text-slate-500' }} mb-0.5">
+                                                    <span>{{ $log['sender'] ?? 'Sistem' }}</span>
+                                                    <span>{{ $log['at'] ?? '' }}</span>
+                                                </div>
+                                                <p class="leading-relaxed">{{ $log['message'] ?? '' }}</p>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @elseif($item->reviewer_notes)
+                                <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900">
+                                    <strong>Catatan Reviewer OMC:</strong> {{ $item->reviewer_notes }}
+                                </div>
+                            @endif
                         </div>
                     @endif
 
@@ -160,6 +180,32 @@
                         <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4 text-xs text-slate-700 max-h-48 overflow-y-auto">
                             <strong>Abstrak:</strong> {!! $sci->abstract['id'] ?? '-' !!}
                         </div>
+
+                        @if(!empty($sci->revision_logs) || $sci->reviewer_notes)
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+                                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Riwayat Chat &amp; Revisi</p>
+                                @if(!empty($sci->revision_logs))
+                                    <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                        @foreach($sci->revision_logs as $log)
+                                            @php $isReviewer = ($log['role'] ?? '') === 'reviewer'; @endphp
+                                            <div class="flex {{ $isReviewer ? 'justify-end' : 'justify-start' }}">
+                                                <div class="max-w-[85%] rounded-2xl px-3.5 py-2 text-xs {{ $isReviewer ? 'bg-[#052c24] text-white' : 'bg-white border border-slate-200 text-slate-700' }}">
+                                                    <div class="flex items-center justify-between gap-3 text-[10px] font-bold {{ $isReviewer ? 'text-[#BEF264]' : 'text-slate-500' }} mb-0.5">
+                                                        <span>{{ $log['sender'] ?? 'Sistem' }}</span>
+                                                        <span>{{ $log['at'] ?? '' }}</span>
+                                                    </div>
+                                                    <p class="leading-relaxed">{{ $log['message'] ?? '' }}</p>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @elseif($sci->reviewer_notes)
+                                    <div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-900">
+                                        <strong>Catatan Reviewer OMC:</strong> {{ $sci->reviewer_notes }}
+                                    </div>
+                                @endif
+                            </div>
+                        @endif
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
                             <form action="{{ route('omc.review-hub.scientific.approve', $sci->id) }}" method="POST" class="flex gap-2">
