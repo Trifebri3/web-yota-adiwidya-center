@@ -175,4 +175,45 @@ class HubPublicationSyncController extends Controller
 
         return response()->json(['status' => 'deleted']);
     }
+
+    public function checkStatuses(Request $request): JsonResponse
+    {
+        $expectedKey = (string) env('ECOSYSTEM_SYNC_KEY', 'siyota-ecosystem-sync');
+        $providedKey = (string) $request->header('X-Ecosystem-Key', '');
+        abort_unless($expectedKey !== '' && hash_equals($expectedKey, $providedKey), 401, 'Unauthorized ecosystem key.');
+
+        $ids = collect(explode(',', (string) $request->query('ids', '')))
+            ->map(fn ($v) => (int) trim($v))
+            ->filter(fn ($v) => $v > 0)
+            ->values()
+            ->all();
+
+        if (empty($ids)) {
+            return response()->json(['data' => []]);
+        }
+
+        $items = [];
+
+        foreach (Publication::where('source_platform', 'hub')->whereIn('hub_submission_id', $ids)->get() as $pub) {
+            $items[(string) $pub->hub_submission_id] = [
+                'status' => $pub->status,
+                'reviewer_notes' => $pub->reviewer_notes,
+                'revision_logs' => $pub->revision_logs ?? [],
+                'public_slug' => $pub->slug,
+                'public_url' => $pub->status === 'approved' ? route('public.publications.show', $pub->slug) : null,
+            ];
+        }
+
+        foreach (ScientificArticle::where('source_platform', 'hub')->whereIn('hub_submission_id', $ids)->get() as $sci) {
+            $items[(string) $sci->hub_submission_id] = [
+                'status' => $sci->status,
+                'reviewer_notes' => $sci->reviewer_notes,
+                'revision_logs' => $sci->revision_logs ?? [],
+                'public_slug' => $sci->slug,
+                'public_url' => $sci->status === 'approved' ? route('public.kajianilmiah.show', $sci->slug) : null,
+            ];
+        }
+
+        return response()->json(['data' => $items]);
+    }
 }

@@ -310,6 +310,8 @@ Route::middleware(['auth', 'verified', 'role:omc']) // Pastikan user login & mem
 
 use App\Http\Controllers\OMC\PublicationController;
 
+Route::get('/api/ecosystem/hub-publications/status', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'checkStatuses'])
+    ->name('api.ecosystem.hub-publications.status');
 Route::post('/api/ecosystem/hub-publications', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'receiveSubmission'])
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('api.ecosystem.hub-publications');
