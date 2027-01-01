@@ -15,15 +15,20 @@ class PublicationController extends Controller
 {
     public function index(Request $request)
     {
-        $publications = Publication::query()
+        $baseQuery = Publication::query()
             ->when($request->search, function ($query, $search) {
-                $query->where('title->id', 'like', "%{$search}%")
-                      ->orWhere('title->en', 'like', "%{$search}%");
-            })
+                $query->where(function ($sub) use ($search) {
+                    $sub->where('title->id', 'like', "%{$search}%")
+                        ->orWhere('title->en', 'like', "%{$search}%");
+                });
+            });
+
+        $totalViews = (clone $baseQuery)->sum('views');
+        $publications = $baseQuery
             ->latest('published_at')
             ->paginate(10);
 
-        return view('omc.publikasi.publikasiberita.index', compact('publications'));
+        return view('omc.publikasi.publikasiberita.index', compact('publications', 'totalViews'));
     }
 
     public function create()

@@ -44,7 +44,7 @@
                 </div>
                 <div>
                     <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total Jangkauan (Views)</p>
-                    <p class="text-xl font-black text-[#052c24]">{{ number_format($publications->sum('views')) }}</p>
+                    <p class="text-xl font-black text-[#052c24]">{{ number_format($totalViews ?? $publications->sum('views')) }}</p>
                 </div>
             </div>
         </div>
