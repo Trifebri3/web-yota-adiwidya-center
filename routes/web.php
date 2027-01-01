@@ -313,6 +313,9 @@ use App\Http\Controllers\OMC\PublicationController;
 Route::post('/api/ecosystem/hub-publications', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'receiveSubmission'])
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('api.ecosystem.hub-publications');
+Route::delete('/api/ecosystem/hub-publications/{hubSubmissionId}', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'deleteSubmission'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->name('api.ecosystem.hub-publications.destroy');
 
 // Grouping untuk Admin OMC
 Route::middleware(['auth', 'verified'])->prefix('admin/omc')->name('omc.')->group(function () {

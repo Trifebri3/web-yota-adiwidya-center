@@ -156,4 +156,23 @@ class HubPublicationSyncController extends Controller
             'slug' => $pub->slug,
         ]);
     }
+
+    public function deleteSubmission(Request $request, int $hubSubmissionId): JsonResponse
+    {
+        $expectedKey = (string) env('ECOSYSTEM_SYNC_KEY', 'siyota-ecosystem-sync');
+        $providedKey = (string) $request->header('X-Ecosystem-Key', '');
+        abort_unless($expectedKey !== '' && hash_equals($expectedKey, $providedKey), 401, 'Unauthorized ecosystem key.');
+
+        Publication::where('source_platform', 'hub')
+            ->where('hub_submission_id', $hubSubmissionId)
+            ->where('status', '!=', 'approved')
+            ->delete();
+
+        ScientificArticle::where('source_platform', 'hub')
+            ->where('hub_submission_id', $hubSubmissionId)
+            ->where('status', '!=', 'approved')
+            ->delete();
+
+        return response()->json(['status' => 'deleted']);
+    }
 }
