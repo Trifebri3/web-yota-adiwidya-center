@@ -3,14 +3,20 @@
 @section('title', 'DigiService — The Community Space by YOTA | SIYOTA.OR.ID')
 
 @section('content')
-<div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]">
+<div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]"
+     x-data="{
+        activeTarget: 0,
+        activePackage: 'gratis',
+        activeStep: 0,
+        openFaq: 0
+     }">
 
-    {{-- Sub-Brand Header Bar (The Community Space -> DigiService & RUMA) --}}
+    {{-- HERO INTERAKTIF DENGAN SHOWCASE FOTO --}}
     <section class="bg-[#052c24] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#BEF264 1px, transparent 1px); background-size: 28px 28px;"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
                     <img src="{{ asset('image/logo.png') }}" alt="YOTA Adiwidya Center" class="h-7 w-auto object-contain">
                     <div class="text-left leading-tight">
                         <span class="block text-[10px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
@@ -19,7 +25,7 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('public.digiservice') }}" class="px-4 py-2 rounded-full bg-[#BEF264] text-[#052c24] text-xs font-black">
+                    <a href="{{ route('public.digiservice') }}" class="px-4 py-2 rounded-full bg-[#BEF264] text-[#052c24] text-xs font-black shadow-sm">
                         DigiService
                     </a>
                     <a href="{{ route('public.ruma') }}" class="px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs font-bold transition">
@@ -28,231 +34,239 @@
                 </div>
             </div>
 
-            <div class="max-w-3xl space-y-6">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#BEF264]/15 border border-[#BEF264]/40 text-[#BEF264] text-xs font-extrabold uppercase tracking-wider">
-                    100% Impact, No Gatekeeping!
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.12]">
-                    Ubah Ide Jadi <span class="text-[#BEF264]">Dampak</span> Lewat Sentuhan Digital.
-                </h1>
-                <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed max-w-2xl">
-                    <strong>DigiService</strong> (bagian dari ekosistem <strong>The Community Space by YOTA</strong>) hadir buat kamu yang lagi merintis, minim modal, tapi punya mimpi besar buat umat. Kolaborasi bareng bikin narasi lokalmu mendunia!
-                </p>
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase tracking-wider hover:bg-white transition shadow-lg">
-                        <span>Mulai Kolaborasi</span>
-                        <span>→</span>
-                    </a>
-                    <a href="#tentang-digiservice"
-                       class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">
-                        <span>Tentang Kami</span>
-                    </a>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#BEF264]/15 border border-[#BEF264]/40 text-[#BEF264] text-xs font-extrabold uppercase tracking-wider">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <span>100% Impact, No Gatekeeping!</span>
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.12]">
+                        Ubah Ide Jadi <span class="text-[#BEF264]">Dampak</span> Lewat Sentuhan Digital.
+                    </h1>
+                    <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed max-w-2xl">
+                        <strong>DigiService</strong> (bagian dari ekosistem <strong>The Community Space by YOTA</strong>) hadir untuk komunitas yang sedang merintis, minim modal, namun memiliki mimpi besar bagi masyarakat. Kolaborasi bersama agar narasi lokalmu mendunia.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase tracking-wider hover:bg-white hover:-translate-y-0.5 transition shadow-lg">
+                            <span>Mulai Kolaborasi</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#roadmap-digiservice"
+                           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">
+                            <span>Lihat Alur Program</span>
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Kolase Foto & Ilustrasi Ekosistem --}}
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                    <div class="col-span-2 rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/9] relative group">
+                        <img src="{{ asset('image/hero-cap-2026.jpg') }}" alt="Aksi Lapangan Community Space" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#052c24]/85 via-transparent to-transparent flex items-end p-4">
+                            <span class="text-xs font-bold text-[#BEF264]">Transformasi Digital Berbasis Akar Rumput</span>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3] relative group">
+                        <img src="{{ asset('image/foto1.jpg') }}" alt="Kolaborasi Komunitas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-white/10 p-4 flex flex-col justify-between">
+                        <img src="{{ asset('image/yota3.png') }}" alt="Maskot YOTA" class="w-12 h-12 object-contain">
+                        <div>
+                            <p class="text-xs font-black text-[#BEF264]">Zero to Hero</p>
+                            <p class="text-[11px] text-emerald-100/80">Dari nol hingga mandiri digital</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- Zero to Hero & Philosophy --}}
-    <section id="tentang-digiservice" class="py-16 bg-white border-b border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 space-y-4">
-                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Zero to Hero · Social Impact</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] tracking-tight">
-                    Gerak Bareng untuk Dampak Nyata: Menghubungkan Cerita Lokal, Menguatkan Akar Budaya.
-                </h2>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                    Kami percaya, perubahan besar tidak selalu lahir dari ruang yang ramai. Justru sering muncul dari desa, komunitas kecil, dan ruang sosial yang selama ini berjalan dalam senyap.
-                </p>
-                <blockquote class="rounded-2xl bg-[#F4F6F4] border-l-4 border-[#144D29] p-5 text-sm font-semibold italic text-[#052c24]">
-                    “Kami berpihak pada mereka yang berani memulai, meski dengan keterbatasan, demi dampak yang lebih luas.”
-                </blockquote>
+    {{-- INTERAKTIF TARGET EKOSISTEM --}}
+    <section class="py-16 bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Pilih Profil Komunitas Anda</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Layanan Digital yang Relevan &amp; Membumi</h2>
+                </div>
+                <p class="text-xs text-slate-500 max-w-md">Klik kategori di bawah untuk melihat bagaimana DigiService membantu kebutuhan digital lembaga Anda.</p>
             </div>
-            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-                @foreach([
-                    ['title' => 'Baru Mulai', 'sub' => 'Pendampingan dari nol'],
-                    ['title' => 'Modal Terbatas', 'sub' => 'Opsi gratis tanpa biaya'],
-                    ['title' => 'Revenue Awal', 'sub' => 'Siap tumbuh berkelanjutan'],
-                    ['title' => 'Misi Sosial', 'sub' => 'Berorientasi manfaat umat'],
-                ] as $card)
-                    <div class="rounded-2xl bg-[#F4F6F4] border border-slate-200/80 p-5">
-                        <p class="text-base font-black text-[#144D29]">{{ $card['title'] }}</p>
-                        <p class="text-xs text-slate-600 mt-1">{{ $card['sub'] }}</p>
+
+            @php
+                $targets = [
+                    ['title' => 'Desa Wisata', 'tag' => 'Pariwisata & Alam', 'desc' => 'Mengangkat potensi alam dan cerita lokal agar dikenal lebih luas secara nasional hingga global.', 'features' => ['Website Profil Destinasi', 'Peta & Rute Wisata', 'Kanal Cerita Budaya', 'Integrasi Reservasi']],
+                    ['title' => 'Komunitas Budaya', 'tag' => 'Seni & Tradisi', 'desc' => 'Menjaga tradisi, seni, dan identitas lokal agar tetap hidup dan terarsip rapi secara digital.', 'features' => ['Arsip Karya & Sejarah', 'Agenda Pertunjukan', 'Profil Pelaku Seni', 'Galeri Dokumentasi']],
+                    ['title' => 'Pelaku UMKM Lokal', 'tag' => 'Ekonomi Kreatif', 'desc' => 'Mendampingi usaha kecil merintis ekosistem digital yang sehat tanpa biaya awal yang memberatkan.', 'features' => ['Etalase Katalog Produk', 'Tombol Order WhatsApp', 'Branding Produk Lokal', 'Pendampingan Konten']],
+                    ['title' => 'Sekolah & Pesantren', 'tag' => 'Pendidikan Inklusif', 'desc' => 'Transformasi pendidikan dan literasi digital dengan teknologi yang mudah dikelola pengajar maupun santri.', 'features' => ['Portal Informasi Sekolah', 'Publikasi Karya Siswa', 'Integrasi YOTA EDU', 'Pelatihan Pengelola']],
+                    ['title' => 'Org. Kepemudaan', 'tag' => 'Gerakan Anak Muda', 'desc' => 'Ruang tumbuh ide, kolaborasi, dan publikasi aksi sosial anak muda di daerah.', 'features' => ['Portal Berita Kegiatan', 'Etalase Program Pemuda', 'Terhubung YOTA HUB', 'Rekam Jejak Aksi']],
+                    ['title' => 'Pemerintah Desa', 'tag' => 'Layanan Publik', 'desc' => 'Mendorong keterbukaan informasi pelayanan publik dan transparansi program desa berbasis CMS.', 'features' => ['Portal Kabar Desa', 'Transparansi Program', 'Layanan Informasi Warga', 'Admin Mudah Dipakai']],
+                ];
+            @endphp
+
+            <div class="flex flex-wrap gap-2">
+                @foreach($targets as $idx => $t)
+                    <button type="button" @click="activeTarget = {{ $idx }}"
+                            :class="activeTarget === {{ $idx }} ? 'bg-[#052c24] text-[#BEF264] border-[#052c24] shadow-md' : 'bg-[#F4F6F4] text-slate-700 border-slate-200 hover:border-[#144D29]'"
+                            class="px-4 py-2.5 rounded-full border text-xs font-extrabold transition">
+                        {{ $t['title'] }}
+                    </button>
+                @endforeach
+            </div>
+
+            <div class="rounded-3xl bg-[#F4F6F4] border border-slate-200/80 p-6 sm:p-8">
+                @foreach($targets as $idx => $t)
+                    <div x-show="activeTarget === {{ $idx }}" x-transition class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-3">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-[#144D29] text-[10px] font-black uppercase">{{ $t['tag'] }}</span>
+                            <h3 class="text-2xl font-black text-[#052c24]">{{ $t['title'] }}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $t['desc'] }}</p>
+                        </div>
+                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            @foreach($t['features'] as $feat)
+                                <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-2.5">
+                                    <span class="w-6 h-6 rounded-lg bg-[#BEF264] text-[#052c24] flex items-center justify-center shrink-0">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    </span>
+                                    <span class="text-xs font-bold text-[#052c24]">{{ $feat }}</span>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 @endforeach
             </div>
         </div>
     </section>
 
-    {{-- Target Ekosistem --}}
+    {{-- INTERAKTIF PILIHAN PAKET (GRATIS VS CUSTOM) --}}
     <section class="py-16 max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
-        <div>
-            <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Siapa yang Kami Dampingi</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Ekosistem Komunitas &amp; Lembaga</h2>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Skema Kolaborasi</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Pilih Paket Sesuai Tahap Komunitasmu</h2>
+            </div>
+            <div class="inline-flex p-1 rounded-2xl bg-white border border-slate-200 shadow-xs self-start">
+                <button type="button" @click="activePackage = 'gratis'"
+                        :class="activePackage === 'gratis' ? 'bg-[#052c24] text-[#BEF264]' : 'text-slate-600'"
+                        class="px-4 py-2 rounded-xl text-xs font-black transition">Community Service (Gratis)</button>
+                <button type="button" @click="activePackage = 'custom'"
+                        :class="activePackage === 'custom' ? 'bg-[#052c24] text-[#BEF264]' : 'text-slate-600'"
+                        class="px-4 py-2 rounded-xl text-xs font-black transition">Program Mandiri (Custom)</button>
+            </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach([
-                ['title' => 'Desa Wisata', 'desc' => 'Mengangkat potensi alam dan cerita lokal agar dikenal lebih luas.'],
-                ['title' => 'Komunitas Budaya', 'desc' => 'Menjaga tradisi, seni, dan identitas lokal agar tetap hidup.'],
-                ['title' => 'Pelaku UMKM Lokal', 'desc' => 'Mendampingi usaha kecil merintis ekosistem digital yang sehat.'],
-                ['title' => 'Sekolah & Pesantren', 'desc' => 'Transformasi pendidikan dengan teknologi yang inklusif.'],
-                ['title' => 'Org. Kepemudaan', 'desc' => 'Ruang tumbuh ide, kolaborasi, dan inovasi anak muda.'],
-                ['title' => 'Pemerintah Desa', 'desc' => 'Mendorong keterbukaan informasi pelayanan publik digital.'],
-            ] as $target)
-                <div class="rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs">
-                    <h3 class="text-base font-extrabold text-[#052c24]">{{ $target['title'] }}</h3>
-                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">{{ $target['desc'] }}</p>
-                </div>
-            @endforeach
-        </div>
-    </section>
 
-    {{-- Layanan Digital & Paket Program --}}
-    <section class="py-16 bg-white border-y border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-10">
-            <div class="max-w-2xl">
-                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Kolaborasi yang Berdampak</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Layanan Digital yang Relevan &amp; Membumi</h2>
-                <p class="text-sm text-slate-600 mt-2">
-                    Kami bantu komunitas, UMKM, dan ruang sosial naik kelas lewat solusi digital yang simpel, fungsional, dan bisa dikelola bareng. Bukan cuma online — tapi berdaya.
-                </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div :class="activePackage === 'gratis' ? 'ring-4 ring-[#BEF264] scale-[1.01]' : 'opacity-85'"
+                 class="rounded-3xl bg-[#052c24] text-white p-8 space-y-5 shadow-xl transition-all">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-[#BEF264] text-[#052c24] text-[10px] font-black uppercase">Favorit Komunitas</span>
+                    <span class="text-sm font-black text-[#BEF264]">Rp 0 / Gratis</span>
+                </div>
+                <h3 class="text-2xl font-black">Program Community Service</h3>
+                <p class="text-xs text-emerald-100/85 leading-relaxed">Buat kamu yang baru mulai dan ingin punya jejak digital rapi tanpa memikirkan biaya infrastruktur.</p>
+                <ul class="space-y-2.5 text-xs text-emerald-50">
+                    <li class="flex items-center gap-2"><span class="text-[#BEF264]">✓</span> Subdomain di jaringan yota.id / siyota.org</li>
+                    <li class="flex items-center gap-2"><span class="text-[#BEF264]">✓</span> Hosting &amp; pemeliharaan dikelola tim YOTA</li>
+                    <li class="flex items-center gap-2"><span class="text-[#BEF264]">✓</span> Pendampingan konten intensif</li>
+                </ul>
+                <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase">
+                    Daftar Community Service →
+                </a>
             </div>
 
-            <div class="rounded-3xl bg-[#F4F6F4] border border-slate-200 p-6 sm:p-8 space-y-5">
-                <h3 class="text-lg font-black text-[#052c24]">Website CMS &amp; Profil Digital</h3>
-                <p class="text-xs sm:text-sm text-slate-600">Platform digital yang kami rancang supaya komunitas bisa mengelola cerita, karya, dan informasi mereka sendiri — tanpa ribet, tanpa bergantung terus.</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    @foreach([
-                        ['Profil Digital', 'Rumah online untuk identitas dan cerita komunitas.'],
-                        ['Katalog & Layanan', 'Etalase produk, jasa, atau potensi lokal.'],
-                        ['Ruang Cerita', 'Artikel, dokumentasi, dan update kegiatan.'],
-                        ['Terhubung Sosial Media', 'Sekali posting, nyebar ke berbagai kanal.'],
-                    ] as [$t, $d])
-                        <div class="rounded-2xl bg-white border border-slate-200 p-4">
-                            <p class="text-xs font-extrabold text-[#144D29]">{{ $t }}</p>
-                            <p class="text-[11px] text-slate-600 mt-1">{{ $d }}</p>
-                        </div>
-                    @endforeach
+            <div :class="activePackage === 'custom' ? 'ring-4 ring-[#144D29]/40 scale-[1.01]' : 'opacity-90'"
+                 class="rounded-3xl bg-white border-2 border-[#144D29] p-8 space-y-5 shadow-sm transition-all">
+                <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#144D29] text-[10px] font-black uppercase">Fleksibel &amp; Mandiri</span>
+                    <span class="text-sm font-black text-[#144D29]">Custom</span>
                 </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="rounded-3xl bg-[#052c24] text-white p-7 space-y-4 shadow-lg">
-                    <span class="inline-block px-3 py-1 rounded-full bg-[#BEF264] text-[#052c24] text-[10px] font-black uppercase">Favorit Komunitas</span>
-                    <h3 class="text-xl font-black">Program Community Service — Gratis, Tanpa Biaya</h3>
-                    <p class="text-xs text-emerald-100/85">Buat kamu yang baru mulai dan pengen punya jejak digital yang rapi tanpa harus mikir biaya.</p>
-                    <ul class="space-y-2 text-xs text-emerald-50">
-                        <li>• Subdomain di jaringan yota.id / siyota.org</li>
-                        <li>• Hosting dikelola tim YOTA</li>
-                        <li>• Pendampingan konten intensif</li>
-                    </ul>
-                </div>
-
-                <div class="rounded-3xl bg-white border-2 border-[#144D29] p-7 space-y-4">
-                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-[#144D29] text-[10px] font-black uppercase">Custom</span>
-                    <h3 class="text-xl font-black text-[#052c24]">Program Mandiri (Custom) — Fleksibel &amp; Mandiri</h3>
-                    <p class="text-xs text-slate-600">Cocok buat mitra yang butuh identitas digital sepenuhnya milik sendiri dengan kontrol penuh.</p>
-                    <ul class="space-y-2 text-xs text-slate-700">
-                        <li>• Domain eksklusif (.com/.id/dll)</li>
-                        <li>• Branding penuh sesuai karakter lembaga</li>
-                        <li>• Akses admin luas &amp; mandiri</li>
-                    </ul>
-                </div>
+                <h3 class="text-2xl font-black text-[#052c24]">Program Mandiri (Custom)</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Cocok untuk mitra yang membutuhkan identitas digital sepenuhnya milik sendiri dengan kontrol penuh.</p>
+                <ul class="space-y-2.5 text-xs text-slate-700">
+                    <li class="flex items-center gap-2"><span class="text-[#144D29] font-black">✓</span> Domain eksklusif (.com / .id / .or.id)</li>
+                    <li class="flex items-center gap-2"><span class="text-[#144D29] font-black">✓</span> Branding penuh sesuai karakter lembaga</li>
+                    <li class="flex items-center gap-2"><span class="text-[#144D29] font-black">✓</span> Akses admin luas &amp; mandiri</li>
+                </ul>
+                <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-black uppercase">
+                    Konsultasi Paket Custom →
+                </a>
             </div>
         </div>
     </section>
 
-    {{-- 4 Pilar Transformasi Digital --}}
-    <section class="py-16 max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
-        <div>
-            <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Platform Kolaborasi Transformasi Digital</span>
-            <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Katalisator Ekonomi Kreatif &amp; Wisata Berkelanjutan</h2>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            @foreach([
-                ['Digitalisasi UMKM', 'Membantu pelaku usaha lokal bermigrasi ke ekosistem digital (produk & jasa) dengan cepat, mudah, dan terintegrasi.', ['Branding Digital', 'Katalog Produk']],
-                ['Destinasi Wisata', 'Digitalisasi destinasi wisata alam dan budaya untuk meningkatkan eksposur narasi lokal secara nasional maupun global.', ['Storytelling Wisata', 'Reservasi Informasi']],
-                ['Portal Informasi', 'Penyediaan portal berita & informasi lokal berbasis CMS guna memperkuat literasi digital masyarakat di tingkat desa.', ['News Portal', 'Literasi Digital']],
-                ['Capacity Building', 'Peningkatan kapasitas mitra melalui workshop, diskusi strategi pemasaran digital, dan pengelolaan konten berkelanjutan.', ['Workshop Intensif', 'Konsultasi Strategi']],
-            ] as [$title, $desc, $tags])
-                <div class="rounded-2xl bg-white border border-slate-200/80 p-6 flex flex-col justify-between gap-4">
-                    <div>
-                        <h3 class="text-base font-extrabold text-[#052c24]">{{ $title }}</h3>
-                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">{{ $desc }}</p>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                        @foreach($tags as $tag)
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#144D29] text-[10px] font-bold">{{ $tag }}</span>
-                        @endforeach
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </section>
-
-    {{-- The Roadmap (5 Langkah) --}}
-    <section class="py-16 bg-white border-y border-slate-200/80">
+    {{-- INTERAKTIF 5-STEP ROADMAP --}}
+    <section id="roadmap-digiservice" class="py-16 bg-white border-y border-slate-200/80">
         <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
             <div>
-                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">The Roadmap</span>
+                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">The Roadmap (Interaktif)</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Perjalanan Kolaborasi Kita</h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                @foreach([
-                    ['01', 'Registrasi & Asesmen', 'Daftarkan akun diri & lembaga Anda, lalu lengkapi Dokumen Asesmen Awal sebagai potret kebutuhan komunitas.'],
-                    ['02', 'Verifikasi & Dialog', 'Tim meninjau dokumen Anda dan menjadwalkan Meeting Strategis untuk menyelaraskan visi.'],
-                    ['03', 'Administrasi & MoU', 'Pengisian data konten detail serta penandatanganan Nota Kesepahaman (MoU) kolaborasi.'],
-                    ['04', 'Tracing & Development', 'Pantau progres pembuatan sistem secara transparan: Review → Pembuatan → Finalisasi.'],
-                    ['05', 'Deploy & Pendampingan', 'Setelah demo disetujui, website resmi deploy beserta pendampingan penggunaan dan diskusi rutin.'],
-                ] as [$num, $title, $desc])
-                    <div class="rounded-2xl bg-[#F4F6F4] border border-slate-200/80 p-5 space-y-2">
-                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#052c24] text-[#BEF264] text-[10px] font-black">Langkah {{ $num }}</span>
-                        <h3 class="text-sm font-extrabold text-[#052c24]">{{ $title }}</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed">{{ $desc }}</p>
+
+            @php
+                $steps = [
+                    ['01', 'Registrasi & Asesmen', 'Daftarkan akun diri & lembaga Anda, lalu lengkapi Dokumen Asesmen Awal sebagai potret kebutuhan komunitas.', 'Output: Profil Kebutuhan & Kesiapan'],
+                    ['02', 'Verifikasi & Dialog', 'Tim YOTA meninjau dokumen dan mengundang Anda ke Jadwal Meeting Strategis untuk menyelaraskan visi.', 'Output: Kesepakatan Ruang Lingkup'],
+                    ['03', 'Administrasi & MoU', 'Pengisian data konten detail serta penandatanganan Nota Kesepahaman (MoU) kolaborasi jangka panjang.', 'Output: MoU & Materi Konten'],
+                    ['04', 'Tracing & Development', 'Pantau progres pembuatan sistem secara transparan melalui dashboard: Review → Pembuatan → Finalisasi.', 'Output: Staging & Demo Website'],
+                    ['05', 'Deploy & Pendampingan', 'Setelah demo disetujui, website resmi deploy beserta pendampingan penggunaan dan diskusi rutin.', 'Output: Website Live + Bestie Kolaborasi'],
+                ];
+            @endphp
+
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                @foreach($steps as $sIdx => [$num, $sTitle, $sDesc, $sOut])
+                    <button type="button" @click="activeStep = {{ $sIdx }}"
+                            :class="activeStep === {{ $sIdx }} ? 'bg-[#052c24] text-white border-[#052c24] shadow-md' : 'bg-[#F4F6F4] text-[#052c24] border-slate-200 hover:border-[#144D29]'"
+                            class="rounded-2xl border p-4 text-left transition">
+                        <span :class="activeStep === {{ $sIdx }} ? 'bg-[#BEF264] text-[#052c24]' : 'bg-white text-[#144D29]'"
+                              class="inline-block px-2 py-0.5 rounded text-[10px] font-black mb-2">Langkah {{ $num }}</span>
+                        <p class="text-xs font-extrabold">{{ $sTitle }}</p>
+                    </button>
+                @endforeach
+            </div>
+
+            <div class="rounded-3xl bg-[#F4F6F4] border border-slate-200 p-6 sm:p-8">
+                @foreach($steps as $sIdx => [$num, $sTitle, $sDesc, $sOut])
+                    <div x-show="activeStep === {{ $sIdx }}" x-transition class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div class="space-y-2 max-w-2xl">
+                            <span class="text-xs font-black text-emerald-700 uppercase">Tahap {{ $num }}</span>
+                            <h3 class="text-xl font-black text-[#052c24]">{{ $sTitle }}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">{{ $sDesc }}</p>
+                        </div>
+                        <div class="rounded-2xl bg-white border border-slate-200 px-5 py-4 shrink-0">
+                            <p class="text-[10px] font-black uppercase text-slate-400">Hasil Tahap Ini</p>
+                            <p class="text-xs font-extrabold text-[#144D29] mt-1">{{ $sOut }}</p>
+                        </div>
                     </div>
                 @endforeach
             </div>
         </div>
     </section>
 
-    {{-- Bestie Kolaborasi & Jejaring --}}
-    <section class="py-16 max-w-7xl mx-auto px-6 lg:px-8 space-y-10">
-        <div class="rounded-3xl bg-[#052c24] text-white p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-3">
-                <span class="text-[11px] font-black uppercase tracking-widest text-[#BEF264]">More Than Just a Website!</span>
-                <h2 class="text-2xl sm:text-3xl font-black">Gak Cuma Jadi Website, Tapi Jadi Bestie Kolaborasi!</h2>
-                <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
-                    Begitu bergabung di The Community Space (DigiService &amp; RUMA), Anda otomatis masuk ke ekosistem komunitas seluruh Indonesia.
-                </p>
-            </div>
-            <div class="lg:col-span-5 space-y-3">
-                <div class="rounded-2xl bg-white/10 p-4">
-                    <p class="text-xs font-extrabold text-[#BEF264]">Forum Diskusi Online</p>
-                    <p class="text-xs text-emerald-50 mt-1">Berbagi cerita, tantangan, dan inspirasi lintas komunitas Indonesia.</p>
-                </div>
-                <div class="rounded-2xl bg-white/10 p-4">
-                    <p class="text-xs font-extrabold text-[#BEF264]">Seminar Strategis</p>
-                    <p class="text-xs text-emerald-50 mt-1">Belajar strategi branding, leadership, dan manajemen digital bersama para praktisi.</p>
-                </div>
-            </div>
+    {{-- FAQ INTERAKTIF --}}
+    <section class="py-16 max-w-4xl mx-auto px-6 lg:px-8 space-y-6">
+        <div class="text-center">
+            <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Tanya Jawab</span>
+            <h2 class="text-2xl font-black text-[#052c24] mt-1">Pertanyaan yang Sering Diajukan</h2>
         </div>
 
-        <div class="space-y-4">
-            <h3 class="text-lg font-black text-[#052c24]">Jejaring Komunitas &amp; Mitra Awal</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                @foreach([
-                    ['UNIT SEARCH AND RESCUE PRAMUKA UIN BANDUNG', '#Organisasi Kepemudaan'],
-                    ['DAYAN HOME STAY', '#Desa Wisata'],
-                    ['Healing In Bontang', '#Desa Wisata'],
-                    ['Pemuda Pelopor Kabupaten Bandung', '#Organisasi Kepemudaan'],
-                ] as [$org, $tag])
-                    <div class="rounded-2xl bg-white border border-slate-200 p-5">
-                        <span class="text-[10px] font-bold text-emerald-700">{{ $tag }}</span>
-                        <p class="text-xs font-extrabold text-[#052c24] mt-1">{{ $org }}</p>
-                    </div>
-                @endforeach
+        @foreach([
+            ['Apakah Program Community Service benar-benar gratis?', 'Ya, 100% gratis untuk komunitas/lembaga sosial yang memenuhi asesmen awal. Subdomain dan hosting dikelola oleh tim YOTA.'],
+            ['Berapa lama proses pembuatan hingga website tayang?', 'Rata-rata 7–14 hari kerja setelah materi konten dan MoU dilengkapi pada Langkah 03.'],
+            ['Apa bedanya DigiService dan RUMA?', 'DigiService berfokus pada transformasi digital (website, CMS, katalog UMKM, portal desa), sedangkan RUMA berfokus pada rumah kolaborasi, mentoring program, dan penguatan kapasitas komunitas.'],
+        ] as $fIdx => [$q, $a])
+            <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+                <button type="button" @click="openFaq = (openFaq === {{ $fIdx }} ? -1 : {{ $fIdx }})"
+                        class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-extrabold text-sm text-[#052c24]">
+                    <span>{{ $q }}</span>
+                    <span class="text-lg font-black text-[#144D29]" x-text="openFaq === {{ $fIdx }} ? '−' : '+'"></span>
+                </button>
+                <div x-show="openFaq === {{ $fIdx }}" x-transition class="px-6 pb-4 text-xs text-slate-600 leading-relaxed">
+                    {{ $a }}
+                </div>
             </div>
-        </div>
+        @endforeach
     </section>
 
 </div>
