@@ -49,8 +49,11 @@
             {{-- Tabel Rekapitulasi (SEMUA DATA) --}}
             <div class="lg:col-span-8 bg-white rounded-[3rem] border border-slate-100 shadow-sm overflow-hidden flex flex-col h-full">
                 <div class="p-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
-                    <h3 class="text-xs font-black text-[#052c24] uppercase tracking-widest">Global Aggregate Measurement</h3>
-                    <div class="flex items-center gap-2">
+                    <div>
+                        <h3 class="text-xs font-black text-[#052c24] uppercase tracking-widest">Rekapitulasi Dampak (SROI &amp; Multiplier Effect)</h3>
+                        <p class="text-[11px] text-slate-400 mt-1">Agregasi metrik langsung, fasilitas komunitas/desa, dan proyek YOTA OS.</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
                         <span class="w-2 h-2 bg-lime-500 rounded-full animate-pulse"></span>
                         <span class="text-[9px] font-black text-slate-400 uppercase italic">Live Data</span>
                     </div>
@@ -80,10 +83,10 @@
                 </div>
                 {{-- Footer Tabel --}}
                 <div class="mt-auto p-6 bg-slate-50/50 border-t border-slate-100 flex justify-between items-center">
-                    <p class="text-[8px] font-black text-slate-300 uppercase tracking-widest">
-                        Verified by Haran AI Audit Trail
+                    <p class="text-[8px] font-black text-slate-400 uppercase tracking-widest">
+                        Tersinkronisasi otomatis · Impact Report OMC &amp; YOTA OS
                     </p>
-                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Total: {{ $tableStats->count() }} Metrics</span>
+                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Total: {{ $tableStats->count() }} Kategori Dampak</span>
                 </div>
             </div>
         </div>

@@ -232,10 +232,8 @@
             if ($beneficiaryStat && (float) $beneficiaryStat['value'] > 0) {
                 $liveBeneficiariesDisplay = number_format((int) round((float) $beneficiaryStat['value']), 0, ',', '.') . ($beneficiaryStat['symbol'] ?? '+');
             }
-            $osStat = $globalImpact->get('proyek-lapangan-yota-os');
-            if ($osStat) {
-                $liveOsProjectsCount = (int) round((float) $osStat['value']);
-            }
+            $osSnapshot = app(\App\Services\YotaOsTransparencyClient::class)->getSnapshot();
+            $liveOsProjectsCount = (int) ($osSnapshot['summary']['projects_count'] ?? 0);
         }
     } catch (\Throwable $e) {}
     $liveProgramTotal = $liveProgramCount + $liveOsProjectsCount;
