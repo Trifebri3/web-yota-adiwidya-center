@@ -17,7 +17,7 @@
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
                 <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
-                    <img src="{{ asset('image/logo.png') }}" alt="YOTA Adiwidya Center" class="h-7 w-auto object-contain">
+                    <img src="{{ asset('image/logo-digiservice.png') }}" alt="DigiService by YOTA" class="h-9 w-9 rounded-xl bg-white p-1 object-contain">
                     <div class="text-left leading-tight">
                         <span class="block text-[10px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
                         <span class="block text-xs font-bold text-white">Sub-Program: DigiService</span>
@@ -30,6 +30,9 @@
                     </a>
                     <a href="{{ route('public.ruma') }}" class="px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs font-bold transition">
                         RUMA
+                    </a>
+                    <a href="{{ route('public.biotag') }}" class="px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs font-bold transition">
+                        BioTag
                     </a>
                 </div>
             </div>

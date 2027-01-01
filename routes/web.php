@@ -51,6 +51,7 @@ Route::view('/syarat-ketentuan', 'public.legal.terms')->name('public.terms');
 Route::redirect('/terms-and-conditions', '/syarat-ketentuan', 301);
 Route::view('/digiservice', 'public.digiservice')->name('public.digiservice');
 Route::view('/ruma', 'public.ruma')->name('public.ruma');
+Route::view('/biotag', 'public.biotag')->name('public.biotag');
 
 // Global SEO, GEO & AEO Discovery Endpoints (Dynamic Sitemap, Google News Sitemap, LLMs.txt, RSS Feed, Knowledge Graph)
 Route::get('/sitemap.xml', [\App\Http\Controllers\Public\SeoGeoController::class, 'sitemap'])->name('seo.sitemap');

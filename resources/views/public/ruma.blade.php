@@ -1,20 +1,20 @@
 @extends('public.layouts.app')
 
-@section('title', 'RUMA — The Community Space by YOTA | SIYOTA.OR.ID')
+@section('title', 'RUMA — Ruang Usaha Masyarakat | The Community Space by YOTA')
 
 @section('content')
-<div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]" x-data="{ activePillar: 0 }">
+<div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]" x-data="{ activeSector: 0 }">
 
-    {{-- HERO SPLIT + GALERI VISUAL --}}
+    {{-- HERO RUMA: RUANG USAHA MASYARAKAT --}}
     <section class="bg-[#052c24] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#BEF264 1px, transparent 1px); background-size: 28px 28px;"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
                 <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
-                    <img src="{{ asset('image/logo.png') }}" alt="YOTA Adiwidya Center" class="h-7 w-auto object-contain">
+                    <img src="{{ asset('image/logo-ruma.png') }}" alt="RUMA Ruang Usaha Masyarakat" class="h-10 w-auto rounded-xl bg-white px-2 py-1 object-contain">
                     <div class="text-left leading-tight">
                         <span class="block text-[10px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
-                        <span class="block text-xs font-bold text-white">Sub-Program: RUMA</span>
+                        <span class="block text-xs font-bold text-white">RUMA · Ruang Usaha Masyarakat</span>
                     </div>
                 </div>
 
@@ -25,19 +25,22 @@
                     <a href="{{ route('public.ruma') }}" class="px-4 py-2 rounded-full bg-[#BEF264] text-[#052c24] text-xs font-black shadow-sm">
                         RUMA
                     </a>
+                    <a href="{{ route('public.biotag') }}" class="px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs font-bold transition">
+                        BioTag
+                    </a>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7 space-y-6">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#BEF264]/15 border border-[#BEF264]/40 text-[#BEF264] text-xs font-extrabold uppercase tracking-wider">
-                        Rumah Kolaborasi &amp; Ketangguhan Komunitas
+                        Ruang Usaha Masyarakat (RUMA)
                     </span>
                     <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.12]">
-                        RUMA: Ruang Tumbuh Bersama untuk <span class="text-[#BEF264]">Komunitas &amp; Aksi Nyata</span>.
+                        Pendampingan Kelompok Lokal untuk <span class="text-[#BEF264]">Hasil Hutan, Kebun &amp; Pertanian</span>.
                     </h1>
                     <p class="text-sm sm:text-base text-emerald-100/85 leading-relaxed max-w-2xl">
-                        <strong>RUMA</strong> adalah bagian dari <strong>The Community Space by YOTA</strong> yang menjadi rumah kolaborasi, pendampingan program akar rumput, serta penguatan kapasitas komunitas dan keluarga tangguh.
+                        <strong>RUMA (Ruang Usaha Masyarakat)</strong> adalah sub-program <strong>The Community Space by YOTA</strong> yang mendampingi kelompok tani, LMDH, dan pengelola kebun lokal meningkatkan nilai tambah hasil hutan bukan kayu, perkebunan, serta pertanian regeneratif.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
                         <a href="https://ruma.siyota.or.id" target="_blank" rel="noopener noreferrer"
@@ -45,46 +48,43 @@
                             <span>Buka Portal RUMA</span>
                             <span>↗</span>
                         </a>
-                        <a href="{{ route('public.digiservice') }}"
+                        <a href="{{ route('public.biotag') }}"
                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">
-                            <span>Lihat DigiService</span>
+                            <span>Ketertelusuran BioTag →</span>
                         </a>
                     </div>
                 </div>
 
                 <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
                     <div class="col-span-2 rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/9] relative group">
-                        <img src="{{ asset('image/fyota1.jpg') }}" alt="Aktivitas RUMA" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <img src="{{ asset('image/fyota1.jpg') }}" alt="Pendampingan Kelompok Tani & Hutan RUMA" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#052c24]/85 via-transparent to-transparent flex items-end p-4">
-                            <span class="text-xs font-bold text-[#BEF264]">Pendampingan Program &amp; Komunitas Lokal</span>
+                            <span class="text-xs font-bold text-[#BEF264]">Penguatan Ekonomi Hutan, Kebun &amp; Pertanian Lokal</span>
                         </div>
                     </div>
                     <div class="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3]">
-                        <img src="{{ asset('image/e1.jpg') }}" alt="Edukasi Komunitas" class="w-full h-full object-cover">
+                        <img src="{{ asset('image/e1.jpg') }}" alt="Pelatihan Kelompok Usaha Masyarakat" class="w-full h-full object-cover">
                     </div>
-                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-white/10 p-4 flex flex-col justify-between">
-                        <img src="{{ asset('image/yota2.png') }}" alt="Ilustrasi RUMA" class="w-12 h-12 object-contain">
-                        <div>
-                            <p class="text-xs font-black text-[#BEF264]">Ekosistem Terhubung</p>
-                            <p class="text-[11px] text-emerald-100/80">HUB · EDU · OS · DigiService</p>
-                        </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-white p-4 flex flex-col justify-between items-center text-center">
+                        <img src="{{ asset('image/logo-ruma.png') }}" alt="Logo RUMA" class="h-16 w-auto object-contain">
+                        <p class="text-[11px] font-extrabold text-[#052c24]">Ruang Usaha Masyarakat</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- INTERAKTIF PILAR RUMA --}}
+    {{-- INTERAKTIF 3 SEKTOR PENDAMPINGAN RUMA --}}
     <section class="py-16 max-w-7xl mx-auto px-6 lg:px-8 space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Ekosistem The Community Space</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">Jelajahi Pilar Layanan RUMA</h2>
+                <span class="text-[11px] font-black uppercase tracking-widest text-emerald-700">Fokus Pendampingan Kelompok Lokal</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#052c24] mt-1">3 Sektor Utama Ruang Usaha Masyarakat</h2>
             </div>
             <div class="flex flex-wrap gap-2">
-                @foreach(['Inisiatif & Mentoring', 'Sinergi HUB & OS', 'Integrasi DigiService'] as $idx => $tabLabel)
-                    <button type="button" @click="activePillar = {{ $idx }}"
-                            :class="activePillar === {{ $idx }} ? 'bg-[#052c24] text-[#BEF264] border-[#052c24]' : 'bg-white text-slate-700 border-slate-200'"
+                @foreach(['Hasil Hutan', 'Perkebunan & Kebun', 'Pertanian Regeneratif'] as $idx => $tabLabel)
+                    <button type="button" @click="activeSector = {{ $idx }}"
+                            :class="activeSector === {{ $idx }} ? 'bg-[#052c24] text-[#BEF264] border-[#052c24]' : 'bg-white text-slate-700 border-slate-200'"
                             class="px-4 py-2 rounded-full border text-xs font-extrabold transition">
                         {{ $tabLabel }}
                     </button>
@@ -93,36 +93,36 @@
         </div>
 
         @php
-            $rumaPillars = [
+            $sectors = [
                 [
-                    'title' => 'Rumah Inisiatif & Mentoring',
-                    'desc' => 'Mendampingi komunitas lokal merumuskan program sosial, konservasi, dan literasi dari tahap ide hingga eksekusi lapangan bersama mentor praktisi.',
+                    'title' => 'Pengolahan & Tata Niaga Hasil Hutan',
+                    'desc' => 'Pendampingan kelompok masyarakat desa hutan (LMDH) dan pengelola kawasan dalam pemanfaatan Hasil Hutan Bukan Kayu (HHBK) secara lestari tanpa merusak tegakan hutan.',
+                    'img' => asset('image/hero-cap-2026.jpg'),
+                    'points' => ['Madu hutan, bambu, rotan & kopi agroforestri', 'Pengemasan & standardisasi mutu produk', 'Terhubung ke titik konservasi BioTag'],
+                ],
+                [
+                    'title' => 'Penguatan Komoditas Kebun Rakyat',
+                    'desc' => 'Meningkatkan kapasitas petani kebun (kakao, kopi, teh, kapulaga, dan rempah lokal) mulai dari pasca-panen, pencatatan kualitas, hingga akses pasar digital.',
                     'img' => asset('image/kerja2.png'),
-                    'points' => ['Klinik Ide & Perencanaan Program', 'Pendampingan Mentor Berpengalaman', 'Evaluasi Dampak Berkelanjutan'],
+                    'points' => ['Pendampingan pasca-panen & fermentasi', 'Branding komoditas kebun lokal', 'Integrasi etalase UMKM via DigiService'],
                 ],
                 [
-                    'title' => 'Sinergi Ekosistem YOTA HUB & OS',
-                    'desc' => 'Terhubung langsung dengan relawan, event, kelas YOTA EDU, dan sistem manajemen aksi lapangan YOTA OS secara transparan.',
-                    'img' => asset('image/hub.png'),
-                    'points' => ['Rekam Jejak & Sertifikasi Relawan', 'Akses Kelas YOTA EDU', 'Pelaporan Transparan via YOTA OS'],
-                ],
-                [
-                    'title' => 'Integrasi Penuh dengan DigiService',
-                    'desc' => 'Komunitas dampingan RUMA berkesempatan mendapatkan dukungan transformasi digital dan website melalui program DigiService.',
+                    'title' => 'Pertanian Regeneratif & Pangan Lokal',
+                    'desc' => 'Mendukung kelompok tani dan pemuda tani menerapkan pertanian ramah lingkungan, kompos organik, pembibitan produktif, dan ketahanan pangan desa.',
                     'img' => asset('image/foto1.jpg'),
-                    'points' => ['Website Profil & Katalog Gratis', 'Publikasi Cerita di SIYOTA.OR.ID', 'Pelatihan Pengelolaan Konten Digital'],
+                    'points' => ['Pembibitan sayur & tanaman produktif', 'Kolaborasi agritech bersama mitra Startup', 'Akses pemasaran langsung ke konsumen'],
                 ],
             ];
         @endphp
 
         <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-10 shadow-xs">
-            @foreach($rumaPillars as $idx => $p)
-                <div x-show="activePillar === {{ $idx }}" x-transition class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            @foreach($sectors as $idx => $s)
+                <div x-show="activeSector === {{ $idx }}" x-transition class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-6 space-y-4">
-                        <h3 class="text-2xl font-black text-[#052c24]">{{ $p['title'] }}</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">{{ $p['desc'] }}</p>
+                        <h3 class="text-2xl font-black text-[#052c24]">{{ $s['title'] }}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">{{ $s['desc'] }}</p>
                         <ul class="space-y-2.5 pt-2">
-                            @foreach($p['points'] as $pt)
+                            @foreach($s['points'] as $pt)
                                 <li class="flex items-center gap-2.5 text-xs font-bold text-[#144D29]">
                                     <span class="w-6 h-6 rounded-lg bg-[#BEF264] text-[#052c24] flex items-center justify-center shrink-0">✓</span>
                                     <span>{{ $pt }}</span>
@@ -131,10 +131,33 @@
                         </ul>
                     </div>
                     <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-slate-200 aspect-[16/10] bg-slate-100">
-                        <img src="{{ $p['img'] }}" alt="{{ $p['title'] }}" class="w-full h-full object-cover">
+                        <img src="{{ $s['img'] }}" alt="{{ $s['title'] }}" class="w-full h-full object-cover">
                     </div>
                 </div>
             @endforeach
+        </div>
+    </section>
+
+    {{-- SINERGI RUMA x DIGISERVICE x BIOTAG --}}
+    <section class="py-14 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-[#F4F6F4] border border-slate-200 p-6 space-y-3">
+                    <img src="{{ asset('image/logo-ruma.png') }}" alt="RUMA" class="h-10 w-auto object-contain">
+                    <h3 class="text-base font-black text-[#052c24]">1. RUMA (Hulu &amp; Produksi)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Pendampingan kelompok tani, hutan, dan kebun dalam menjaga mutu panen &amp; kelembagaan usaha.</p>
+                </div>
+                <a href="{{ route('public.biotag') }}" class="rounded-2xl bg-[#F4F6F4] border border-slate-200 hover:border-[#144D29] p-6 space-y-3 transition">
+                    <img src="{{ asset('image/logo-biotag.png') }}" alt="BioTag" class="h-10 w-auto object-contain">
+                    <h3 class="text-base font-black text-[#052c24]">2. BioTag (Titik Pohon &amp; Traceability)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Pemetaan koordinat pohon, lahan kebun, dan sumber mata air secara transparan &amp; terukur.</p>
+                </a>
+                <a href="{{ route('public.digiservice') }}" class="rounded-2xl bg-[#F4F6F4] border border-slate-200 hover:border-[#144D29] p-6 space-y-3 transition">
+                    <img src="{{ asset('image/logo-digiservice.png') }}" alt="DigiService" class="h-10 w-auto object-contain">
+                    <h3 class="text-base font-black text-[#052c24]">3. DigiService (Hilir &amp; Digital)</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Website etalase, cerita produk, dan portal informasi kelompok usaha agar menjangkau pasar luas.</p>
+                </a>
+            </div>
         </div>
     </section>
 
