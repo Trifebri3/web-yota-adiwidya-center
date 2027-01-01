@@ -198,6 +198,13 @@ Route::prefix('impact')->group(function () {
     // Halaman detail laporan: domain.com/impact/judul-laporan
     Route::get('/{slug}', [PubImpactController::class, 'show'])->name('public.impact.show');
 });
+
+Route::get('/mitra', function () {
+    return view('public.partners.index', [
+        'partnerItems' => \App\Models\Partner::getActiveCatalog(),
+        'roleDefinitions' => \App\Models\Partner::roleDefinitions(),
+    ]);
+})->name('public.partners.index');
 use App\Http\Controllers\OMC\CampaignController;
 Route::prefix('admin/omc')->as('omc.')->middleware(['auth'])->group(function () {
     // Route Resource untuk CRUD Campaign

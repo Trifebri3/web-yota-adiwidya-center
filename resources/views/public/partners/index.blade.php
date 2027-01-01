@@ -1,92 +1,81 @@
 @extends('public.layouts.app')
 
+@section('title', 'Jejaring Mitra, Pendanaan & Penerima Manfaat — Yayasan Yota Wujudkan Asa | SIYOTA.OR.ID')
+
 @section('content')
+@php
+    $lang = app()->getLocale();
+    $initialRole = request()->query('role', 'all');
+@endphp
 
-<main class="bg-[#FDFDFB] min-h-screen pt-44 pb-32 font-['Plus_Jakarta_Sans']" x-data="{ openModal: false, activePartner: {} }">
-    <div class="max-w-7xl mx-auto px-6">
+@include('public.components.page-hero', [
+    'eyebrow' => 'Collaboration & Accountability Network',
+    'title' => $lang === 'id' ? 'Mitra Kolaborasi, Pendanaan & Penerima Manfaat' : 'Funding, Collaboration & Beneficiary Partners',
+    'subtitle' => $lang === 'id'
+        ? 'Pengelompokan transparan seluruh mitra pemberi dana/sponsor, kolaborator program, pendukung teknis, instansi, dan lembaga penerima manfaat.'
+        : 'Transparent grouping of all funding sponsors, program collaborators, technical supporters, institutions, and beneficiaries.',
+    'breadcrumb' => 'Jejaring Mitra',
+])
 
-        {{-- 1. HEADER --}}
-        <header class="mb-24 text-center max-w-3xl mx-auto">
-            <h2 class="text-xs font-black uppercase tracking-[0.5em] text-lime-600 mb-6">Strategic Network</h2>
-            <h1 class="text-5xl md:text-7xl font-black text-[#052c24] leading-[0.85] tracking-tighter uppercase mb-8">
-                Global <br><span class="italic font-serif text-slate-400 lowercase">Alliance.</span>
-            </h1>
-        </header>
-
-        {{-- 2. LOGO GRID (Clean & Minimalist) --}}
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-            @foreach($partners as $partner)
-            <div
-                @click="openModal = true; activePartner = {
-                    name: '{{ $partner->name }}',
-                    logo: '{{ asset('storage/' . $partner->logo) }}',
-                    type: '{{ $partner->type }}',
-                    desc: '{{ addslashes($partner->getDesc()) }}',
-                    url: '{{ $partner->website_url }}'
-                }"
-                class="group bg-white rounded-[2.5rem] p-8 border border-slate-50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-500 flex items-center justify-center cursor-pointer aspect-square">
-
-                <div class="grayscale group-hover:grayscale-0 opacity-40 group-hover:opacity-100 transition-all duration-700">
-                    <img src="{{ asset('storage/' . $partner->logo) }}"
-                         alt="{{ $partner->name }}"
-                         class="max-h-16 max-w-full object-contain transform group-hover:scale-110 transition-transform duration-500">
-                </div>
-            </div>
+<section class="py-12 md:py-16 bg-[#F4F6F4] font-['Plus_Jakarta_Sans']" x-data="{ activeRole: @js($initialRole) }">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 space-y-10">
+        {{-- Filter Kategori --}}
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" @click="activeRole = 'all'"
+                    :class="activeRole === 'all' ? 'bg-[#144D29] text-white border-[#144D29]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#144D29]'"
+                    class="px-4 py-2 rounded-full border text-xs font-bold transition">
+                Semua ({{ $partnerItems->count() }})
+            </button>
+            @foreach($roleDefinitions as $key => $meta)
+                @php $cnt = $partnerItems->where('role_key', $key)->count(); @endphp
+                @if($cnt > 0)
+                    <button type="button" @click="activeRole = '{{ $key }}'"
+                            :class="activeRole === '{{ $key }}' ? 'bg-[#144D29] text-white border-[#144D29]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#144D29]'"
+                            class="px-4 py-2 rounded-full border text-xs font-bold transition">
+                        {{ $meta[$lang] ?? $meta['id'] }} ({{ $cnt }})
+                    </button>
+                @endif
             @endforeach
         </div>
 
-        {{-- 3. MODAL DETAIL (Pop-up Information) --}}
-        <template x-teleport="body">
-            <div x-show="openModal"
-                 x-transition:enter="transition ease-out duration-300"
-                 x-transition:enter-start="opacity-0"
-                 x-transition:enter-end="opacity-100"
-                 x-transition:leave="transition ease-in duration-200"
-                 x-transition:leave-start="opacity-100"
-                 x-transition:leave-end="opacity-0"
-                 class="fixed inset-0 z-[99] flex items-center justify-center p-6 bg-[#052c24]/90 backdrop-blur-sm" x-cloak>
-
-                <div @click.away="openModal = false"
-                     class="bg-white w-full max-w-2xl rounded-[3.5rem] overflow-hidden shadow-2xl relative">
-
-                    {{-- Close Button --}}
-                    <button @click="openModal = false" class="absolute top-8 right-8 text-slate-300 hover:text-[#052c24] transition-colors">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-
-                    <div class="p-12 md:p-16 flex flex-col items-center text-center">
-                        {{-- Modal Logo --}}
-                        <div class="h-24 mb-10">
-                            <img :src="activePartner.logo" class="max-h-full object-contain">
+        {{-- Kelompok per Peran + Penjelasan --}}
+        @foreach($roleDefinitions as $key => $meta)
+            @php $groupItems = $partnerItems->where('role_key', $key); @endphp
+            @if($groupItems->isNotEmpty())
+                <div x-show="activeRole === 'all' || activeRole === '{{ $key }}'" x-transition class="space-y-5">
+                    <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full border text-[11px] font-bold mb-2 {{ $meta['badge'] }}">
+                                {{ $meta[$lang] ?? $meta['id'] }}
+                            </span>
+                            <p class="text-sm text-slate-600">{{ $lang === 'en' ? $meta['desc_en'] : $meta['desc_id'] }}</p>
                         </div>
+                        <span class="text-xs font-bold text-slate-500 shrink-0">{{ $groupItems->count() }} Mitra</span>
+                    </div>
 
-                        {{-- Modal Info --}}
-                        <span class="text-[10px] font-black uppercase tracking-[0.3em] text-lime-600 mb-4" x-text="activePartner.type"></span>
-                        <h2 class="text-3xl font-black text-[#052c24] uppercase tracking-tighter mb-6" x-text="activePartner.name"></h2>
-                        <p class="text-slate-500 text-lg leading-relaxed italic mb-10" x-text="activePartner.desc"></p>
-
-                        {{-- Action --}}
-                        <template x-if="activePartner.url">
-                            <a :href="'https://' + activePartner.url" target="_blank" class="bg-[#052c24] text-[#BEF264] px-10 py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-lime-500 hover:text-[#052c24] transition-all">
-                                Visit Website →
-                            </a>
-                        </template>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                        @foreach($groupItems as $partner)
+                            <article class="rounded-2xl bg-white border border-slate-200/80 p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition">
+                                <div class="h-20 w-full flex items-center justify-center rounded-xl bg-[#F8FAF8] p-3">
+                                    <img src="{{ $partner['logo_url'] }}" alt="{{ $partner['name'] }}" data-no-mascot-fallback="1" loading="lazy" class="max-h-14 max-w-full object-contain" />
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-[#0D381E]">{{ $partner['name'] }}</h3>
+                                    @if(!empty($partner['desc']))
+                                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">{{ $partner['desc'] }}</p>
+                                    @endif
+                                </div>
+                                @if(!empty($partner['url']))
+                                    <a href="{{ $partner['url'] }}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#144D29] hover:underline">
+                                        Kunjungi Situs ↗
+                                    </a>
+                                @endif
+                            </article>
+                        @endforeach
                     </div>
                 </div>
-            </div>
-        </template>
-
-        {{-- 4. CTA --}}
-        <div class="mt-32 border-t border-slate-100 pt-20 text-center">
-            <h4 class="text-[10px] font-black text-slate-300 uppercase tracking-[0.4em] mb-8">Want to collaborate?</h4>
-            <a href="mailto:hello@siyota.or.id" class="text-2xl md:text-4xl font-black text-[#052c24] hover:text-lime-500 transition-colors uppercase tracking-tighter italic">
-                Get in Touch with our Team —→
-            </a>
-        </div>
+            @endif
+        @endforeach
     </div>
-</main>
-
-<style>
-    [x-cloak] { display: none !important; }
-</style>
+</section>
 @endsection

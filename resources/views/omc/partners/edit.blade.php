@@ -83,6 +83,7 @@
                             'Funding' => 'Mitra Pendanaan & Sponsor (Pemberi Dana)',
                             'Collaboration' => 'Mitra Kolaborasi Program',
                             'Support' => 'Mitra Pendukung & Teknis (Support)',
+                            'Beneficiary' => 'Lembaga / Komunitas Penerima Manfaat',
                             'Government' => 'Pemerintah & Instansi',
                             'Academic' => 'Universitas & Lembaga Riset',
                             'Community' => 'Komunitas & Organisasi Pemuda',

@@ -75,6 +75,7 @@
                         <option value="Funding">Mitra Pendanaan &amp; Sponsor (Pemberi Dana)</option>
                         <option value="Collaboration">Mitra Kolaborasi Program</option>
                         <option value="Support">Mitra Pendukung &amp; Teknis (Support)</option>
+                        <option value="Beneficiary">Lembaga / Komunitas Penerima Manfaat</option>
                         <option value="Government">Pemerintah &amp; Instansi</option>
                         <option value="Academic">Universitas &amp; Lembaga Riset</option>
                         <option value="Community">Komunitas &amp; Organisasi Pemuda</option>
