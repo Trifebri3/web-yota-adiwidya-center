@@ -59,16 +59,21 @@
                         @foreach($groupItems as $partner)
                             <article class="rounded-2xl bg-white border border-slate-200/80 p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition">
                                 <div class="h-20 w-full flex items-center justify-center rounded-xl bg-[#F8FAF8] p-3">
+                                    @php
+                                        $initials = collect(preg_split('/\s+/', trim($partner['name'])))
+                                            ->filter()
+                                            ->take(2)
+                                            ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
+                                            ->implode('');
+                                    @endphp
                                     @if(!empty($partner['logo_url']))
-                                        <img src="{{ $partner['logo_url'] }}" alt="{{ $partner['name'] }}" data-no-mascot-fallback="1" loading="lazy" class="max-h-14 max-w-full object-contain" />
+                                        <img src="{{ $partner['logo_url'] }}" alt="{{ $partner['name'] }}" data-no-mascot-fallback="1" loading="lazy"
+                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                             class="max-h-14 max-w-full object-contain" />
+                                        <div style="display:none;" class="w-12 h-12 rounded-xl bg-[#144D29]/10 text-[#144D29] font-extrabold text-sm items-center justify-center tracking-wider">
+                                            {{ $initials ?: 'YT' }}
+                                        </div>
                                     @else
-                                        @php
-                                            $initials = collect(preg_split('/\s+/', trim($partner['name'])))
-                                                ->filter()
-                                                ->take(2)
-                                                ->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))
-                                                ->implode('');
-                                        @endphp
                                         <div class="w-12 h-12 rounded-xl bg-[#144D29]/10 text-[#144D29] font-extrabold text-sm flex items-center justify-center tracking-wider">
                                             {{ $initials ?: 'YT' }}
                                         </div>

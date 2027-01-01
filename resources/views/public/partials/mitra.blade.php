@@ -2,11 +2,12 @@
     $lang = app()->getLocale();
     $allPartnerItems = \App\Models\Partner::getActiveCatalog();
     $partnerItems = $allPartnerItems->filter(fn ($p) => !empty($p['logo_url']))->values();
+    $roleDefinitions = \App\Models\Partner::roleDefinitions();
 @endphp
 
 @if($allPartnerItems->isNotEmpty())
 <section class="bg-white/85 backdrop-blur-sm py-14 border-t border-slate-200/70 overflow-hidden font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
             <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold bg-[#144D29]/10 text-[#144D29] mb-2.5">
                 {{ $lang == 'id' ? 'Jejaring Kolaborasi & Dukungan' : 'Collaboration & Support Network' }}
@@ -20,6 +21,20 @@
             <span>{{ $lang == 'id' ? 'Lihat Semua Mitra & Perannya' : 'View All Partners & Roles' }} ({{ $allPartnerItems->count() }})</span>
             <span>→</span>
         </a>
+    </div>
+
+    {{-- Jumlah Mitra per Kategori --}}
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-6 flex flex-wrap items-center gap-2">
+        @foreach($roleDefinitions as $roleKey => $meta)
+            @php $roleCount = $allPartnerItems->where('role_key', $roleKey)->count(); @endphp
+            @if($roleCount > 0)
+                <a href="{{ route('public.partners.index', ['role' => $roleKey]) }}"
+                   class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-bold transition hover:shadow-xs {{ $meta['badge'] }}">
+                    <span>{{ $meta[$lang] ?? $meta['id'] }}</span>
+                    <span class="px-1.5 py-0.2 rounded-full bg-white/80 text-[#0D381E] font-extrabold">{{ $roleCount }}</span>
+                </a>
+            @endif
+        @endforeach
     </div>
 
     {{-- Hemat ruang: Marquee 1 baris sejajar dengan badge peran jelas di setiap kartu --}}

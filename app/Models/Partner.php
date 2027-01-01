@@ -93,32 +93,46 @@ class Partner extends Model
         $roleMeta = self::roleDefinitions();
         $partnerItems = collect();
         $seenLogos = [];
+        $seenNames = [];
 
         try {
             $dbPartners = self::where('is_active', true)->orderBy('order', 'asc')->get();
             foreach ($dbPartners as $p) {
-                if (Str::contains(mb_strtolower((string) $p->name), 'mitra strategis yota 17')) {
+                $nameKey = mb_strtolower(trim((string) $p->name));
+                if ($nameKey === '' || Str::contains($nameKey, 'mitra strategis yota 17') || isset($seenNames[$nameKey])) {
                     continue;
                 }
-                $clean = ltrim((string) $p->logo, '/');
-                $clean = preg_replace('#^(storage/|public/)#', '', $clean);
-                if ($clean && ! Str::contains($clean, '/') && $disk->exists('partners/'.$clean)) {
-                    $clean = 'partners/'.$clean;
+                $seenNames[$nameKey] = true;
+
+                $rawLogo = trim((string) $p->logo);
+                $logoUrl = null;
+                if (Str::startsWith($rawLogo, ['http://', 'https://'])) {
+                    $logoUrl = $rawLogo;
+                } else {
+                    $clean = ltrim($rawLogo, '/');
+                    $clean = preg_replace('#^(storage/|public/)#', '', $clean);
+                    if ($clean && ! Str::contains($clean, '/') && $disk->exists('partners/'.$clean)) {
+                        $clean = 'partners/'.$clean;
+                    }
+                    if ($clean && $disk->exists($clean)) {
+                        if (isset($seenLogos[$clean])) {
+                            continue;
+                        }
+                        $seenLogos[$clean] = true;
+                        $logoUrl = asset('storage/'.$clean);
+                    }
                 }
-                $hasLogo = $clean && $disk->exists($clean);
+
                 $roleKey = self::mapRole($p->type);
                 $partnerItems->push([
                     'name' => $p->name ?: 'Mitra YOTA',
-                    'logo_url' => $hasLogo ? asset('storage/'.$clean) : null,
+                    'logo_url' => $logoUrl,
                     'url' => $p->website_url,
                     'desc' => $p->getDesc($lang),
                     'role_key' => $roleKey,
                     'role_label' => $roleMeta[$roleKey][$lang] ?? $roleMeta[$roleKey]['id'],
                     'badge_cls' => $roleMeta[$roleKey]['badge'],
                 ]);
-                if ($hasLogo) {
-                    $seenLogos[$clean] = true;
-                }
             }
         } catch (\Throwable) {
         }

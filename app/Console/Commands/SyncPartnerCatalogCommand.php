@@ -25,6 +25,8 @@ class SyncPartnerCatalogCommand extends Command
                 'match' => ['pertamina foundation', 'pertamina', 'pf muda', 'fpmuda'],
                 'type' => 'Funding',
                 'order' => 1,
+                'website_url' => 'https://www.pertaminafoundation.org',
+                'logo' => '',
                 'desc_id' => 'Mitra pemberi dana hibah dan dukungan program melalui program PFmuda (Pertamina Foundation Muda) untuk penguatan aksi sosial dan lingkungan.',
                 'desc_en' => 'Grant funding and program support partner through the PFmuda (Pertamina Foundation Muda) program for social and environmental impact.',
             ],
@@ -185,6 +187,8 @@ class SyncPartnerCatalogCommand extends Command
                 'match' => ['sunan gunung djati', 'uin bandung'],
                 'type' => 'Academic',
                 'order' => 20,
+                'website_url' => 'https://uinsgd.ac.id',
+                'logo' => 'https://images.seeklogo.com/logo-png/36/1/uin-bandung-logo-png_seeklogo-364360.png',
                 'desc_id' => 'Mitra perguruan tinggi dalam pelaksanaan program Kuliah Kerja Nyata (KKN) dan pengabdian masyarakat.',
                 'desc_en' => 'University partner for community service (KKN) and field empowerment programs.',
             ],
@@ -254,23 +258,28 @@ class SyncPartnerCatalogCommand extends Command
             ],
         ];
 
-        $existing = Partner::all();
         $created = 0;
         $updated = 0;
+        $deduped = 0;
+        $claimedIds = [];
 
         foreach ($catalog as $item) {
-            $record = $existing->first(function (Partner $p) use ($item) {
-                $nameLower = mb_strtolower($p->name);
-                if ($nameLower === mb_strtolower($item['name'])) {
-                    return true;
-                }
-                foreach ($item['match'] as $kw) {
-                    if (str_contains($nameLower, $kw)) {
+            $matches = Partner::whereNotIn('id', $claimedIds)
+                ->get()
+                ->filter(function (Partner $p) use ($item) {
+                    $nameLower = mb_strtolower(trim((string) $p->name));
+                    if ($nameLower === mb_strtolower($item['name'])) {
                         return true;
                     }
-                }
-                return false;
-            });
+                    foreach ($item['match'] as $kw) {
+                        if (str_contains($nameLower, $kw)) {
+                            return true;
+                        }
+                    }
+                    return false;
+                })
+                ->sortByDesc(fn (Partner $p) => [! empty(trim((string) $p->logo)) ? 1 : 0, -$p->id])
+                ->values();
 
             $payload = [
                 'name' => $item['name'],
@@ -283,19 +292,47 @@ class SyncPartnerCatalogCommand extends Command
                 'is_active' => true,
             ];
 
-            if ($record) {
-                $record->update($payload);
+            if ($matches->isNotEmpty()) {
+                $primary = $matches->first();
+                $claimedIds[] = $primary->id;
+
+                if (empty(trim((string) $primary->logo)) && ! empty($item['logo'])) {
+                    $payload['logo'] = $item['logo'];
+                }
+                if (empty(trim((string) $primary->website_url)) && ! empty($item['website_url'])) {
+                    $payload['website_url'] = $item['website_url'];
+                }
+
+                $primary->update($payload);
                 $updated++;
+
+                foreach ($matches->slice(1) as $dup) {
+                    $dup->delete();
+                    $deduped++;
+                }
             } else {
-                Partner::create(array_merge($payload, [
-                    'logo' => '',
-                    'website_url' => null,
+                $createdRecord = Partner::create(array_merge($payload, [
+                    'logo' => $item['logo'] ?? '',
+                    'website_url' => $item['website_url'] ?? null,
                 ]));
+                $claimedIds[] = $createdRecord->id;
                 $created++;
             }
         }
 
-        $this->info("Sinkronisasi selesai. Diperbarui: {$updated}, Ditambahkan: {$created}.");
+        // Hapus sisa duplikat nama yang identik di database
+        $seenNames = [];
+        foreach (Partner::orderByDesc('is_active')->orderBy('id')->get() as $row) {
+            $key = mb_strtolower(trim((string) $row->name));
+            if (isset($seenNames[$key])) {
+                $row->delete();
+                $deduped++;
+            } else {
+                $seenNames[$key] = true;
+            }
+        }
+
+        $this->info("Sinkronisasi selesai. Diperbarui: {$updated}, Ditambahkan: {$created}, Duplikat dihapus: {$deduped}.");
 
         return self::SUCCESS;
     }
