@@ -17,6 +17,46 @@
     'breadcrumb' => 'Transparansi & Dampak',
 ])
 
+{{-- 6 PILAR YOTA: STATISTIK DAMPAK TERPADU (OMC IMPACT + YOTA OS) --}}
+@if(!empty($globalStats) && $globalStats->count() > 0)
+<section class="py-12 md:py-16 bg-[#052c24] text-white font-['Plus_Jakarta_Sans']">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#BEF264] mb-2">Capaian Terverifikasi · 6 Pilar YOTA</p>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
+                    Rekapitulasi Dampak Lintas Pilar
+                </h2>
+                <p class="text-sm text-emerald-100/80 mt-2 max-w-2xl">
+                    Agregasi metrik terverifikasi dari seluruh laporan dampak YOTA serta proyek lapangan aktif di YOTA OS.
+                </p>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3.5 shrink-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-[#BEF264]">Total Penerima Manfaat</p>
+                <p class="text-2xl font-black text-white mt-0.5">{{ number_format($totalBeneficiaries ?? 0, 0, ',', '.') }}+</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach($globalStats as $stat)
+                <div class="rounded-2xl bg-white/10 border border-white/15 p-6 flex flex-col justify-between gap-4 hover:bg-white/15 transition">
+                    <div>
+                        <p class="text-sm font-black text-[#BEF264]">{{ $stat['label_'.app()->getLocale()] ?? $stat['label_id'] }}</p>
+                        <p class="text-xs text-emerald-100/80 mt-1.5 leading-relaxed">{{ $stat['sub_id'] ?: 'Verified Metric' }}</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-baseline justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200/70">Total Terverifikasi</span>
+                        <span class="text-3xl font-black text-white tracking-tight">
+                            {{ number_format($stat['value'], 0, ',', '.') }}<span class="text-[#BEF264] ml-0.5">{{ $stat['symbol'] }}</span>
+                        </span>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 {{-- Executive KPI Strip (Gaya CERAH: Tenang, Hairline, Terukur) --}}
 <section class="bg-white/80 backdrop-blur-sm border-b border-slate-200/70 py-12 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8">
@@ -118,45 +158,6 @@
         @include('public.components.pillar-program-map')
     </div>
 </section>
-{{-- 6 PILAR YOTA: STATISTIK DAMPAK TERPADU (OMC IMPACT + YOTA OS) --}}
-@if(!empty($globalStats) && $globalStats->count() > 0)
-<section class="py-14 md:py-20 bg-[#052c24] text-white font-['Plus_Jakarta_Sans']">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-                <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-[#BEF264] mb-2">SROI &amp; Multiplier Effect · 6 Pilar YOTA</p>
-                <h2 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight">
-                    Rekapitulasi Dampak Lintas Pilar
-                </h2>
-                <p class="text-sm text-emerald-100/80 mt-2 max-w-2xl">
-                    Agregasi metrik terverifikasi dari seluruh laporan dampak YOTA serta proyek lapangan aktif di YOTA OS.
-                </p>
-            </div>
-            <div class="rounded-2xl bg-white/10 border border-white/15 px-5 py-3.5 shrink-0">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-[#BEF264]">Total Penerima Manfaat</p>
-                <p class="text-2xl font-black text-white mt-0.5">{{ number_format($totalBeneficiaries ?? 0, 0, ',', '.') }}+</p>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach($globalStats as $stat)
-                <div class="rounded-2xl bg-white/10 border border-white/15 p-6 flex flex-col justify-between gap-4 hover:bg-white/15 transition">
-                    <div>
-                        <p class="text-sm font-black text-[#BEF264]">{{ $stat['label_'.app()->getLocale()] ?? $stat['label_id'] }}</p>
-                        <p class="text-xs text-emerald-100/80 mt-1.5 leading-relaxed">{{ $stat['sub_id'] ?: 'Verified Metric' }}</p>
-                    </div>
-                    <div class="pt-3 border-t border-white/10 flex items-baseline justify-between">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-200/70">Total Terverifikasi</span>
-                        <span class="text-3xl font-black text-white tracking-tight">
-                            {{ number_format($stat['value'], 0, ',', '.') }}<span class="text-[#BEF264] ml-0.5">{{ $stat['symbol'] }}</span>
-                        </span>
-                    </div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
 
 {{-- KONTRIBUSI TERHADAP UN SUSTAINABLE DEVELOPMENT GOALS (SDGs) --}}
 @php
