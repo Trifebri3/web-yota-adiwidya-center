@@ -52,9 +52,24 @@ class DocPublication extends Model
 
         static::creating(function ($doc) {
             if (empty($doc->slug)) {
-                $doc->slug = Str::slug($doc->title) . '-' . Str::lower(Str::random(5));
+                $titleStr = is_array($doc->title)
+                    ? (string) ($doc->title['id'] ?? $doc->title['en'] ?? reset($doc->title) ?: 'dokumen')
+                    : (string) ($doc->title ?? 'dokumen');
+                $doc->slug = Str::slug($titleStr) . '-' . Str::lower(Str::random(5));
             }
         });
+    }
+
+    public function translation(string $field = 'title'): string
+    {
+        $val = $this->{$field};
+        if (is_array($val)) {
+            $locale = app()->getLocale();
+
+            return (string) ($val[$locale] ?? $val['id'] ?? $val['en'] ?? reset($val) ?: '');
+        }
+
+        return (string) ($val ?? '');
     }
 
     /**

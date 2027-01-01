@@ -27,13 +27,13 @@
                     @foreach($docs as $doc)
                     <tr class="hover:bg-slate-50/50 transition-colors">
                         <td class="px-8 py-6">
-                            <p class="font-bold text-[#052c24] mb-1">{{ $doc->title }}</p>
+                            <p class="font-bold text-[#052c24] mb-1">{{ $doc->translation('title') }}</p>
                             <span class="px-3 py-1 {{ $doc->category_color }} rounded-full text-[9px] font-black uppercase tracking-tighter">
-                                {{ $doc->category_label }}
+                                {{ is_array($doc->category_label) ? ($doc->category_label[app()->getLocale()] ?? $doc->category_label['id'] ?? reset($doc->category_label)) : $doc->category_label }}
                             </span>
                         </td>
                         <td class="px-8 py-6 text-sm text-slate-500 font-medium">
-                            {{ $doc->published_at->format('d M Y') }}
+                            {{ optional($doc->published_at)->format('d M Y') ?? '-' }}
                         </td>
                         <td class="px-8 py-6">
                             <a href="{{ $doc->pdf_path }}" target="_blank" class="text-blue-600 hover:underline text-xs font-bold truncate max-w-[150px] block">
