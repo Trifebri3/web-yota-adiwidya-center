@@ -6,16 +6,18 @@
 <div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]"
      x-data="{ activeFeature: 0, activeTree: 0 }">
 
-    {{-- HERO BIOTAG BY YOTA --}}
-    <section class="bg-[#052c24] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#BEF264 1px, transparent 1px); background-size: 28px 28px;"></div>
+    {{-- HERO BIOTAG BY YOTA + OVERLAY GRADIENT & LOGO BESAR --}}
+    <section class="bg-[#04211b] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
+        <img src="{{ asset('image/ai-biotag-hero.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 scale-105 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#04211b]/95 via-[#052c24]/88 to-[#144D29]/75 pointer-events-none"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
-                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
-                    <img src="{{ asset('image/logo-biotag.png') }}" alt="BioTag by Yota" class="h-9 w-auto rounded-xl bg-white px-2.5 py-1 object-contain">
+                <div class="inline-flex items-center gap-4 px-5 py-3 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md shadow-xl">
+                    <img src="{{ asset('image/logo-biotag.png') }}" alt="BioTag by Yota" class="h-16 sm:h-20 w-auto rounded-2xl bg-white px-3 py-1.5 object-contain shadow-md">
                     <div class="text-left leading-tight">
-                        <span class="block text-[10px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
-                        <span class="block text-xs font-bold text-white">Sub-Program: BioTag by Yota</span>
+                        <span class="block text-[11px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
+                        <span class="block text-base sm:text-lg font-black text-white mt-0.5">BioTag by Yota</span>
+                        <span class="block text-[11px] text-emerald-100/80">Geo-Tagging Titik Pohon &amp; Konservasi</span>
                     </div>
                 </div>
 
@@ -187,6 +189,8 @@
             </div>
         </div>
     </section>
+
+    @include('public.partials.subprogram-sdgs', ['sdgs' => [13, 15, 11, 17]])
 
 </div>
 @endsection

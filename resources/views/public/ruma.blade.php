@@ -5,16 +5,18 @@
 @section('content')
 <div class="bg-[#F4F6F4] min-h-screen font-['Plus_Jakarta_Sans'] text-[#052c24]" x-data="{ activeSector: 0 }">
 
-    {{-- HERO RUMA: RUANG USAHA MASYARAKAT --}}
-    <section class="bg-[#052c24] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#BEF264 1px, transparent 1px); background-size: 28px 28px;"></div>
+    {{-- HERO RUMA: RUANG USAHA MASYARAKAT + OVERLAY GRADIENT & LOGO BESAR --}}
+    <section class="bg-[#04211b] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
+        <img src="{{ asset('image/ai-ruma-hero.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 scale-105 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#04211b]/95 via-[#052c24]/88 to-[#144D29]/75 pointer-events-none"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
-                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
-                    <img src="{{ asset('image/logo-ruma.png') }}" alt="RUMA Ruang Usaha Masyarakat" class="h-10 w-auto rounded-xl bg-white px-2 py-1 object-contain">
+                <div class="inline-flex items-center gap-4 px-5 py-3 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md shadow-xl">
+                    <img src="{{ asset('image/logo-ruma.png') }}" alt="RUMA Ruang Usaha Masyarakat" class="h-16 sm:h-20 w-auto rounded-2xl bg-white px-3 py-1.5 object-contain shadow-md">
                     <div class="text-left leading-tight">
-                        <span class="block text-[10px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
-                        <span class="block text-xs font-bold text-white">RUMA · Ruang Usaha Masyarakat</span>
+                        <span class="block text-[11px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
+                        <span class="block text-base sm:text-lg font-black text-white mt-0.5">RUMA · Ruang Usaha Masyarakat</span>
+                        <span class="block text-[11px] text-emerald-100/80">Pendampingan Hutan, Kebun &amp; Pertanian</span>
                     </div>
                 </div>
 
@@ -62,8 +64,14 @@
                             <span class="text-xs font-bold text-[#BEF264]">Penguatan Ekonomi Hutan, Kebun &amp; Pertanian Lokal</span>
                         </div>
                     </div>
-                    <div class="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3]">
-                        <img src="{{ asset('image/e1.jpg') }}" alt="Pelatihan Kelompok Usaha Masyarakat" class="w-full h-full object-cover">
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-emerald-900/80 to-[#04211b]/90 p-4 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-[#BEF264]/20 text-[#BEF264] flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black text-[#BEF264]">Hutan, Kebun &amp; Tani</p>
+                            <p class="text-[11px] text-emerald-100/80">Pendampingan Kelompok Lokal</p>
+                        </div>
                     </div>
                     <div class="rounded-2xl overflow-hidden border border-white/15 bg-white p-4 flex flex-col justify-between items-center text-center">
                         <img src="{{ asset('image/logo-ruma.png') }}" alt="Logo RUMA" class="h-16 w-auto object-contain">
@@ -97,19 +105,19 @@
                 [
                     'title' => 'Pengolahan & Tata Niaga Hasil Hutan',
                     'desc' => 'Pendampingan kelompok masyarakat desa hutan (LMDH) dan pengelola kawasan dalam pemanfaatan Hasil Hutan Bukan Kayu (HHBK) secara lestari tanpa merusak tegakan hutan.',
-                    'img' => asset('image/hero-cap-2026.jpg'),
+                    'img' => asset('image/ai-biotag-hero.jpg'),
                     'points' => ['Madu hutan, bambu, rotan & kopi agroforestri', 'Pengemasan & standardisasi mutu produk', 'Terhubung ke titik konservasi BioTag'],
                 ],
                 [
                     'title' => 'Penguatan Komoditas Kebun Rakyat',
                     'desc' => 'Meningkatkan kapasitas petani kebun (kakao, kopi, teh, kapulaga, dan rempah lokal) mulai dari pasca-panen, pencatatan kualitas, hingga akses pasar digital.',
-                    'img' => asset('image/kerja2.png'),
+                    'img' => asset('image/ai-digiservice-hero.jpg'),
                     'points' => ['Pendampingan pasca-panen & fermentasi', 'Branding komoditas kebun lokal', 'Integrasi etalase UMKM via DigiService'],
                 ],
                 [
                     'title' => 'Pertanian Regeneratif & Pangan Lokal',
                     'desc' => 'Mendukung kelompok tani dan pemuda tani menerapkan pertanian ramah lingkungan, kompos organik, pembibitan produktif, dan ketahanan pangan desa.',
-                    'img' => asset('image/foto1.jpg'),
+                    'img' => asset('image/ai-ruma-hero.jpg'),
                     'points' => ['Pembibitan sayur & tanaman produktif', 'Kolaborasi agritech bersama mitra Startup', 'Akses pemasaran langsung ke konsumen'],
                 ],
             ];
@@ -160,6 +168,8 @@
             </div>
         </div>
     </section>
+
+    @include('public.partials.subprogram-sdgs', ['sdgs' => [11, 13, 15, 17]])
 
 </div>
 @endsection

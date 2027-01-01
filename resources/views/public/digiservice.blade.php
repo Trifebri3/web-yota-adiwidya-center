@@ -11,16 +11,18 @@
         openFaq: 0
      }">
 
-    {{-- HERO INTERAKTIF DENGAN SHOWCASE FOTO --}}
-    <section class="bg-[#052c24] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#BEF264 1px, transparent 1px); background-size: 28px 28px;"></div>
+    {{-- HERO INTERAKTIF DENGAN OVERLAY GRADIENT & LOGO BESAR --}}
+    <section class="bg-[#04211b] text-white pt-28 sm:pt-36 pb-16 sm:pb-24 relative overflow-hidden">
+        <img src="{{ asset('image/ai-digiservice-hero.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-20 scale-105 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#04211b]/95 via-[#052c24]/88 to-[#144D29]/75 pointer-events-none"></div>
         <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
-                <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs">
-                    <img src="{{ asset('image/logo-digiservice.png') }}" alt="DigiService by YOTA" class="h-9 w-9 rounded-xl bg-white p-1 object-contain">
+                <div class="inline-flex items-center gap-4 px-5 py-3 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md shadow-xl">
+                    <img src="{{ asset('image/logo-digiservice.png') }}" alt="DigiService by YOTA" class="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-white p-2 object-contain shadow-md">
                     <div class="text-left leading-tight">
-                        <span class="block text-[10px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
-                        <span class="block text-xs font-bold text-white">Sub-Program: DigiService</span>
+                        <span class="block text-[11px] font-black uppercase tracking-widest text-[#BEF264]">The Community Space by YOTA</span>
+                        <span class="block text-base sm:text-lg font-black text-white mt-0.5">DigiService</span>
+                        <span class="block text-[11px] text-emerald-100/80">Website CMS &amp; Transformasi Digital</span>
                     </div>
                 </div>
 
@@ -70,14 +72,20 @@
                             <span class="text-xs font-bold text-[#BEF264]">Transformasi Digital Berbasis Akar Rumput</span>
                         </div>
                     </div>
-                    <div class="rounded-2xl overflow-hidden border border-white/15 aspect-[4/3] relative group">
-                        <img src="{{ asset('image/foto1.jpg') }}" alt="Kolaborasi Komunitas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-white/10 p-4 flex flex-col justify-between">
-                        <img src="{{ asset('image/yota3.png') }}" alt="Maskot YOTA" class="w-12 h-12 object-contain">
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-emerald-900/80 to-[#04211b]/90 p-4 flex flex-col justify-between">
+                        <div class="w-10 h-10 rounded-xl bg-[#BEF264]/20 text-[#BEF264] flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
                         <div>
-                            <p class="text-xs font-black text-[#BEF264]">Zero to Hero</p>
-                            <p class="text-[11px] text-emerald-100/80">Dari nol hingga mandiri digital</p>
+                            <p class="text-xs font-black text-[#BEF264]">Website CMS Mandiri</p>
+                            <p class="text-[11px] text-emerald-100/80">Katalog UMKM &amp; Portal Desa</p>
+                        </div>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-white p-4 flex flex-col justify-between items-center text-center">
+                        <img src="{{ asset('image/logo-digiservice.png') }}" alt="Logo DigiService" class="h-14 w-14 object-contain">
+                        <div>
+                            <p class="text-xs font-black text-[#052c24]">Zero to Hero</p>
+                            <p class="text-[11px] text-slate-500">Dari nol hingga mandiri digital</p>
                         </div>
                     </div>
                 </div>
@@ -271,6 +279,8 @@
             </div>
         @endforeach
     </section>
+
+    @include('public.partials.subprogram-sdgs', ['sdgs' => [4, 9, 11, 17]])
 
 </div>
 @endsection
