@@ -47,10 +47,12 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             @forelse($articles as $art)
             @php
-                $artTitle = is_array($art->title) ? ($art->title[app()->getLocale()] ?? $art->title['id'] ?? 'Kajian Ilmiah') : $art->title;
-                $artAbstract = is_array($art->abstract ?? null) ? ($art->abstract[app()->getLocale()] ?? $art->abstract['id'] ?? '') : ($art->abstract ?? '');
+                $curLang = app()->getLocale();
+                $artTitle = is_array($art->title) ? ($art->title[$curLang] ?? $art->title['id'] ?? 'Kajian Ilmiah') : $art->title;
+                $artAbstract = is_array($art->abstract ?? null) ? ($art->abstract[$curLang] ?? $art->abstract['id'] ?? '') : ($art->abstract ?? '');
+                $authorSuffix = $curLang === 'en' ? ', et al.' : ', dkk.';
                 $authorName = $art->authors->count() > 0
-                    ? $art->authors->first()->name . ($art->authors->count() > 1 ? ' et al.' : '')
+                    ? $art->authors->first()->name . ($art->authors->count() > 1 ? $authorSuffix : '')
                     : 'Tim Riset YOTA';
                 $artBanner = asset('image/og-share.jpg');
                 if (!empty($art->cover_image)) {
@@ -67,9 +69,17 @@
                     </a>
                     <div class="p-7 pb-0">
                     <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-2.5 py-1 rounded-md bg-[#F2F5F0] text-[#144D29] text-[11px] font-semibold">
-                            Kajian Ilmiah
-                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-[#F2F5F0] text-[#144D29] text-[11px] font-semibold">
+                                Kajian Ilmiah
+                            </span>
+                            <a href="{{ route('public.kajianilmiah.show', $art->slug) }}?download=ieee"
+                               title="Unduh PDF Standar IEEE"
+                               class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-extrabold hover:bg-rose-100 transition">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                <span>PDF</span>
+                            </a>
+                        </div>
                         <span class="text-xs text-slate-500">
                             {{ optional($art->published_at)->translatedFormat('d M Y') ?? '-' }}
                         </span>
@@ -95,10 +105,18 @@
                         <span class="text-xs font-medium text-slate-600 truncate">{{ $authorName }}</span>
                     </div>
 
-                    <a href="{{ route('public.kajianilmiah.show', $art->slug) }}"
-                       class="text-xs font-semibold text-[#144D29] hover:text-[#0D381E] shrink-0">
-                        Baca →
-                    </a>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="{{ route('public.kajianilmiah.show', $art->slug) }}?download=ieee"
+                           title="Unduh PDF Standar IEEE"
+                           class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#052c24] text-[#BEF264] text-[11px] font-bold hover:bg-emerald-900 transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>PDF</span>
+                        </a>
+                        <a href="{{ route('public.kajianilmiah.show', $art->slug) }}"
+                           class="text-xs font-semibold text-[#144D29] hover:text-[#0D381E]">
+                            Baca →
+                        </a>
+                    </div>
                 </div>
             </article>
             @empty

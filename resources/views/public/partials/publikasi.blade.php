@@ -144,8 +144,14 @@
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="min-w-0 flex-1">
-                        <div class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider mb-1.5">
-                            Kajian Ilmiah
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="text-[11px] font-semibold text-emerald-700 uppercase tracking-wider">
+                                Kajian Ilmiah
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 text-[9px] font-extrabold uppercase">
+                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                PDF IEEE
+                            </span>
                         </div>
                         <h4 class="text-base font-bold text-[#0D381E] leading-snug line-clamp-2 group-hover:text-[#144D29] transition-colors">
                             {{ $sciTitle }}

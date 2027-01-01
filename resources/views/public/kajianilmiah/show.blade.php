@@ -14,7 +14,7 @@
 {{-- Load Serif Font untuk Nuansa Akademik --}}
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
 
-<div class="bg-white min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ lang: 'id', citeTab: 'apa', citeCopied: false, showDownloadModal: false, protectToast: false, copyCitation(txt) { navigator.clipboard.writeText(txt); this.citeCopied = true; setTimeout(() => this.citeCopied = false, 2000); }, triggerProtectToast() { this.protectToast = true; setTimeout(() => this.protectToast = false, 2800); } }" @yota-protect-toast.window="triggerProtectToast()">
+<div class="bg-white min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ lang: 'id', citeTab: 'apa', citeCopied: false, showDownloadModal: @json(request()->query('download') === 'ieee'), protectToast: false, screenLocked: false, copyCitation(txt) { navigator.clipboard.writeText(txt); this.citeCopied = true; setTimeout(() => this.citeCopied = false, 2000); }, triggerProtectToast() { this.protectToast = true; setTimeout(() => this.protectToast = false, 2800); } }" @yota-protect-toast.window="triggerProtectToast()" @yota-screen-lock.window="screenLocked = $event.detail">
     {{-- Reading Progress Bar --}}
     <div class="fixed top-0 left-0 w-full h-1 bg-slate-100 z-[100]">
         <div class="h-full bg-[#BEF264] transition-all duration-150" id="reading-progress" style="width: 0%"></div>
@@ -68,8 +68,14 @@
                         @endforelse
                     </div>
                     <div>
-                        <p class="text-[#052c24] font-extrabold text-sm leading-tight">
-                            {{ $article->authors->isEmpty() ? 'Scientific Node YOTA' : $article->authors->pluck('name')->implode(', ') }}
+                        @php
+                            $allAuthorsText = $article->authors->isEmpty() ? 'Scientific Node YOTA' : $article->authors->pluck('name')->implode(', ');
+                            $displayAuthors = $article->authors->count() > 2
+                                ? $article->authors->first()->name . ', dkk.'
+                                : $allAuthorsText;
+                        @endphp
+                        <p class="text-[#052c24] font-extrabold text-sm leading-tight" title="{{ $allAuthorsText }}">
+                            {{ $displayAuthors }}
                         </p>
                         <p class="text-slate-500 text-[10px] uppercase font-bold tracking-widest mt-0.5">{{ __('scientific_show.corresponding') }}</p>
                     </div>
@@ -129,7 +135,9 @@
 
                     {{-- Academic Citation Box (APA / BibTeX) --}}
                     @php
-                        $citeAuthors = $article->authors->isEmpty() ? 'YOTA Scientific Node' : $article->authors->pluck('name')->implode(', ');
+                        $citeAuthors = $article->authors->isEmpty()
+                            ? 'YOTA Scientific Node'
+                            : ($article->authors->count() > 2 ? $article->authors->first()->name . ', dkk.' : $article->authors->pluck('name')->implode(', '));
                         $citeYear = $article->published_at?->format('Y') ?? date('Y');
                         $citeTitle = $article->title['id'] ?? 'Kajian Ilmiah YOTA';
                         $apaCite = "{$citeAuthors} ({$citeYear}). {$citeTitle}. SIYOTA Scientific Repository. " . url()->current();
@@ -154,8 +162,24 @@
                 </div>
             </aside>
 
-            {{-- Main Content Body (Dilindungi & Anti-Copy) --}}
-            <div id="protected-scientific-article" class="lg:col-span-9 max-w-3xl protected-scientific-content select-none" oncontextmenu="return false;" ondragstart="return false;">
+            {{-- Main Content Body (Dilindungi, Anti-Copy & Anti-Screenshot) --}}
+            <div id="protected-scientific-article" class="lg:col-span-9 max-w-3xl relative protected-scientific-content select-none" oncontextmenu="return false;" ondragstart="return false;">
+                {{-- Watermark diagonal tipis agar hasil tangkap layar tetap teridentifikasi --}}
+                <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-10 opacity-[0.035] overflow-hidden select-none" style="background-image: repeating-linear-gradient(-30deg, transparent, transparent 140px, rgba(5,44,36,0.12) 140px, rgba(5,44,36,0.12) 141px);"></div>
+
+                {{-- Tirai Blur Anti-Screenshot saat PrintScreen / Snipping Tool / Kehilangan Fokus --}}
+                <div x-show="screenLocked" x-cloak
+                     class="sticky top-28 z-40 mb-6 rounded-2xl bg-[#052c24]/95 text-white p-6 shadow-2xl border border-[#BEF264]/50 text-center space-y-3">
+                    <p class="text-xs font-black uppercase tracking-widest text-[#BEF264]">Layar Dikunci — Proteksi Anti-Screenshot</p>
+                    <p class="text-xs text-slate-200 max-w-md mx-auto leading-relaxed">
+                        Konten naskah dikaburkan otomatis saat jendela kehilangan fokus atau tombol tangkap layar terdeteksi. Silakan unduh versi PDF resmi standar IEEE.
+                    </p>
+                    <button type="button" @click="screenLocked = false" class="px-4 py-2 rounded-xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase tracking-wider">
+                        Buka Kembali Naskah
+                    </button>
+                </div>
+
+                <div :class="screenLocked ? 'blur-xl opacity-20 transition duration-150' : 'transition duration-150'">
                 @php
                     $sections = [
                         'abstract' => 'abstract',
@@ -204,6 +228,7 @@
                         </p>
                     </div>
                 </footer>
+                </div>
             </div>
         </div>
     </main>
@@ -323,12 +348,44 @@
 
         document.addEventListener('keydown', function (e) {
             const key = (e.key || '').toLowerCase();
+            if (key === 'printscreen' || ((e.metaKey || e.ctrlKey) && e.shiftKey && ['s', '3', '4', '5'].includes(key))) {
+                e.preventDefault();
+                window.dispatchEvent(new CustomEvent('yota-screen-lock', { detail: true }));
+                window.dispatchEvent(new CustomEvent('yota-protect-toast'));
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText('[SIYOTA PROTECTED SCIENTIFIC ARCHIVE — SCREENSHOT BLOCKED]').catch(function () {});
+                }
+                return;
+            }
             if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'p', 'u'].includes(key)) {
                 if (key === 'c' || key === 'x') {
                     if (!selectionInProtectedArea()) return;
                 }
                 e.preventDefault();
                 window.dispatchEvent(new CustomEvent('yota-protect-toast'));
+            }
+        });
+
+        document.addEventListener('keyup', function (e) {
+            if ((e.key || '').toLowerCase() === 'printscreen') {
+                window.dispatchEvent(new CustomEvent('yota-screen-lock', { detail: true }));
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText('[SIYOTA PROTECTED SCIENTIFIC ARCHIVE — SCREENSHOT BLOCKED]').catch(function () {});
+                }
+            }
+        });
+
+        window.addEventListener('blur', function () {
+            window.dispatchEvent(new CustomEvent('yota-screen-lock', { detail: true }));
+        });
+
+        window.addEventListener('focus', function () {
+            window.dispatchEvent(new CustomEvent('yota-screen-lock', { detail: false }));
+        });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                window.dispatchEvent(new CustomEvent('yota-screen-lock', { detail: true }));
             }
         });
     })();
