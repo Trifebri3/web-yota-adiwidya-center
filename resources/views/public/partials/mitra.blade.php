@@ -1,9 +1,10 @@
 @php
     $lang = app()->getLocale();
-    $partnerItems = \App\Models\Partner::getActiveCatalog();
+    $allPartnerItems = \App\Models\Partner::getActiveCatalog();
+    $partnerItems = $allPartnerItems->filter(fn ($p) => !empty($p['logo_url']))->values();
 @endphp
 
-@if($partnerItems->isNotEmpty())
+@if($allPartnerItems->isNotEmpty())
 <section class="bg-white/85 backdrop-blur-sm py-14 border-t border-slate-200/70 overflow-hidden font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -16,7 +17,7 @@
         </div>
         <a href="{{ route('public.partners.index') }}"
            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#144D29] text-[#BEF264] text-xs font-bold hover:bg-[#0D381E] transition self-start shrink-0">
-            <span>{{ $lang == 'id' ? 'Lihat Semua Mitra & Perannya' : 'View All Partners & Roles' }} ({{ $partnerItems->count() }})</span>
+            <span>{{ $lang == 'id' ? 'Lihat Semua Mitra & Perannya' : 'View All Partners & Roles' }} ({{ $allPartnerItems->count() }})</span>
             <span>→</span>
         </a>
     </div>
@@ -36,6 +37,7 @@
         }
     </style>
 
+    @if($partnerItems->isNotEmpty())
     <div class="relative flex overflow-x-hidden yota-partner-marquee py-2">
         <div class="flex shrink-0 yota-partner-track whitespace-nowrap items-stretch gap-5 pr-5">
             @foreach($partnerItems as $partner)
@@ -74,6 +76,7 @@
             @endforeach
         </div>
     </div>
+    @endif
 
     <div class="max-w-7xl mx-auto px-6 lg:px-8 mt-8">
         <div class="flex items-center justify-center gap-3 pt-5 border-t border-slate-200/60">

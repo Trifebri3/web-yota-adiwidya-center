@@ -97,52 +97,30 @@ class Partner extends Model
         try {
             $dbPartners = self::where('is_active', true)->orderBy('order', 'asc')->get();
             foreach ($dbPartners as $p) {
+                if (Str::contains(mb_strtolower((string) $p->name), 'mitra strategis yota 17')) {
+                    continue;
+                }
                 $clean = ltrim((string) $p->logo, '/');
                 $clean = preg_replace('#^(storage/|public/)#', '', $clean);
                 if ($clean && ! Str::contains($clean, '/') && $disk->exists('partners/'.$clean)) {
                     $clean = 'partners/'.$clean;
                 }
-                if ($clean && $disk->exists($clean)) {
-                    $roleKey = self::mapRole($p->type);
-                    $partnerItems->push([
-                        'name' => $p->name ?: 'Mitra YOTA',
-                        'logo_url' => asset('storage/'.$clean),
-                        'url' => $p->website_url,
-                        'desc' => $p->getDesc($lang),
-                        'role_key' => $roleKey,
-                        'role_label' => $roleMeta[$roleKey][$lang] ?? $roleMeta[$roleKey]['id'],
-                        'badge_cls' => $roleMeta[$roleKey]['badge'],
-                    ]);
+                $hasLogo = $clean && $disk->exists($clean);
+                $roleKey = self::mapRole($p->type);
+                $partnerItems->push([
+                    'name' => $p->name ?: 'Mitra YOTA',
+                    'logo_url' => $hasLogo ? asset('storage/'.$clean) : null,
+                    'url' => $p->website_url,
+                    'desc' => $p->getDesc($lang),
+                    'role_key' => $roleKey,
+                    'role_label' => $roleMeta[$roleKey][$lang] ?? $roleMeta[$roleKey]['id'],
+                    'badge_cls' => $roleMeta[$roleKey]['badge'],
+                ]);
+                if ($hasLogo) {
                     $seenLogos[$clean] = true;
                 }
             }
         } catch (\Throwable) {
-        }
-
-        $partnersDir = storage_path('app/public/partners');
-        if (File::isDirectory($partnersDir)) {
-            $validExts = ['jpg', 'jpeg', 'png', 'webp', 'svg'];
-            $files = collect(File::files($partnersDir))
-                ->filter(fn ($f) => in_array(strtolower($f->getExtension()), $validExts, true))
-                ->sortBy(fn ($f) => $f->getFilename());
-
-            $idx = $partnerItems->count() + 1;
-            foreach ($files as $file) {
-                $rel = 'partners/'.$file->getFilename();
-                if (! isset($seenLogos[$rel])) {
-                    $partnerItems->push([
-                        'name' => 'Mitra YOTA '.str_pad((string) $idx, 2, '0', STR_PAD_LEFT),
-                        'logo_url' => asset('storage/'.$rel),
-                        'url' => null,
-                        'desc' => '',
-                        'role_key' => 'collaboration',
-                        'role_label' => $roleMeta['collaboration'][$lang] ?? $roleMeta['collaboration']['id'],
-                        'badge_cls' => $roleMeta['collaboration']['badge'],
-                    ]);
-                    $seenLogos[$rel] = true;
-                    $idx++;
-                }
-            }
         }
 
         return $partnerItems;
