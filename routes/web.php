@@ -353,6 +353,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('omc/scientific', [ScientificArticleController::class, 'index'])->name('omc.scientific.index');
     Route::get('omc/scientific/create', [ScientificArticleController::class, 'create'])->name('omc.scientific.create');
     Route::post('omc/scientific/store', [ScientificArticleController::class, 'store'])->name('omc.scientific.store');
+    Route::post('omc/scientific/upload-image', [ScientificArticleController::class, 'uploadImage'])->name('omc.scientific.upload-image');
     Route::get('omc/scientific/{article}/edit', [ScientificArticleController::class, 'edit'])->name('omc.scientific.edit');
     Route::put('omc/scientific/{article}', [ScientificArticleController::class, 'update'])->name('omc.scientific.update');
     Route::delete('omc/scientific/{article}', [ScientificArticleController::class, 'destroy'])->name('omc.scientific.destroy');

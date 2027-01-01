@@ -74,10 +74,10 @@
                     <label class="text-[10px] font-black uppercase tracking-widest text-[#052c24] mb-4 block">{{ $label }}</label>
 
                     <div x-show="lang === 'id'">
-                        <textarea name="{{ $key }}_id" rows="4" class="w-full bg-white border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]" placeholder="Isi bagian ini (Markdown didukung)..."></textarea>
+                        <textarea name="{{ $key }}_id" rows="4" class="yota-word-editor w-full bg-white border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]" placeholder="Tulis atau paste langsung dari Microsoft Word (mendukung tabel, format, & gambar)..."></textarea>
                     </div>
                     <div x-show="lang === 'en'">
-                        <textarea name="{{ $key }}_en" rows="4" class="w-full bg-white border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]" placeholder="Fill this section (Markdown supported)..."></textarea>
+                        <textarea name="{{ $key }}_en" rows="4" class="yota-word-editor w-full bg-white border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]" placeholder="Write or paste directly from Microsoft Word (supports tables, formatting & images)..."></textarea>
                     </div>
                 </div>
                 @endforeach
@@ -91,4 +91,5 @@
         </form>
     </div>
 </div>
+@include('omc.publikasi.ilmiah._editor-scripts')
 @endsection

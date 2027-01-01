@@ -48,32 +48,32 @@ class ScientificArticleController extends Controller
             'is_verified' => true,
             'title' => ['id' => $request->title_id, 'en' => $request->title_en ?? $request->title_id],
             'abstract' => [
-                'id' => $converter->convert($request->abstract_id ?? '')->getContent(),
-                'en' => $converter->convert($request->abstract_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->abstract_id, $converter),
+                'en' => $this->normalizeContent($request->abstract_en, $converter),
             ],
             'introduction' => [
-                'id' => $converter->convert($request->intro_id ?? '')->getContent(),
-                'en' => $converter->convert($request->intro_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->intro_id, $converter),
+                'en' => $this->normalizeContent($request->intro_en, $converter),
             ],
             'methodology' => [
-                'id' => $converter->convert($request->method_id ?? '')->getContent(),
-                'en' => $converter->convert($request->method_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->method_id, $converter),
+                'en' => $this->normalizeContent($request->method_en, $converter),
             ],
             'results' => [
-                'id' => $converter->convert($request->result_id ?? '')->getContent(),
-                'en' => $converter->convert($request->result_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->result_id, $converter),
+                'en' => $this->normalizeContent($request->result_en, $converter),
             ],
             'discussion' => [
-                'id' => $converter->convert($request->discussion_id ?? '')->getContent(),
-                'en' => $converter->convert($request->discussion_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->discussion_id, $converter),
+                'en' => $this->normalizeContent($request->discussion_en, $converter),
             ],
             'conclusion' => [
-                'id' => $converter->convert($request->conclusion_id ?? '')->getContent(),
-                'en' => $converter->convert($request->conclusion_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->conclusion_id, $converter),
+                'en' => $this->normalizeContent($request->conclusion_en, $converter),
             ],
             'references' => [
-                'id' => $converter->convert($request->ref_id ?? '')->getContent(),
-                'en' => $converter->convert($request->ref_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->ref_id, $converter),
+                'en' => $this->normalizeContent($request->ref_en, $converter),
             ],
         ]);
 
@@ -101,32 +101,32 @@ class ScientificArticleController extends Controller
         $updateData = [
             'title' => ['id' => $request->title_id, 'en' => $request->title_en ?? $request->title_id],
             'abstract' => [
-                'id' => $converter->convert($request->abstract_id ?? '')->getContent(),
-                'en' => $converter->convert($request->abstract_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->abstract_id, $converter),
+                'en' => $this->normalizeContent($request->abstract_en, $converter),
             ],
             'introduction' => [
-                'id' => $converter->convert($request->intro_id ?? '')->getContent(),
-                'en' => $converter->convert($request->intro_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->intro_id, $converter),
+                'en' => $this->normalizeContent($request->intro_en, $converter),
             ],
             'methodology' => [
-                'id' => $converter->convert($request->method_id ?? '')->getContent(),
-                'en' => $converter->convert($request->method_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->method_id, $converter),
+                'en' => $this->normalizeContent($request->method_en, $converter),
             ],
             'results' => [
-                'id' => $converter->convert($request->result_id ?? '')->getContent(),
-                'en' => $converter->convert($request->result_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->result_id, $converter),
+                'en' => $this->normalizeContent($request->result_en, $converter),
             ],
             'discussion' => [
-                'id' => $converter->convert($request->discussion_id ?? '')->getContent(),
-                'en' => $converter->convert($request->discussion_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->discussion_id, $converter),
+                'en' => $this->normalizeContent($request->discussion_en, $converter),
             ],
             'conclusion' => [
-                'id' => $converter->convert($request->conclusion_id ?? '')->getContent(),
-                'en' => $converter->convert($request->conclusion_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->conclusion_id, $converter),
+                'en' => $this->normalizeContent($request->conclusion_en, $converter),
             ],
             'references' => [
-                'id' => $converter->convert($request->ref_id ?? '')->getContent(),
-                'en' => $converter->convert($request->ref_en ?? '')->getContent()
+                'id' => $this->normalizeContent($request->ref_id, $converter),
+                'en' => $this->normalizeContent($request->ref_en, $converter),
             ],
         ];
 
@@ -172,5 +172,38 @@ class ScientificArticleController extends Controller
         // Load authors agar di view bisa memanggil $article->authors
         $article->load('authors');
         return view('omc.publikasi.ilmiah.show', compact('article'));
+    }
+
+    /**
+     * Unggah gambar inline untuk Rich Text Editor kajian ilmiah.
+     */
+    public function uploadImage(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,webp,gif|max:4096',
+        ]);
+
+        $path = $request->file('image')->store('omc/scientific/inline-images', 'public');
+
+        return response()->json([
+            'url' => asset('storage/' . $path),
+        ]);
+    }
+
+    /**
+     * Pertahankan HTML dari Rich Text Editor / Word copy-paste, atau konversi Markdown jika teks polos.
+     */
+    private function normalizeContent(?string $raw, CommonMarkConverter $converter): string
+    {
+        $text = trim((string) $raw);
+        if ($text === '') {
+            return '';
+        }
+
+        if ($text !== strip_tags($text)) {
+            return preg_replace('/<(script|iframe|object|embed)\b[^>]*>.*?<\/\1>/is', '', $text) ?? $text;
+        }
+
+        return $converter->convert($text)->getContent();
     }
 }

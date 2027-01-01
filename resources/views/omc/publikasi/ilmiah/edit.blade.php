@@ -98,10 +98,10 @@
                     <label class="text-[10px] font-black uppercase tracking-widest text-[#052c24] mb-4 block">{{ $label }}</label>
 
                     <div x-show="lang === 'id'">
-                        <textarea name="{{ $key }}_id" rows="6" class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]">{{ $article->{$dbKey}['id'] ?? '' }}</textarea>
+                        <textarea name="{{ $key }}_id" rows="6" class="yota-word-editor w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]">{!! $article->{$dbKey}['id'] ?? '' !!}</textarea>
                     </div>
                     <div x-show="lang === 'en'">
-                        <textarea name="{{ $key }}_en" rows="6" class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]">{{ $article->{$dbKey}['en'] ?? '' }}</textarea>
+                        <textarea name="{{ $key }}_en" rows="6" class="yota-word-editor w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#BEF264]">{!! $article->{$dbKey}['en'] ?? '' !!}</textarea>
                     </div>
                 </div>
                 @endforeach
@@ -116,4 +116,5 @@
         </form>
     </div>
 </div>
+@include('omc.publikasi.ilmiah._editor-scripts')
 @endsection
