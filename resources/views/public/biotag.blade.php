@@ -1039,7 +1039,7 @@ function biotagExperience() {
                    class="px-5 py-3.5 rounded-xl border border-white/30 text-white text-xs font-bold hover:bg-white/10 transition">
                     Become a Tree Guardian
                 </a>
-                <a href="{{ route('public.partners') }}"
+                <a href="{{ route('public.partners.index') }}"
                    class="px-5 py-3.5 rounded-xl border border-white/30 text-white text-xs font-bold hover:bg-white/10 transition">
                     Partner With Us
                 </a>
