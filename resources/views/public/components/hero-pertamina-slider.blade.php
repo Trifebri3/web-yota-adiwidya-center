@@ -142,7 +142,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-[#071E11]/90 via-transparent to-[#071E11]/30"></div>
 
                 {{-- Content --}}
-                <div class="relative h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col justify-center pt-10 pb-24 sm:py-20 z-20">
+                <div class="relative h-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col justify-start pt-8 pb-48 sm:justify-center sm:py-24 z-20">
                     <div class="max-w-3xl">
                         {{-- Eyebrow with YOTA Lime Accent Bar --}}
                         <div class="inline-flex items-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-5">
@@ -179,21 +179,33 @@
 
         {{-- Bottom Bar: Slide Controls + Official UN SDGs Alignment Strip --}}
         <div class="absolute bottom-4 sm:bottom-8 left-0 right-0 z-30">
-            <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-2" x-show="slides.length > 1">
-                    <template x-for="(slide, idx) in slides" :key="slide.id">
-                        <button type="button"
-                                @click="goToSlide(idx)"
-                                :aria-label="'Slide ' + (idx + 1)"
-                                class="h-1.5 rounded-full transition-all duration-300"
-                                :class="active === idx ? 'w-10 bg-[#BEF264]' : 'w-3 bg-white/35 hover:bg-white/60'">
+            <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center justify-between sm:justify-start gap-3">
+                    <div class="flex items-center gap-2" x-show="slides.length > 1">
+                        <template x-for="(slide, idx) in slides" :key="slide.id">
+                            <button type="button"
+                                    @click="goToSlide(idx)"
+                                    :aria-label="'Slide ' + (idx + 1)"
+                                    class="h-1.5 rounded-full transition-all duration-300"
+                                    :class="active === idx ? 'w-10 bg-[#BEF264]' : 'w-3 bg-white/35 hover:bg-white/60'">
+                            </button>
+                        </template>
+                    </div>
+                    <div class="flex sm:hidden items-center gap-2" x-show="slides.length > 1">
+                        <button type="button" @click="prevSlide()" aria-label="Slide sebelumnya"
+                                class="w-9 h-9 rounded-full border border-white/25 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                         </button>
-                    </template>
+                        <button type="button" @click="nextSlide()" aria-label="Slide berikutnya"
+                                class="w-9 h-9 rounded-full border border-white/25 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 ml-auto">
+                <div class="flex items-center justify-between sm:justify-end gap-2.5 sm:gap-3">
                     {{-- SDGs Relevant to YOTA Vision & 6 Pillars (Tampil di Mobile & Desktop) --}}
-                    <div class="flex items-center gap-1.5 sm:gap-2 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 px-2.5 sm:px-3 py-1.5 sm:py-2">
+                    <div class="flex items-center gap-1.5 sm:gap-2 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 px-2.5 sm:px-3 py-1.5 sm:py-2 overflow-x-auto">
                         <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.12em] text-white/85 pr-0.5 whitespace-nowrap">UN SDGs</span>
                         @foreach([
                             ['num' => 4,  'title' => 'SDG 4: Quality Education'],
@@ -213,7 +225,7 @@
                         @endforeach
                     </div>
 
-                    <div class="flex items-center gap-2" x-show="slides.length > 1">
+                    <div class="hidden sm:flex items-center gap-2" x-show="slides.length > 1">
                         <button type="button" @click="prevSlide()" aria-label="Slide sebelumnya"
                                 class="w-10 h-10 rounded-full border border-white/25 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
