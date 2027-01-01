@@ -115,11 +115,12 @@ public static function getGlobalStatistics()
 
 public static function getImpactTrends()
 {
-    // Mengambil data 6 bulan terakhir untuk grafik
+    // Mengambil data 6 bulan terakhir untuk grafik (kompatibel dengan MySQL ONLY_FULL_GROUP_BY)
     return self::where('is_verified', true)
-        ->selectRaw('MONTHNAME(published_at) as month, COUNT(*) as total_reports')
+        ->whereNotNull('published_at')
+        ->selectRaw('MONTHNAME(published_at) as month, MIN(published_at) as first_published_at, COUNT(*) as total_reports')
         ->groupBy('month')
-        ->orderBy('published_at', 'ASC')
+        ->orderBy('first_published_at', 'ASC')
         ->get();
 }
 }
