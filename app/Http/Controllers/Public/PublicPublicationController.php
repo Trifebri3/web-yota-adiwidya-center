@@ -46,7 +46,9 @@ class PublicPublicationController extends Controller
                 $query->orderBy('shares', 'desc');
                 break;
             default:
-                $query->latest('published_at');
+                $query->orderByDesc('published_at')
+                    ->orderByDesc('created_at')
+                    ->orderByDesc('id');
                 break;
         }
 
