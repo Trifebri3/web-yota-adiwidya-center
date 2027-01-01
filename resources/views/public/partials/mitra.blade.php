@@ -23,8 +23,8 @@
         </a>
     </div>
 
-    {{-- Jumlah Mitra per Kategori --}}
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-6 flex flex-wrap items-center gap-2">
+    {{-- Jumlah Mitra per Kategori (Tampil di Tablet/Desktop, hemat ruang di HP) --}}
+    <div class="hidden md:flex max-w-7xl mx-auto px-6 lg:px-8 mb-6 flex-wrap items-center gap-2">
         @foreach($roleDefinitions as $roleKey => $meta)
             @php $roleCount = $allPartnerItems->where('role_key', $roleKey)->count(); @endphp
             @if($roleCount > 0)
