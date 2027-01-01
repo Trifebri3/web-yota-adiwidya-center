@@ -22,15 +22,11 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <a href="{{ route('public.digiservice') }}" class="px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs font-bold transition">
-                        DigiService
-                    </a>
-                    <a href="{{ route('public.ruma') }}" class="px-4 py-2 rounded-full bg-white/10 text-white hover:bg-white/20 text-xs font-bold transition">
-                        RUMA
-                    </a>
-                    <a href="{{ route('public.biotag') }}" class="px-4 py-2 rounded-full bg-[#BEF264] text-[#052c24] text-xs font-black shadow-sm">
-                        BioTag
-                    </a>
+                    @foreach([13, 15, 11, 17] as $sdgNum)
+                        <a href="{{ url('/sdgs') }}" title="SDG {{ $sdgNum }}" class="rounded-xl bg-white/10 p-1 border border-white/15 hover:scale-105 hover:border-[#BEF264] transition">
+                            <img src="{{ asset('image/sdgs/sdg-' . $sdgNum . '.png') }}" alt="SDG {{ $sdgNum }}" class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg object-contain">
+                        </a>
+                    @endforeach
                 </div>
             </div>
 
