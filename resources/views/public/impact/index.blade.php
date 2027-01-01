@@ -90,6 +90,105 @@
                 </div>
             </div>
         </div>
+        {{-- 2B. KONTRIBUSI TERHADAP UN SUSTAINABLE DEVELOPMENT GOALS (SDGs) --}}
+        @php
+            $activeSdg = (int) request()->query('sdg', 0);
+            $sdgAlignments = [
+                [
+                    'num' => 4,
+                    'color' => '#C5192D',
+                    'name' => 'Quality Education',
+                    'name_id' => 'Pendidikan Berkualitas',
+                    'pillar' => '01 · Youth Development & 06 · Knowledge, Publication & Advocacy',
+                    'desc' => 'Meningkatkan literasi anak & pemuda melalui buku edukatif, boardgame SAVIORA, pelatihan STEM, dan kelas gratis di YOTA EDU.',
+                    'programs' => 'YOTA EDU, Buku Generasi Resilience, Literasi Sekolah',
+                ],
+                [
+                    'num' => 9,
+                    'color' => '#FD6925',
+                    'name' => 'Industry, Innovation & Infrastructure',
+                    'name_id' => 'Inovasi & Teknologi Tepat Guna',
+                    'pillar' => '04 · Innovation & Research',
+                    'desc' => 'Mengembangkan riset terapan dan teknologi tepat guna berbasis AIoT, robotika edukatif, serta perangkat pemantau lingkungan.',
+                    'programs' => 'Smart Farming AIoT, Robotika Edukasi, Riset Terapan',
+                ],
+                [
+                    'num' => 11,
+                    'color' => '#FD9D24',
+                    'name' => 'Sustainable Cities & Communities',
+                    'name_id' => 'Komunitas & Desa Tangguh',
+                    'pillar' => '05 · Disaster Resilience & 02 · Community Empowerment',
+                    'desc' => 'Membangun kesiapsiagaan bencana ramah anak & keluarga, fasilitas pengelolaan sampah tingkat desa, serta ketangguhan komunitas lokal.',
+                    'programs' => 'YOTA Siaga Bencana Anak, Pengabdian & Fasilitas Desa',
+                ],
+                [
+                    'num' => 13,
+                    'color' => '#3F7E44',
+                    'name' => 'Climate Action',
+                    'name_id' => 'Penanganan Perubahan Iklim',
+                    'pillar' => '03 · Environmental Conservation',
+                    'desc' => 'Aksi nyata mitigasi perubahan iklim melalui penghijauan kawasan sumber mata air, edukasi ekologi, dan pemantauan jejak karbon.',
+                    'programs' => 'Konservasi Mata Air, Green Action Quest, Pemantauan Iklim',
+                ],
+                [
+                    'num' => 15,
+                    'color' => '#56C02B',
+                    'name' => 'Life on Land',
+                    'name_id' => 'Ekosistem Daratan',
+                    'pillar' => '03 · Environmental Conservation',
+                    'desc' => 'Pemulihan keanekaragaman hayati, rehabilitasi lahan kritis, dan penguatan ekonomi hijau berbasis pertanian regeneratif.',
+                    'programs' => 'Penanaman Pohon Berkelanjutan, Pertanian Regeneratif',
+                ],
+                [
+                    'num' => 17,
+                    'color' => '#19486A',
+                    'name' => 'Partnerships for the Goals',
+                    'name_id' => 'Kemitraan untuk Tujuan',
+                    'pillar' => '02 · Community Empowerment & 06 · Knowledge, Publication & Advocacy',
+                    'desc' => 'Menghubungkan relawan muda, sekolah, komunitas desa, akademisi, dan mitra strategis melalui ekosistem terbuka SIYOTA.',
+                    'programs' => 'YOTA HUB, Kolaborasi Mitra & Advokasi Kebijakan',
+                ],
+            ];
+        @endphp
+        <section id="sdgs" class="mb-28 scroll-mt-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.35em] text-lime-600 mb-2">Global Framework Alignment</p>
+                    <h2 class="text-3xl md:text-4xl font-black text-[#052c24] tracking-tight">
+                        Kontribusi terhadap UN SDGs
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-2 max-w-2xl">
+                        Setiap program dalam 6 Pilar YOTA dipetakan langsung ke Tujuan Pembangunan Berkelanjutan (SDGs) untuk memastikan dampak sosial dan ekologis yang terukur.
+                    </p>
+                </div>
+                <a href="{{ route('public.impact-areas.index') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#052c24] text-[#BEF264] text-xs font-bold hover:bg-[#0D381E] transition self-start">
+                    Lihat 6 Pilar Program ↗
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($sdgAlignments as $sdg)
+                <article class="rounded-[2rem] bg-white border p-7 transition-all duration-300 shadow-sm hover:shadow-xl {{ $activeSdg === $sdg['num'] ? 'border-[#052c24] ring-2 ring-lime-400 shadow-lg' : 'border-slate-100' }}">
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div style="background-color: {{ $sdg['color'] }};" class="w-14 h-14 rounded-2xl flex flex-col items-center justify-center text-white font-black shadow-md shrink-0">
+                            <span class="text-[9px] uppercase tracking-wider opacity-90">SDG</span>
+                            <span class="text-xl leading-none">{{ $sdg['num'] }}</span>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full text-right">
+                            {{ $sdg['pillar'] }}
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-black text-[#052c24] leading-snug">{{ $sdg['name'] }}</h3>
+                    <p class="text-xs font-bold text-lime-700 mt-0.5 mb-3">{{ $sdg['name_id'] }}</p>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">{{ $sdg['desc'] }}</p>
+                    <div class="pt-3 border-t border-slate-100 text-[11px] font-semibold text-[#052c24]">
+                        Fokus Aksi: <span class="text-slate-500 font-medium">{{ $sdg['programs'] }}</span>
+                    </div>
+                </article>
+                @endforeach
+            </div>
+        </section>
+
         {{-- 3. THE REPOSITORY: DOCUMENT GALLERY --}}
         <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <h3 class="text-3xl font-black text-[#052c24] uppercase tracking-tighter">

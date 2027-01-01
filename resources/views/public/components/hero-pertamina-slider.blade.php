@@ -177,21 +177,43 @@
             </div>
         </template>
 
-        {{-- Minimal Slide Controls (Only when > 1 slide) --}}
-        <template x-if="slides.length > 1">
-            <div class="absolute bottom-4 sm:bottom-8 left-0 right-0 z-30">
-                <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <template x-for="(slide, idx) in slides" :key="slide.id">
-                            <button type="button"
-                                    @click="goToSlide(idx)"
-                                    :aria-label="'Slide ' + (idx + 1)"
-                                    class="h-1.5 rounded-full transition-all duration-300"
-                                    :class="active === idx ? 'w-10 bg-[#BEF264]' : 'w-3 bg-white/35 hover:bg-white/60'">
-                            </button>
-                        </template>
+        {{-- Bottom Bar: Slide Controls + Official UN SDGs Alignment Strip --}}
+        <div class="absolute bottom-4 sm:bottom-8 left-0 right-0 z-30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-2" x-show="slides.length > 1">
+                    <template x-for="(slide, idx) in slides" :key="slide.id">
+                        <button type="button"
+                                @click="goToSlide(idx)"
+                                :aria-label="'Slide ' + (idx + 1)"
+                                class="h-1.5 rounded-full transition-all duration-300"
+                                :class="active === idx ? 'w-10 bg-[#BEF264]' : 'w-3 bg-white/35 hover:bg-white/60'">
+                        </button>
+                    </template>
+                </div>
+
+                <div class="flex items-center gap-3 ml-auto">
+                    {{-- SDGs Relevant to YOTA Vision & 6 Pillars --}}
+                    <div class="hidden sm:flex items-center gap-2 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 px-3 py-2">
+                        <span class="text-[9px] font-bold uppercase tracking-[0.14em] text-white/80 pr-1">UN SDGs</span>
+                        @foreach([
+                            ['num' => 4,  'title' => 'SDG 4: Quality Education', 'bg' => '#C5192D'],
+                            ['num' => 9,  'title' => 'SDG 9: Innovation & Infrastructure', 'bg' => '#FD6925'],
+                            ['num' => 11, 'title' => 'SDG 11: Sustainable Communities & Disaster Resilience', 'bg' => '#FD9D24'],
+                            ['num' => 13, 'title' => 'SDG 13: Climate Action', 'bg' => '#3F7E44'],
+                            ['num' => 15, 'title' => 'SDG 15: Life on Land', 'bg' => '#56C02B'],
+                            ['num' => 17, 'title' => 'SDG 17: Partnerships for the Goals', 'bg' => '#19486A'],
+                        ] as $sdg)
+                            <a href="{{ route('public.impact.index', ['sdg' => $sdg['num']]) }}#sdgs"
+                               title="{{ $sdg['title'] }} — Klik untuk detail di halaman Impact"
+                               style="background-color: {{ $sdg['bg'] }};"
+                               class="w-8 h-8 rounded-lg flex flex-col items-center justify-center text-white font-black text-[11px] leading-none shadow-sm ring-1 ring-white/25 hover:scale-110 hover:ring-white transition-transform">
+                                <span class="text-[7px] font-bold opacity-85">SDG</span>
+                                <span>{{ $sdg['num'] }}</span>
+                            </a>
+                        @endforeach
                     </div>
-                    <div class="flex items-center gap-2">
+
+                    <div class="flex items-center gap-2" x-show="slides.length > 1">
                         <button type="button" @click="prevSlide()" aria-label="Slide sebelumnya"
                                 class="w-10 h-10 rounded-full border border-white/25 hover:border-white hover:bg-white/10 flex items-center justify-center text-white transition-all">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
@@ -203,7 +225,7 @@
                     </div>
                 </div>
             </div>
-        </template>
+        </div>
 
     </div>
 </section>
