@@ -216,4 +216,33 @@ class HubPublicationSyncController extends Controller
 
         return response()->json(['data' => $items]);
     }
+
+    public function receiveAuthorComment(Request $request, int $hubSubmissionId): JsonResponse
+    {
+        $expectedKey = (string) env('ECOSYSTEM_SYNC_KEY', 'siyota-ecosystem-sync');
+        $providedKey = (string) $request->header('X-Ecosystem-Key', '');
+        abort_unless($expectedKey !== '' && hash_equals($expectedKey, $providedKey), 401, 'Unauthorized ecosystem key.');
+
+        $entry = $request->validate([
+            'sender' => 'required|string|max:160',
+            'role' => 'required|string|max:24',
+            'action' => 'required|string|max:32',
+            'message' => 'required|string|max:1500',
+            'at' => 'required|string|max:40',
+        ]);
+
+        foreach (Publication::where('source_platform', 'hub')->where('hub_submission_id', $hubSubmissionId)->get() as $pub) {
+            $logs = is_array($pub->revision_logs) ? $pub->revision_logs : [];
+            $logs[] = $entry;
+            $pub->update(['revision_logs' => $logs]);
+        }
+
+        foreach (ScientificArticle::where('source_platform', 'hub')->where('hub_submission_id', $hubSubmissionId)->get() as $sci) {
+            $logs = is_array($sci->revision_logs) ? $sci->revision_logs : [];
+            $logs[] = $entry;
+            $sci->update(['revision_logs' => $logs]);
+        }
+
+        return response()->json(['status' => 'appended']);
+    }
 }

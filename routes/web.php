@@ -315,6 +315,9 @@ Route::get('/api/ecosystem/hub-publications/status', [\App\Http\Controllers\Api\
 Route::post('/api/ecosystem/hub-publications', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'receiveSubmission'])
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('api.ecosystem.hub-publications');
+Route::post('/api/ecosystem/hub-publications/{hubSubmissionId}/comment', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'receiveAuthorComment'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->name('api.ecosystem.hub-publications.comment');
 Route::delete('/api/ecosystem/hub-publications/{hubSubmissionId}', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'deleteSubmission'])
     ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
     ->name('api.ecosystem.hub-publications.destroy');
