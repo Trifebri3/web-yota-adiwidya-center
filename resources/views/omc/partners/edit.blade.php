@@ -77,10 +77,19 @@
             {{-- Category & Sorting --}}
             <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
                 <div>
-                    <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Partner Type</label>
+                    <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Peran / Kategori Mitra</label>
                     <select name="type" required class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm font-black text-[#052c24] focus:ring-2 focus:ring-lime-500 transition-all">
-                        @foreach(['Government', 'NGO', 'Corporate', 'Community'] as $type)
-                            <option value="{{ $type }}" {{ old('type', $partner->type) == $type ? 'selected' : '' }}>{{ $type }}</option>
+                        @foreach([
+                            'Funding' => 'Mitra Pendanaan & Sponsor (Pemberi Dana)',
+                            'Collaboration' => 'Mitra Kolaborasi Program',
+                            'Support' => 'Mitra Pendukung & Teknis (Support)',
+                            'Government' => 'Pemerintah & Instansi',
+                            'Academic' => 'Universitas & Lembaga Riset',
+                            'Community' => 'Komunitas & Organisasi Pemuda',
+                            'NGO' => 'NGO / Yayasan',
+                            'Corporate' => 'Corporate / Swasta',
+                        ] as $val => $label)
+                            <option value="{{ $val }}" {{ old('type', $partner->type) == $val ? 'selected' : '' }}>{{ $label }}</option>
                         @endforeach
                     </select>
                 </div>

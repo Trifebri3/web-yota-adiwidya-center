@@ -70,12 +70,16 @@
             {{-- Category & Sorting --}}
             <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
                 <div>
-                    <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Partner Type</label>
+                    <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Peran / Kategori Mitra</label>
                     <select name="type" required class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm font-black text-[#052c24] focus:ring-2 focus:ring-lime-500 transition-all">
-                        <option value="Government">Government</option>
-                        <option value="NGO">NGO / Foundation</option>
-                        <option value="Corporate">Corporate / Private</option>
-                        <option value="Community">Community</option>
+                        <option value="Funding">Mitra Pendanaan &amp; Sponsor (Pemberi Dana)</option>
+                        <option value="Collaboration">Mitra Kolaborasi Program</option>
+                        <option value="Support">Mitra Pendukung &amp; Teknis (Support)</option>
+                        <option value="Government">Pemerintah &amp; Instansi</option>
+                        <option value="Academic">Universitas &amp; Lembaga Riset</option>
+                        <option value="Community">Komunitas &amp; Organisasi Pemuda</option>
+                        <option value="NGO">NGO / Yayasan</option>
+                        <option value="Corporate">Corporate / Swasta</option>
                     </select>
                 </div>
                 <div>
