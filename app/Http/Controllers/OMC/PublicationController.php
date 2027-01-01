@@ -7,6 +7,7 @@ use App\Models\Publication;
 use App\Http\Requests\OMC\StorePublicationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\App;
 use League\CommonMark\CommonMarkConverter;
@@ -153,5 +154,93 @@ class PublicationController extends Controller
             'publication' => $publication,
             'locale'      => App::getLocale(),
         ]);
+    }
+
+    /**
+     * Antrean Review & Revisi Kiriman Konten dari YOTA HUB.
+     */
+    public function reviewHub()
+    {
+        $submissions = Publication::where('source_platform', 'hub')
+            ->orderByRaw("FIELD(status, 'pending_review', 'needs_revision', 'approved', 'rejected')")
+            ->latest('updated_at')
+            ->paginate(15);
+
+        return view('omc.publikasi.publikasiberita.review-hub', compact('submissions'));
+    }
+
+    public function approveHub(Request $request, Publication $publication)
+    {
+        $notes = $request->input('reviewer_notes');
+
+        $publication->update([
+            'status' => 'approved',
+            'is_verified' => true,
+            'published_at' => now(),
+            'reviewer_notes' => $notes,
+        ]);
+
+        $this->notifyHubStatus($publication, 'approved', $notes);
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Konten dari YOTA HUB disetujui dan langsung tayang di SIYOTA.OR.ID.');
+    }
+
+    public function requestRevisionHub(Request $request, Publication $publication)
+    {
+        $request->validate([
+            'reviewer_notes' => 'required|string|max:2000',
+        ]);
+
+        $publication->update([
+            'status' => 'needs_revision',
+            'is_verified' => false,
+            'reviewer_notes' => $request->reviewer_notes,
+        ]);
+
+        $this->notifyHubStatus($publication, 'needs_revision', $request->reviewer_notes);
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Catatan revisi dikirim ke penulis di YOTA HUB.');
+    }
+
+    public function rejectHub(Request $request, Publication $publication)
+    {
+        $notes = $request->input('reviewer_notes', 'Konten belum memenuhi standar publikasi YOTA.');
+
+        $publication->update([
+            'status' => 'rejected',
+            'is_verified' => false,
+            'reviewer_notes' => $notes,
+        ]);
+
+        $this->notifyHubStatus($publication, 'rejected', $notes);
+
+        return redirect()->route('omc.review-hub')
+            ->with('success', 'Kiriman ditandai ditolak dan status disinkronkan ke YOTA HUB.');
+    }
+
+    private function notifyHubStatus(Publication $publication, string $status, ?string $notes = null): void
+    {
+        if (! $publication->hub_submission_id) {
+            return;
+        }
+
+        $hubUrl = rtrim((string) env('YOTA_HUB_URL', 'https://hub.siyota.or.id'), '/');
+        $syncKey = (string) env('ECOSYSTEM_SYNC_KEY', 'siyota-ecosystem-sync');
+
+        try {
+            Http::timeout(8)
+                ->withHeaders(['X-Ecosystem-Key' => $syncKey])
+                ->post("{$hubUrl}/api/ecosystem/publication-status", [
+                    'hub_submission_id' => $publication->hub_submission_id,
+                    'status' => $status,
+                    'reviewer_notes' => $notes,
+                    'reviewed_by' => auth()->user()?->name ?? 'Admin OMC',
+                    'public_slug' => $publication->slug,
+                    'public_url' => $status === 'approved' ? route('public.publications.show', $publication->slug) : null,
+                ]);
+        } catch (\Throwable) {
+        }
     }
 }

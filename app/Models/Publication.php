@@ -7,14 +7,21 @@ use Illuminate\Support\Facades\App;
 
 class Publication extends Model
 {
-    protected $fillable = ['slug', 'type', 'title', 'content', 'description', 'banner', 'pdf_file', 'author', 'published_at', 'is_verified', 'views', 'shares', 'comments_count'];
+    protected $fillable = [
+        'slug', 'type', 'title', 'content', 'description', 'banner', 'pdf_file',
+        'author', 'published_at', 'is_verified', 'is_official', 'source_platform',
+        'hub_submission_id', 'status', 'reviewer_notes', 'co_authors', 'hub_source_ref',
+        'views', 'shares', 'comments_count',
+    ];
 
     protected $casts = [
         'title' => 'array',
         'content' => 'array',
         'description' => 'array',
-        'published_at' => 'datetime'
-
+        'co_authors' => 'array',
+        'is_official' => 'boolean',
+        'is_verified' => 'boolean',
+        'published_at' => 'datetime',
     ];
 
     // Fungsi Otomatis Ambil Bahasa Sesuai Locale Website

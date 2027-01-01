@@ -310,10 +310,18 @@ Route::middleware(['auth', 'verified', 'role:omc']) // Pastikan user login & mem
 
 use App\Http\Controllers\OMC\PublicationController;
 
+Route::post('/api/ecosystem/hub-publications', [\App\Http\Controllers\Api\HubPublicationSyncController::class, 'receiveSubmission'])
+    ->withoutMiddleware([\Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class, \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class])
+    ->name('api.ecosystem.hub-publications');
+
 // Grouping untuk Admin OMC
 Route::middleware(['auth', 'verified'])->prefix('admin/omc')->name('omc.')->group(function () {
     // Dashboard & List Berita
     Route::get('/', [PublicationController::class, 'index'])->name('index');
+    Route::get('/review-hub', [PublicationController::class, 'reviewHub'])->name('review-hub');
+    Route::post('/review-hub/{publication}/approve', [PublicationController::class, 'approveHub'])->name('review-hub.approve');
+    Route::post('/review-hub/{publication}/revision', [PublicationController::class, 'requestRevisionHub'])->name('review-hub.revision');
+    Route::post('/review-hub/{publication}/reject', [PublicationController::class, 'rejectHub'])->name('review-hub.reject');
 
     // SMART UNIVERSAL CONTENT PUBLISHER & AI WORKFLOW
     Route::get('/publish', [\App\Http\Controllers\OMC\QuickPublishController::class, 'index'])->name('quick_publish.index');

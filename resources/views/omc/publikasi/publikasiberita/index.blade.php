@@ -20,6 +20,10 @@
                         class="bg-white border-none rounded-2xl px-6 py-4 text-xs font-bold shadow-sm focus:ring-2 focus:ring-[#BEF264] w-64 transition-all">
                 </form>
 
+                <a href="{{ route('omc.review-hub') }}" class="bg-amber-50 border border-amber-200 text-amber-900 px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-amber-100 transition-all flex items-center gap-2">
+                    <span>Review Kiriman HUB</span>
+                </a>
+
                 <a href="{{ route('omc.create') }}" class="bg-[#052c24] text-[#BEF264] px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest hover:shadow-2xl hover:scale-105 transition-all shadow-xl shadow-[#052c24]/20 flex items-center gap-3">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
                     Publikasi Baru

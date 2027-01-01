@@ -115,6 +115,11 @@
                 <span class="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black uppercase tracking-wider font-mono">
                     {{ str_replace('_', ' ', $publication->type) }}
                 </span>
+                @if($publication->is_official === false)
+                    <span class="px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-black uppercase tracking-wider">
+                        Bukan Official · Kontribusi Komunitas
+                    </span>
+                @endif
                 <span class="text-slate-300">•</span>
                 <time datetime="{{ $publishedIso }}" class="text-xs text-slate-500 font-bold">
                     {{ optional($publication->published_at)->translatedFormat('l, d F Y') ?? date('d M Y') }}
@@ -140,9 +145,19 @@
                     <div>
                         <div class="text-xs font-black text-[#052c24] uppercase tracking-tight">
                             {{ $publication->author ?? 'Tim Redaksi YOTA' }}
+                            @if(!empty($publication->co_authors))
+                                <span class="text-slate-500 font-semibold normal-case"> · Kolaborator: {{ implode(', ', $publication->co_authors) }}</span>
+                            @endif
                         </div>
                         <div class="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
-                            Rilis Resmi Yayasan Yota Wujudkan Asa
+                            @if($publication->is_official === false)
+                                Kontribusi Anggota YOTA HUB (Non-Official · Telah Direview OMC)
+                            @else
+                                Rilis Resmi Yayasan Yota Wujudkan Asa
+                            @endif
+                            @if(!empty($publication->hub_source_ref))
+                                · {{ $publication->hub_source_ref }}
+                            @endif
                         </div>
                     </div>
                 </div>
