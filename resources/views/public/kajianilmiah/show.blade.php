@@ -14,7 +14,7 @@
 {{-- Load Serif Font untuk Nuansa Akademik --}}
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
 
-<div class="bg-white min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ lang: 'id', citeTab: 'apa', citeCopied: false, copyCitation(txt) { navigator.clipboard.writeText(txt); this.citeCopied = true; setTimeout(() => this.citeCopied = false, 2000); } }">
+<div class="bg-white min-h-screen font-['Plus_Jakarta_Sans']" x-data="{ lang: 'id', citeTab: 'apa', citeCopied: false, showDownloadModal: false, protectToast: false, copyCitation(txt) { navigator.clipboard.writeText(txt); this.citeCopied = true; setTimeout(() => this.citeCopied = false, 2000); }, triggerProtectToast() { this.protectToast = true; setTimeout(() => this.protectToast = false, 2800); } }" @yota-protect-toast.window="triggerProtectToast()">
     {{-- Reading Progress Bar --}}
     <div class="fixed top-0 left-0 w-full h-1 bg-slate-100 z-[100]">
         <div class="h-full bg-[#BEF264] transition-all duration-150" id="reading-progress" style="width: 0%"></div>
@@ -29,7 +29,11 @@
                     {{ __('scientific_show.back') }}
                 </a>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" @click="showDownloadModal = true" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#BEF264] text-[#052c24] text-[11px] font-black hover:bg-lime-400 transition shadow-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Download PDF (IEEE)</span>
+                    </button>
                     <a href="#yota-share-kit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#052c24] text-white text-[11px] font-bold hover:bg-emerald-800 transition shadow-xs">
                         <span>Bagikan Story / Feed</span>
                     </a>
@@ -111,16 +115,17 @@
                         </nav>
                     </div>
 
-                    @if($article->pdf_version)
-                    <div class="pt-10 border-t border-slate-100">
-                        <a href="{{ asset('storage/' . $article->pdf_version) }}" target="_blank" class="flex items-center justify-between bg-[#052c24] p-5 rounded-2xl group hover:shadow-xl hover:shadow-[#052c24]/25 transition-all">
-                            <span class="text-white font-black text-[10px] uppercase tracking-[0.15em]">{{ __('scientific_show.full_access') }}</span>
+                    <div class="pt-8 border-t border-slate-100 space-y-3">
+                        <button type="button" @click="showDownloadModal = true" class="w-full flex items-center justify-between bg-[#052c24] p-4 rounded-2xl group hover:shadow-xl hover:shadow-[#052c24]/25 transition-all">
+                            <span class="text-white font-black text-[10px] uppercase tracking-[0.12em]">Download PDF (IEEE)</span>
                             <div class="bg-[#BEF264] p-2 rounded-lg text-[#052c24]">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                             </div>
-                        </a>
+                        </button>
+                        <p class="text-[10px] text-slate-500 leading-relaxed">
+                            Naskah dilindungi hak cipta (anti-copy). Unduh versi PDF standar ilmiah IEEE dengan memasukkan email Anda.
+                        </p>
                     </div>
-                    @endif
 
                     {{-- Academic Citation Box (APA / BibTeX) --}}
                     @php
@@ -149,8 +154,8 @@
                 </div>
             </aside>
 
-            {{-- Main Content Body --}}
-            <div class="lg:col-span-9 max-w-3xl">
+            {{-- Main Content Body (Dilindungi & Anti-Copy) --}}
+            <div id="protected-scientific-article" class="lg:col-span-9 max-w-3xl protected-scientific-content select-none" oncontextmenu="return false;" ondragstart="return false;">
                 @php
                     $sections = [
                         'abstract' => 'abstract',
@@ -202,6 +207,69 @@
             </div>
         </div>
     </main>
+
+    {{-- Toast Peringatan Anti-Copy --}}
+    <div x-show="protectToast" x-cloak x-transition
+         class="fixed bottom-6 right-6 z-[120] max-w-sm rounded-2xl bg-[#052c24] text-white px-5 py-4 shadow-2xl border border-[#BEF264]/40 flex items-start gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#BEF264] mt-1.5 shrink-0"></span>
+        <div>
+            <p class="text-xs font-extrabold text-[#BEF264]">Naskah Dilindungi (Secret Archive)</p>
+            <p class="text-[11px] text-slate-200 mt-0.5 leading-relaxed">
+                Penyalinan teks dinonaktifkan. Gunakan tombol <strong>Download PDF (IEEE)</strong> atau <strong>Salin Sitasi</strong>.
+            </p>
+        </div>
+    </div>
+
+    {{-- Modal Input Email sebelum Download PDF Standar IEEE --}}
+    <div x-show="showDownloadModal" x-cloak x-transition.opacity
+         class="fixed inset-0 z-[130] bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+         @keydown.escape.window="showDownloadModal = false">
+        <div class="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl border border-slate-200" @click.outside="showDownloadModal = false">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#BEF264] text-[#052c24] text-[10px] font-black uppercase tracking-wider mb-2">
+                        IEEE Scientific Standard
+                    </span>
+                    <h3 class="text-lg font-black text-[#052c24]">Unduh Naskah PDF (IEEE)</h3>
+                    <p class="text-xs text-slate-500 mt-1">Masukkan email Anda untuk mencatat akses arsip ilmiah dan mengunduh PDF format dua kolom standar IEEE.</p>
+                </div>
+                <button type="button" @click="showDownloadModal = false" class="text-slate-400 hover:text-slate-700 font-bold text-lg leading-none">×</button>
+            </div>
+
+            <form action="{{ route('public.kajianilmiah.download-ieee', $article->slug) }}" method="POST" class="space-y-4" @submit="setTimeout(() => showDownloadModal = false, 800)">
+                @csrf
+                <input type="hidden" name="lang" :value="lang">
+
+                <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Alamat Email *</label>
+                    <input type="email" name="email" required placeholder="nama@institusi.ac.id"
+                           class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-[#052c24] focus:border-[#052c24] focus:ring-2 focus:ring-[#BEF264] outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Lengkap</label>
+                        <input type="text" name="name" placeholder="Opsional"
+                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-[#052c24] focus:border-[#052c24] focus:ring-2 focus:ring-[#BEF264] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Institusi / Kampus</label>
+                        <input type="text" name="institution" placeholder="Opsional"
+                               class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-[#052c24] focus:border-[#052c24] focus:ring-2 focus:ring-[#BEF264] outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" @click="showDownloadModal = false" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-black uppercase tracking-wider hover:bg-emerald-900 transition shadow-md">
+                        Unduh PDF IEEE
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -212,9 +280,72 @@
         let scrolled = (winScroll / height) * 100;
         document.getElementById("reading-progress").style.width = scrolled + "%";
     };
+
+    // Proteksi Naskah Ilmiah: Anti-Copy + Acak Clipboard jika dipaksa salin
+    (function () {
+        const protectedRoot = document.getElementById('protected-scientific-article');
+        if (!protectedRoot) return;
+
+        function scrambleText(input) {
+            const chars = input.split('');
+            const noise = '§∆ΩΨΦΣλμπ‡†※0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+            return chars.map((ch, idx) => (idx % 4 === 0 && ch.trim() !== '') ? noise[Math.floor(Math.random() * noise.length)] : ch).join('');
+        }
+
+        function selectionInProtectedArea() {
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0) return false;
+            const node = sel.anchorNode;
+            const focus = sel.focusNode;
+            return (node && protectedRoot.contains(node)) || (focus && protectedRoot.contains(focus));
+        }
+
+        document.addEventListener('copy', function (e) {
+            if (!selectionInProtectedArea()) return;
+            e.preventDefault();
+            const raw = (window.getSelection()?.toString() || 'SIYOTA PROTECTED ARCHIVE').slice(0, 800);
+            const garbled = '[SIYOTA PROTECTED SCIENTIFIC ARCHIVE — COPY SCRAMBLED]\n' + scrambleText(raw);
+            if (e.clipboardData) {
+                e.clipboardData.setData('text/plain', garbled);
+            }
+            window.dispatchEvent(new CustomEvent('yota-protect-toast'));
+        });
+
+        document.addEventListener('cut', function (e) {
+            if (!selectionInProtectedArea()) return;
+            e.preventDefault();
+            window.dispatchEvent(new CustomEvent('yota-protect-toast'));
+        });
+
+        document.addEventListener('keydown', function (e) {
+            const key = (e.key || '').toLowerCase();
+            if ((e.ctrlKey || e.metaKey) && ['c', 'x', 's', 'p', 'u'].includes(key)) {
+                if (key === 'c' || key === 'x') {
+                    if (!selectionInProtectedArea()) return;
+                }
+                e.preventDefault();
+                window.dispatchEvent(new CustomEvent('yota-protect-toast'));
+            }
+        });
+    })();
 </script>
 
 <style>
+    .protected-scientific-content,
+    .protected-scientific-content * {
+        -webkit-user-select: none !important;
+        -moz-user-select: none !important;
+        -ms-user-select: none !important;
+        user-select: none !important;
+        -webkit-touch-callout: none !important;
+    }
+    @media print {
+        .protected-scientific-content { display: none !important; }
+    }
     /* Styling Pembersihan Gaya Word & Jurnal Luxury */
     .scientific-body { font-family: 'Merriweather', serif; text-align: justify; }
     .scientific-body * { color: inherit !important; font-size: unset !important; }

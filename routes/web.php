@@ -79,6 +79,7 @@ use App\Http\Controllers\Public\PubKajianIlmiahController;
 Route::prefix('kajian-ilmiah')->name('public.kajianilmiah.')->group(function () {
     Route::get('/', [PubKajianIlmiahController::class, 'index'])->name('index');
     Route::get('/{slug}', [PubKajianIlmiahController::class, 'show'])->name('show');
+    Route::post('/{slug}/download-ieee', [PubKajianIlmiahController::class, 'downloadIeee'])->name('download-ieee');
 });
 
 Route::post('/publications/{publication:slug}/share', [PublicPublicationController::class, 'trackShare'])->name('public.publications.share');
