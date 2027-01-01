@@ -57,7 +57,17 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                         @foreach($groupItems as $partner)
-                            <article class="rounded-2xl bg-white border border-slate-200/80 p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition">
+                            <article class="rounded-2xl {{ $partner['card_border_cls'] ?? 'bg-white border border-slate-200/80' }} p-5 flex flex-col justify-between gap-4 shadow-xs hover:shadow-md transition">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold {{ $partner['badge_cls'] }}">
+                                        {{ $partner['role_label'] }}
+                                    </span>
+                                    @if(!empty($partner['tier_badge_cls']))
+                                        <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold {{ $partner['tier_badge_cls'] }}">
+                                            {{ $partner['tier_label'] }}
+                                        </span>
+                                    @endif
+                                </div>
                                 <div class="h-20 w-full flex items-center justify-center rounded-xl bg-[#F8FAF8] p-3">
                                     @php
                                         $initials = collect(preg_split('/\s+/', trim($partner['name'])))

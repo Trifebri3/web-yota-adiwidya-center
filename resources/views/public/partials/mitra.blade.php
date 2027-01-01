@@ -57,10 +57,18 @@
         <div class="flex shrink-0 yota-partner-track whitespace-nowrap items-stretch gap-5 pr-5">
             @foreach($partnerItems as $partner)
                 <a href="{{ route('public.partners.index', ['role' => $partner['role_key']]) }}"
-                   class="shrink-0 flex flex-col items-center justify-between w-44 h-28 px-4 py-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition-all duration-300">
-                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold {{ $partner['badge_cls'] }}">
-                        {{ $partner['role_label'] }}
-                    </span>
+                   class="shrink-0 flex flex-col items-center justify-between w-44 h-28 px-4 py-3 rounded-2xl {{ $partner['card_border_cls'] ?? 'bg-white border border-slate-200/80' }} shadow-xs hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center gap-1 max-w-full">
+                        @if(!empty($partner['tier_badge_cls']))
+                            <span class="px-1.5 py-0.5 rounded-full border text-[8px] font-extrabold {{ $partner['tier_badge_cls'] }}">
+                                {{ $partner['tier_label'] }}
+                            </span>
+                        @else
+                            <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold {{ $partner['badge_cls'] }}">
+                                {{ $partner['role_label'] }}
+                            </span>
+                        @endif
+                    </div>
                     <div class="flex-1 flex items-center justify-center w-full py-1">
                         <img src="{{ $partner['logo_url'] }}"
                              alt="{{ $partner['name'] }}"
@@ -76,10 +84,18 @@
         <div class="flex shrink-0 yota-partner-track whitespace-nowrap items-stretch gap-5 pr-5" aria-hidden="true">
             @foreach($partnerItems as $partner)
                 <a href="{{ route('public.partners.index', ['role' => $partner['role_key']]) }}"
-                   class="shrink-0 flex flex-col items-center justify-between w-44 h-28 px-4 py-3 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:border-[#144D29]/40 transition-all duration-300">
-                    <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold {{ $partner['badge_cls'] }}">
-                        {{ $partner['role_label'] }}
-                    </span>
+                   class="shrink-0 flex flex-col items-center justify-between w-44 h-28 px-4 py-3 rounded-2xl {{ $partner['card_border_cls'] ?? 'bg-white border border-slate-200/80' }} shadow-xs hover:shadow-md transition-all duration-300">
+                    <div class="flex items-center gap-1 max-w-full">
+                        @if(!empty($partner['tier_badge_cls']))
+                            <span class="px-1.5 py-0.5 rounded-full border text-[8px] font-extrabold {{ $partner['tier_badge_cls'] }}">
+                                {{ $partner['tier_label'] }}
+                            </span>
+                        @else
+                            <span class="px-2 py-0.5 rounded-full border text-[9px] font-bold {{ $partner['badge_cls'] }}">
+                                {{ $partner['role_label'] }}
+                            </span>
+                        @endif
+                    </div>
                     <div class="flex-1 flex items-center justify-center w-full py-1">
                         <img src="{{ $partner['logo_url'] }}"
                              alt="{{ $partner['name'] }}"

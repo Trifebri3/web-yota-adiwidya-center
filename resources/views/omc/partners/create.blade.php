@@ -88,6 +88,19 @@
                     <input type="number" name="order" value="1" class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm font-bold" placeholder="1">
                     <p class="text-[8px] text-slate-400 mt-2 italic font-medium">Urutan tampilan di website (Angka terkecil tampil pertama).</p>
                 </div>
+                <div>
+                    <label class="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Tier / Border Kartu</label>
+                    <select name="tier" class="w-full bg-slate-50 border-none rounded-2xl px-6 py-4 text-sm font-black text-[#052c24] focus:ring-2 focus:ring-lime-500 transition-all">
+                        <option value="standard">Mitra Reguler (Border Standar)</option>
+                        <option value="strategic">Mitra Strategis (Border Hijau &amp; Aksen)</option>
+                        <option value="major_donor">Donor Utama / Besar (Border Emas)</option>
+                    </select>
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-400">Pin di Posisi Teratas</label>
+                    <input type="hidden" name="is_pinned" value="0">
+                    <input type="checkbox" name="is_pinned" value="1" class="w-5 h-5 text-lime-500 rounded-md border-slate-200 focus:ring-lime-500">
+                </div>
             </div>
 
             {{-- Submit Action --}}

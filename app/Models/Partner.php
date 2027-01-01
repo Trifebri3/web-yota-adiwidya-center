@@ -10,11 +10,40 @@ use Illuminate\Support\Str;
 
 class Partner extends Model
 {
-    protected $fillable = ['name', 'logo', 'type', 'description', 'website_url', 'order', 'is_active'];
+    protected $fillable = ['name', 'logo', 'type', 'description', 'website_url', 'order', 'is_active', 'is_pinned', 'tier'];
 
     protected $casts = [
         'description' => 'array',
+        'is_active' => 'boolean',
+        'is_pinned' => 'boolean',
     ];
+
+    /**
+     * @return array<string, array<string, string>>
+     */
+    public static function tierDefinitions(): array
+    {
+        return [
+            'major_donor' => [
+                'id' => 'Donor Utama',
+                'en' => 'Major Donor',
+                'card_border' => 'border-2 border-amber-400 ring-2 ring-amber-200/60 bg-gradient-to-b from-amber-50/40 to-white',
+                'badge' => 'bg-amber-500 text-white border-amber-600',
+            ],
+            'strategic' => [
+                'id' => 'Mitra Strategis',
+                'en' => 'Strategic Partner',
+                'card_border' => 'border-2 border-[#144D29] ring-2 ring-[#BEF264]/50 bg-gradient-to-b from-emerald-50/30 to-white',
+                'badge' => 'bg-[#144D29] text-[#BEF264] border-[#144D29]',
+            ],
+            'standard' => [
+                'id' => 'Mitra Reguler',
+                'en' => 'Partner',
+                'card_border' => 'border border-slate-200/80 bg-white',
+                'badge' => '',
+            ],
+        ];
+    }
 
     public function getDesc($lang = null)
     {
@@ -91,18 +120,24 @@ class Partner extends Model
         $lang = app()->getLocale();
         $disk = Storage::disk('public');
         $roleMeta = self::roleDefinitions();
+        $tierMeta = self::tierDefinitions();
         $partnerItems = collect();
         $seenLogos = [];
         $seenNames = [];
 
         try {
-            $dbPartners = self::where('is_active', true)->orderBy('order', 'asc')->get();
+            $query = self::where('is_active', true);
+            if (\Illuminate\Support\Facades\Schema::hasColumn('partners', 'is_pinned')) {
+                $query->orderByDesc('is_pinned');
+            }
+            $dbPartners = $query->orderBy('order', 'asc')->orderBy('id', 'asc')->get();
             foreach ($dbPartners as $p) {
                 $nameKey = mb_strtolower(trim((string) $p->name));
-                if ($nameKey === '' || Str::contains($nameKey, 'mitra strategis yota 17') || isset($seenNames[$nameKey])) {
+                $canonicalKey = str_replace('naturflame', 'natureflame', $nameKey);
+                if ($canonicalKey === '' || Str::contains($canonicalKey, 'mitra strategis yota 17') || isset($seenNames[$canonicalKey])) {
                     continue;
                 }
-                $seenNames[$nameKey] = true;
+                $seenNames[$canonicalKey] = true;
 
                 $rawLogo = trim((string) $p->logo);
                 $logoUrl = null;
@@ -124,6 +159,7 @@ class Partner extends Model
                 }
 
                 $roleKey = self::mapRole($p->type);
+                $tierKey = array_key_exists((string) $p->tier, $tierMeta) ? (string) $p->tier : 'standard';
                 $partnerItems->push([
                     'name' => $p->name ?: 'Mitra YOTA',
                     'logo_url' => $logoUrl,
@@ -132,6 +168,11 @@ class Partner extends Model
                     'role_key' => $roleKey,
                     'role_label' => $roleMeta[$roleKey][$lang] ?? $roleMeta[$roleKey]['id'],
                     'badge_cls' => $roleMeta[$roleKey]['badge'],
+                    'is_pinned' => (bool) ($p->is_pinned ?? false),
+                    'tier' => $tierKey,
+                    'tier_label' => $tierMeta[$tierKey][$lang] ?? $tierMeta[$tierKey]['id'],
+                    'tier_badge_cls' => $tierMeta[$tierKey]['badge'],
+                    'card_border_cls' => $tierMeta[$tierKey]['card_border'],
                 ]);
             }
         } catch (\Throwable) {
