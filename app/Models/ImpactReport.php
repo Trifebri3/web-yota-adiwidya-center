@@ -171,8 +171,9 @@ public static function getTotalBeneficiaries(): int
     $youth = (int) round((float) ($stats->get('youth-development')['value'] ?? 0));
     $community = (int) round((float) ($stats->get('community-empowerment')['value'] ?? 0));
     $resilience = (int) round((float) ($stats->get('disaster-resilience')['value'] ?? 0));
+    $knowledge = (int) round((float) ($stats->get('knowledge-publication')['value'] ?? 0));
 
-    return $youth + $community + $resilience;
+    return $youth + $community + $resilience + $knowledge;
 }
 // app/Models/ImpactReport.php
 
