@@ -16,7 +16,9 @@ class ImpactReportController extends Controller
     public function index()
     {
         $reports = ImpactReport::latest()->paginate(10);
-        return view('omc.impact.index', compact('reports'));
+        $publicSummary = ImpactReport::getGlobalStatistics();
+
+        return view('omc.impact.index', compact('reports', 'publicSummary'));
     }
 
     /**

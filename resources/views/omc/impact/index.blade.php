@@ -3,14 +3,42 @@
 @section('content')
 <div class="bg-white min-h-screen pt-32 px-4 font-['Plus_Jakarta_Sans']">
     <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
             <div>
-                <h1 class="text-4xl font-black uppercase tracking-tighter text-[#052c24]">Impact <span class="text-blue-600">Statistics</span></h1>
-                <p class="text-slate-400 font-medium">Konversi program dan kegiatan menjadi angka nyata.</p>
+                <h1 class="text-4xl font-black uppercase tracking-tighter text-[#052c24]">Impact <span class="text-emerald-700">Statistics</span></h1>
+                <p class="text-slate-500 font-medium">Kelola laporan dampak &amp; ubah angka yang otomatis dijumlahkan ke halaman publik.</p>
             </div>
-            <a href="{{ route('omc.impact.create') }}" class="bg-[#052c24] text-[#BEF264] px-10 py-5 rounded-[2rem] font-black text-xs uppercase tracking-[0.2em] hover:bg-blue-600 hover:text-white transition-all shadow-xl shadow-blue-100">
-                Buat Laporan Baru
-            </a>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{{ route('public.impact.index') }}" target="_blank" class="px-6 py-4 rounded-2xl border border-slate-200 text-[#052c24] font-black text-xs uppercase tracking-widest hover:bg-slate-50 transition-all">
+                    Lihat Publik (/impact) ↗
+                </a>
+                <a href="{{ route('omc.impact.create') }}" class="bg-[#052c24] text-[#BEF264] px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-[#144D29] transition-all shadow-lg">
+                    Buat Laporan Baru
+                </a>
+            </div>
+        </div>
+
+        {{-- Ringkasan Total yang Tampil di Publik (6 Pilar YOTA + YOTA OS) --}}
+        <div class="mb-10 rounded-[2.5rem] bg-[#052c24] p-7 text-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-[0.25em] text-[#BEF264]">Total Dampak Terpublikasi (6 Pilar + YOTA OS)</p>
+                    <p class="text-xs text-emerald-100/80 mt-0.5">Angka di bawah ini adalah hasil penjumlahan otomatis seluruh laporan di tabel bawah. Klik "Ubah Angka" pada laporan untuk memperbarui.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                @foreach($publicSummary as $item)
+                    <div class="rounded-2xl bg-white/10 border border-white/10 px-4 py-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">{{ $item['label_id'] }}</p>
+                            <p class="text-[10px] text-emerald-100/75 truncate mt-0.5">{{ $item['sub_id'] }}</p>
+                        </div>
+                        <span class="text-xl font-black text-[#BEF264] shrink-0">
+                            {{ number_format($item['value'], 0, ',', '.') }}{{ $item['symbol'] }}
+                        </span>
+                    </div>
+                @endforeach
+            </div>
         </div>
 
         <div class="bg-white rounded-[3rem] border border-slate-100 shadow-2xl shadow-slate-200/50 overflow-hidden">
@@ -53,9 +81,9 @@
                             @endif
                         </td>
                         <td class="px-8 py-6 text-center">
-                            <div class="flex items-center justify-center gap-3">
-                                <a href="{{ route('omc.impact.edit', $report->id) }}" class="p-3 bg-slate-50 text-slate-400 rounded-2xl group-hover:bg-blue-600 group-hover:text-white transition-all">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                            <div class="flex items-center justify-center gap-2">
+                                <a href="{{ route('omc.impact.edit', $report->id) }}" class="px-4 py-2.5 bg-[#052c24] text-[#BEF264] rounded-xl text-[10px] font-black uppercase tracking-wider hover:bg-[#144D29] transition-all whitespace-nowrap">
+                                    Ubah Angka
                                 </a>
                                 <form action="{{ route('omc.impact.destroy', $report->id) }}" method="POST" onsubmit="return confirm('Data dampak akan dihapus permanen?')">
                                     @csrf @method('DELETE')
