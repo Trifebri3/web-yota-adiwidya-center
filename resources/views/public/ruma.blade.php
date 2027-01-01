@@ -41,10 +41,14 @@
                         <strong>RUMA (Ruang Usaha Masyarakat)</strong> adalah sub-program <strong>The Community Space by YOTA</strong> yang mendampingi kelompok tani, LMDH, dan pengelola kebun lokal meningkatkan nilai tambah hasil hutan bukan kayu, perkebunan, serta pertanian regeneratif.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://ruma.siyota.or.id" target="_blank" rel="noopener noreferrer"
+                        <a href="https://form.siyota.or.id/f/registrasi-kelompok-ruma" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase tracking-wider hover:bg-white hover:-translate-y-0.5 transition shadow-lg">
-                            <span>Buka Portal RUMA</span>
+                            <span>Daftar Kelompok RUMA</span>
                             <span>↗</span>
+                        </a>
+                        <a href="https://ruma.siyota.or.id" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">
+                            <span>Buka Portal RUMA ↗</span>
                         </a>
                         <a href="{{ route('public.biotag') }}"
                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">

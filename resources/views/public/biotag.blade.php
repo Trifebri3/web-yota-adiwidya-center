@@ -42,10 +42,14 @@
                         <strong>BioTag by YOTA</strong> adalah sistem pemetaan titik pohon berbasis koordinat GPS, penandaan QR konservasi, dan pemantauan pertumbuhan tanaman di kawasan sumber mata air, hutan lindung, serta lahan agroforestri mitra <strong>RUMA</strong>.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="#simulasi-biotag"
+                        <a href="https://form.siyota.or.id/f/registrasi-kolaborasi-biotag" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase tracking-wider hover:bg-white hover:-translate-y-0.5 transition shadow-lg">
-                            <span>Jelajahi Titik Pohon</span>
-                            <span>→</span>
+                            <span>Daftar Kolaborasi Tanam &amp; Pemetaan</span>
+                            <span>↗</span>
+                        </a>
+                        <a href="#simulasi-biotag"
+                           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">
+                            <span>Jelajahi Titik Pohon →</span>
                         </a>
                         <a href="{{ route('public.ruma') }}"
                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl border border-white/25 text-white text-xs font-bold hover:bg-white/10 transition">

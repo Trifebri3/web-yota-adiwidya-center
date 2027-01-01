@@ -48,7 +48,7 @@
                         <strong>DigiService</strong> (bagian dari ekosistem <strong>The Community Space by YOTA</strong>) hadir untuk komunitas yang sedang merintis, minim modal, namun memiliki mimpi besar bagi masyarakat. Kolaborasi bersama agar narasi lokalmu mendunia.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
+                        <a href="https://form.siyota.or.id/f/registrasi-program-digiservice" target="_blank" rel="noopener noreferrer"
                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase tracking-wider hover:bg-white hover:-translate-y-0.5 transition shadow-lg">
                             <span>Mulai Kolaborasi</span>
                             <span>→</span>
@@ -176,7 +176,7 @@
                     <li class="flex items-center gap-2"><span class="text-[#BEF264]">✓</span> Hosting &amp; pemeliharaan dikelola tim YOTA</li>
                     <li class="flex items-center gap-2"><span class="text-[#BEF264]">✓</span> Pendampingan konten intensif</li>
                 </ul>
-                <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
+                <a href="https://form.siyota.or.id/f/registrasi-program-digiservice" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#BEF264] text-[#052c24] text-xs font-black uppercase">
                     Daftar Community Service →
                 </a>
@@ -195,7 +195,7 @@
                     <li class="flex items-center gap-2"><span class="text-[#144D29] font-black">✓</span> Branding penuh sesuai karakter lembaga</li>
                     <li class="flex items-center gap-2"><span class="text-[#144D29] font-black">✓</span> Akses admin luas &amp; mandiri</li>
                 </ul>
-                <a href="https://community.siyota.org/register" target="_blank" rel="noopener noreferrer"
+                <a href="https://form.siyota.or.id/f/registrasi-program-digiservice" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#052c24] text-[#BEF264] text-xs font-black uppercase">
                     Konsultasi Paket Custom →
                 </a>
