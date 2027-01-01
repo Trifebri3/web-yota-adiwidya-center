@@ -165,21 +165,50 @@ class PublicationController extends Controller
     /**
      * Antrean Review & Revisi Kiriman Konten dari YOTA HUB.
      */
-    public function reviewHub()
+    public function reviewHub(Request $request)
     {
-        $submissions = Publication::where('source_platform', 'hub')
-            ->orderByRaw("FIELD(status, 'pending_review', 'needs_revision', 'approved', 'rejected')")
-            ->latest('updated_at')
-            ->paginate(15);
+        $folder = (string) $request->query('folder', 'pending_review');
+        $validFolders = ['pending_review', 'needs_revision', 'approved', 'rejected', 'all'];
+        if (! in_array($folder, $validFolders, true)) {
+            $folder = 'pending_review';
+        }
 
-        $scientificSubmissions = \Illuminate\Support\Facades\Schema::hasColumn('scientific_articles', 'source_platform')
+        $hasPub = \Illuminate\Support\Facades\Schema::hasColumn('publications', 'source_platform');
+        $hasSci = \Illuminate\Support\Facades\Schema::hasColumn('scientific_articles', 'source_platform');
+
+        $counts = [
+            'pending_review' => 0,
+            'needs_revision' => 0,
+            'approved' => 0,
+            'rejected' => 0,
+            'all' => 0,
+        ];
+
+        foreach (['pending_review', 'needs_revision', 'approved', 'rejected'] as $st) {
+            $pCnt = $hasPub ? Publication::where('source_platform', 'hub')->where('status', $st)->count() : 0;
+            $sCnt = $hasSci ? ScientificArticle::where('source_platform', 'hub')->where('status', $st)->count() : 0;
+            $counts[$st] = $pCnt + $sCnt;
+            $counts['all'] += $counts[$st];
+        }
+
+        $pubQuery = Publication::where('source_platform', 'hub');
+        if ($folder !== 'all') {
+            $pubQuery->where('status', $folder);
+        }
+        $submissions = $pubQuery
+            ->latest('updated_at')
+            ->paginate(6, ['*'], 'pub_page')
+            ->withQueryString();
+
+        $scientificSubmissions = $hasSci
             ? ScientificArticle::where('source_platform', 'hub')
-                ->orderByRaw("FIELD(status, 'pending_review', 'needs_revision', 'approved', 'rejected')")
+                ->when($folder !== 'all', fn ($q) => $q->where('status', $folder))
                 ->latest('updated_at')
-                ->get()
+                ->paginate(6, ['*'], 'sci_page')
+                ->withQueryString()
             : collect();
 
-        return view('omc.publikasi.publikasiberita.review-hub', compact('submissions', 'scientificSubmissions'));
+        return view('omc.publikasi.publikasiberita.review-hub', compact('submissions', 'scientificSubmissions', 'folder', 'counts'));
     }
 
     public function approveHub(Request $request, Publication $publication)

@@ -25,6 +25,22 @@
             </div>
         @endif
 
+        {{-- Folder Status Tabs --}}
+        <div class="flex flex-wrap items-center gap-2">
+            @foreach([
+                'pending_review' => ['label' => 'Folder Menunggu Review', 'active' => 'bg-sky-700 text-white border-sky-700'],
+                'needs_revision' => ['label' => 'Folder Revisi', 'active' => 'bg-amber-500 text-white border-amber-500'],
+                'approved' => ['label' => 'Folder ACC / Terbit', 'active' => 'bg-[#052c24] text-[#BEF264] border-[#052c24]'],
+                'rejected' => ['label' => 'Folder Ditolak', 'active' => 'bg-rose-600 text-white border-rose-600'],
+                'all' => ['label' => 'Semua Kiriman', 'active' => 'bg-slate-800 text-white border-slate-800'],
+            ] as $fKey => $fMeta)
+                <a href="{{ route('omc.review-hub', ['folder' => $fKey]) }}"
+                   class="px-4 py-2.5 rounded-full border text-xs font-extrabold transition {{ ($folder ?? 'pending_review') === $fKey ? $fMeta['active'] : 'bg-white text-slate-700 border-slate-200 hover:border-[#052c24]' }}">
+                    {{ $fMeta['label'] }} ({{ $counts[$fKey] ?? 0 }})
+                </a>
+            @endforeach
+        </div>
+
         <div class="space-y-5">
             @forelse($submissions as $item)
                 @php
@@ -226,6 +242,11 @@
                         </div>
                     </div>
                 @endforeach
+                @if(method_exists($scientificSubmissions, 'links') && $scientificSubmissions->hasPages())
+                    <div class="pt-4">
+                        {{ $scientificSubmissions->links() }}
+                    </div>
+                @endif
             </div>
         @endif
     </div>
